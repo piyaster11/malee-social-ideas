@@ -71,6 +71,15 @@ function staticChecks(){
   const comp = JSON.parse(fs.readFileSync(path.join(ROOT,"data/competitors.json"),"utf8"));
   check(comp.collected_at && comp.brands.length>=8 && Array.isArray(comp.posts) && comp.insights && comp.coverage, "competitors.json has brands, posts, insights and coverage");
   check(comp.posts.every(p=>p.caption||p.url), "every collected post has a caption or a url");
+  check(comp.posts.every(p=>Object.prototype.hasOwnProperty.call(p,"image")), "every post has an image field (file or null)");
+  const remote = comp.posts.filter(p=>p.image && /^https?:/i.test(p.image.file||""));
+  check(remote.length===0, "post images are local files, not remote CDN URLs");
+  const missing = comp.posts.filter(p=>p.image && p.image.file && !fs.existsSync(path.join(ROOT,p.image.file)));
+  check(missing.length===0, "every post image file exists in the repo");
+  check(page.includes('id="cwTop"') && page.includes("cw-feed"), "competitor tab has a top-posts row and a visual feed");
+  const inWin = comp.posts.filter(p=>p.in_window);
+  const withImg = inWin.filter(p=>p.image && p.image.file);
+  check(withImg.length>=100, "most in-window posts have a stored thumbnail ("+withImg.length+"/"+inWin.length+")");
   const themesAt = page.indexOf('id="themes"');
   const easyAt = page.indexOf('id="easy"');
   check(themesAt>0 && easyAt>themesAt && page.slice(themesAt, easyAt).indexOf("<section")===page.slice(themesAt, easyAt).lastIndexOf("<section"), "themes section sits directly above easy posts");
