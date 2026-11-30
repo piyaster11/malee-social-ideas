@@ -3515,7 +3515,11 @@
       "account": "tipco.online",
       "hashtags": [],
       "themes": [],
-      "image": null
+      "image": {
+        "file": "media/competitors/tt-7710212292566502677.webp",
+        "width": 400,
+        "height": 500
+      }
     },
     {
       "brand": "Tipco",
@@ -3653,7 +3657,11 @@
         "promo/price",
         "giveaway/gwp"
       ],
-      "image": null
+      "image": {
+        "file": "media/competitors/tt-7706133346794933525.webp",
+        "width": 400,
+        "height": 500
+      }
     },
     {
       "brand": "Tipco",
@@ -8356,7 +8364,11 @@
       "account": "dutchmill.yoghurtdrink",
       "hashtags": [],
       "themes": [],
-      "image": null
+      "image": {
+        "file": "media/competitors/tt-7704194721794542869.webp",
+        "width": 400,
+        "height": 500
+      }
     },
     {
       "brand": "Dutch Mill",
