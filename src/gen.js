@@ -53,7 +53,7 @@ SI.GEN.groups = [
   th:"ทริปเที่ยว",en:"a trip",e:"🏖️",s:"จุดแวะพักระหว่างทาง",S:"a roadside rest stop",tags:"#เที่ยวไทย",t:"L",prod:"coco"},
  {k:"merit",type:"ctx",respect:1,terms:["ออกพรรษา","ตักบาตร","ทำบุญ","วัด","merit","temple"],excl:["วัดผล","ตรวจวัด","วัดค่า"],
   th:"ทำบุญ",en:"merit-making",e:"🙏",s:"บ้านหรือวัด (บรรยากาศสงบ)",S:"home or a temple (calm setting)",tags:"#ทำบุญ",t:"L",prod:"juice"},
- {k:"party",type:"ctx",terms:["ปาร์ตี้","วันเกิด","คริสต์มาส","ปีใหม่","party","birthday","christmas","new year","countdown"],
+ {k:"party",type:"ctx",terms:["ปาร์ตี้","วันเกิด","คริสต์มาส","ปีใหม่","กระเช้า","ของขวัญ","ม็อกเทล","gift basket","hamper","mocktail","party","birthday","christmas","new year","countdown"],
   th:"ปาร์ตี้",en:"party time",e:"🎉",s:"โต๊ะปาร์ตี้",S:"a party table",tags:"#ปาร์ตี้",t:"E",prod:"juice",event:1}
 ];
 /* words that could be health claims: removed from captions + flagged for Legal (อย.) */
@@ -98,4 +98,4 @@ SI.GEN.tmpl = {
   {plat:["FB"],f:"FB photo contest (needs approval)",pl:"com",hTH:"ประกวดรูป{c} 📸 {e}",hEN:"{C} photo contest 📸 {e}",cTH:"โพสต์รูป{c}ใต้โพสต์นี้ {pe} (กติกาและของรางวัลต้องให้ฝ่ายกฎหมายตรวจก่อน)",cEN:"Post your {C} photo below {pe} (Rules and prizes need Legal review first.)",shot:"One sample photo + a clear rules graphic. · รูปตัวอย่าง + กราฟิกกติกา"}
  ]
 };
-SI.GEN.examples = ["มะพร้าว","coconut","11.11","ลอยกระทง","วันพ่อ","desk break"];
+SI.GEN.examples = ["มะพร้าว","coconut","วันพ่อ","12.12","คริสต์มาส","กระเช้า"];
