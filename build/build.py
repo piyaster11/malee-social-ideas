@@ -24,6 +24,11 @@ def main():
     gen = (ROOT / "src/gen.js").read_text(encoding="utf-8")
     archive = (ROOT / "src/archive.js").read_text(encoding="utf-8")
     app = (ROOT / "src/app.js").read_text(encoding="utf-8")
+    raw_comp = (ROOT / "data" / "competitors.json").read_text(encoding="utf-8")
+    json.loads(raw_comp)  # validate
+    comp_data = "window.SI_COMP_SOCIAL = " + raw_comp.rstrip() + ";\n"
+    (ROOT / "src" / "comp-data.js").write_text(comp_data, encoding="utf-8")
+    comp = (ROOT / "src/comp.js").read_text(encoding="utf-8")
     tpl = (ROOT / "templates/social_posts_template.csv").read_text(encoding="utf-8")
     example = (ROOT / "data/social_posts_EXAMPLE.csv").read_text(encoding="utf-8")
     xlsx = (ROOT / "templates/social_posts_template.xlsx").read_bytes()
@@ -32,6 +37,7 @@ def main():
     stamp = (
         "Built " + ict.strftime("%Y-%m-%d %H:%M") + " ICT"
         " · social plan checked 30 Nov 2026 ICT"
+        " · competitor social sample collected 30 Nov 2026 ICT"
         " · business radar remains the 8 Nov 2026 snapshot"
         " · draft mockup, this page does not post"
         " · charts: local SVG"
@@ -63,6 +69,8 @@ def main():
             '<script src="src/gen.js"></script>',
             '<script src="src/archive.js"></script>',
             '<script src="src/app.js"></script>',
+            '<script src="src/comp-data.js"></script>',
+            '<script src="src/comp.js"></script>',
         ]),
     )
 
@@ -77,6 +85,8 @@ def main():
             "<script>\n" + gen + "\n</script>",
             "<script>\n" + archive + "\n</script>",
             "<script>\n" + app + "\n</script>",
+            "<script>\n" + comp_data + "\n</script>",
+            "<script>\n" + comp + "\n</script>",
         ]),
     )
     for name, html in (("index.html", pages), ("dashboard-offline.html", offline)):

@@ -33,6 +33,18 @@ November cards N1–N7 stay in the archive on their original dates. The Results 
 - `business/trends.json` — the 15 watchpoints and 10 sources
 - `vendor/xlsx.full.min.js` — SheetJS Community Edition 0.20.3 (Apache-2.0). See `vendor/NOTICE-SheetJS.txt`
 
+
+## Competitor social tab
+
+The **What competitors are posting** section on the board is a public-page sample of Malee and nine rivals (Tipco, Doi Kham, Chabaa, UFC Refresh, if, Cocomax, Chaokoh, Dutch Mill, Foremost) on Facebook, Instagram, TikTok and X.
+
+- `data/competitors.json` — collected posts, follower counts, coverage notes and the “So what for Malee” analysis
+- `src/comp-data.js` — the same file as `window.SI_COMP_SOCIAL` (rewritten by `build/build.py`)
+- `src/comp.js` — filters and cards
+- `collect/assemble.py` and `collect/public_profiles.py` — box-side collectors (no login, no keys)
+
+The sample dated **30 November 2026 ICT** covers roughly the previous 30 days where a public listing was available. Instagram posts could not be collected without a login; follower counts are shown where the public profile description was visible. Refresh the JSON from the box (see `collect/README.md`), then run `python3 build/build.py`. There is no GitHub Actions crawl, so an empty runner cannot overwrite this file.
+
 ## Build and test
 
 ```bash

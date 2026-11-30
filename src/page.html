@@ -22,10 +22,10 @@
       <a href="/*__TRENDS_HREF__*/">เรดาร์ธุรกิจ · Business trends</a>
       <a href="#ask">✨ Idea box · กล่องไอเดีย</a><a href="#themes">Key themes · ธีมหลัก</a><a href="#easy">3 easy posts · 3 โพสต์ง่าย</a><a href="#cal">Calendar · ปฏิทิน</a><a href="#ideas">Idea board · คลังไอเดีย</a>
       <a href="#archive">Oct–Nov archive · คลัง ต.ค.–พ.ย.</a>
-      <a href="#mix">Mix · สัดส่วน</a><a href="#latest">Latest · ข้อมูลล่าสุด</a><a href="#trends">Formats · รูปแบบ</a><a href="#comp">Competitors · คู่แข่ง</a>
+      <a href="#mix">Mix · สัดส่วน</a><a href="#latest">Latest · ข้อมูลล่าสุด</a><a href="#trends">Formats · รูปแบบ</a><a href="#compwatch">Live competitors · โซเชียลคู่แข่ง</a><a href="#comp">Team notes · ตารางกรอก</a>
       <a href="#perf">Results · ผลลัพธ์</a><a href="#viz">Chart ideas · ไอเดียกราฟ</a>
     </nav>
-    <div class="legend"><span class="pl fb">Facebook</span><span class="pl ig">Instagram</span><span class="pl tt">TikTok</span>
+    <div class="legend"><span class="pl fb">Facebook</span><span class="pl ig">Instagram</span><span class="pl tt">TikTok</span><span class="pl x">X</span>
       <span class="lg-flag legal">⚠ Check with Legal (อย.)</span><span class="lg-flag jay">เจ Check Jay label · เช็กฉลากเจ</span></div>
   </div>
 </header>
@@ -110,9 +110,25 @@
   <div id="trendGrid" class="tgrid"></div>
 </section>
 
+
+<section id="compwatch">
+  <h2>What competitors are posting <span class="th">คู่แข่งกำลังโพสต์อะไร</span> <span class="bdg real" id="cwBadge">Public posts · โพสต์สาธารณะ</span></h2>
+  <p class="note" id="cwAsOf"></p>
+  <p class="note" id="cwDisc"></p>
+  <div id="cwFilters" class="cw-filters"></div>
+  <h3>So what for Malee <span class="th">แล้วมาลีได้อะไร · analysis from this collection only</span></h3>
+  <div id="cwInsights" class="cw-insights"></div>
+  <h3>Brand cards <span class="th">การ์ดแบรนด์</span> <span class="cnt" id="cwBrandCount"></span></h3>
+  <div id="cwBrands" class="cw-brands"></div>
+  <h3>Post feed <span class="th">ฟีดโพสต์ที่เก็บได้</span> <span class="cnt" id="cwPostCount"></span></h3>
+  <div id="cwFeed" class="cw-feed"></div>
+  <h3>Coverage notes <span class="th">ขอบเขตข้อมูลต่อแพลตฟอร์ม</span></h3>
+  <div id="cwCoverage" class="cw-cov"></div>
+</section>
+
 <section id="comp">
-  <h2>Competitor social watch <span class="th">ติดตามโซเชียลคู่แข่ง</span> <span class="bdg plan">To fill in · ให้ทีมกรอก</span></h2>
-  <p class="note">Click a cell to type. Saved in this browser only. Export to CSV to share. No numbers are filled in for you. · คลิกช่องเพื่อพิมพ์ บันทึกในเบราว์เซอร์นี้เท่านั้น กด Export เพื่อแชร์ ไม่มีการใส่ตัวเลขให้</p>
+  <h2>Team notes table <span class="th">ตารางให้ทีมกรอกเพิ่ม</span> <span class="bdg plan">To fill in · ให้ทีมกรอก</span></h2>
+  <p class="note">This table is still a local scratch pad. The crawled posts are in the section above. Click a cell to type. Saved in this browser only. · ตารางนี้เป็นสมุดจดในเบราว์เซอร์ โพสต์ที่เก็บได้อยู่ในส่วนด้านบน คลิกช่องเพื่อพิมพ์</p>
   <div class="tblwrap"><table id="compTbl" class="comp"></table></div>
   <div class="btns"><button id="compCsv" type="button">⬇ Export CSV</button><button id="compClear" type="button" class="ghost">Clear · ล้าง</button></div>
 </section>

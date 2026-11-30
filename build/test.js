@@ -28,7 +28,7 @@ function get(url){
 }
 
 function staticChecks(){
-  for(const f of ["src/data.js","src/gen.js","src/archive.js","src/app.js","src/biz.js","src/biz-meta.js","src/biz-data.js","build/test.js"]){
+  for(const f of ["src/data.js","src/gen.js","src/archive.js","src/app.js","src/comp.js","src/biz.js","src/biz-meta.js","src/biz-data.js","build/test.js"]){
     execFileSync("node", ["--check", f], {cwd:ROOT, stdio:"inherit"});
   }
   check(true, "node --check on source");
@@ -65,7 +65,12 @@ function staticChecks(){
   check(xlsx.slice(0,2).toString()==="PK", "xlsx template is a zip");
   check(fs.existsSync(path.join(ROOT,".nojekyll")), ".nojekyll is present");
   check(fs.existsSync(path.join(ROOT,".github/workflows/pages.yml")), "Pages workflow is present");
+
   const page = fs.readFileSync(path.join(ROOT,"src/page.html"), "utf8");
+  check(page.includes('id="compwatch"') && page.includes("Live competitors"), "live competitor section sits in the template");
+  const comp = JSON.parse(fs.readFileSync(path.join(ROOT,"data/competitors.json"),"utf8"));
+  check(comp.collected_at && comp.brands.length>=8 && Array.isArray(comp.posts) && comp.insights && comp.coverage, "competitors.json has brands, posts, insights and coverage");
+  check(comp.posts.every(p=>p.caption||p.url), "every collected post has a caption or a url");
   const themesAt = page.indexOf('id="themes"');
   const easyAt = page.indexOf('id="easy"');
   check(themesAt>0 && easyAt>themesAt && page.slice(themesAt, easyAt).indexOf("<section")===page.slice(themesAt, easyAt).lastIndexOf("<section"), "themes section sits directly above easy posts");
