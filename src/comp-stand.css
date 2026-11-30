@@ -1,0 +1,87 @@
+/* Compact standalone competitor feed. Posts should appear in the first screen. */
+html:has(body.cw-page), body.cw-page{overflow-x:visible}
+body.cw-page{font-size:14px;line-height:1.4;background:var(--bg)}
+body.cw-page h1 .th{display:inline;font-size:13px;color:#a7f3d0;font-weight:600;margin-left:6px}
+body.cw-page section{padding:0;scroll-margin-top:0}
+
+.cw-slim{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,#0f766e,#065f46 70%,#14532d);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.16)}
+.cw-slim-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:1400px;margin:0 auto;padding:6px 12px 4px}
+.cw-slim h1{font-size:16px;line-height:1.2;margin:0;flex:1;min-width:12em;color:#fff}
+.cw-back{color:#d1fae5;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}
+.cw-back:hover{color:#fff;text-decoration:underline}
+.cw-back-short{display:none}
+.cw-slim .bdg.real{flex:0 0 auto}
+
+.cw-slim .cw-filters{margin:0 auto;padding:2px 12px 8px;max-width:1400px;gap:4px}
+.cw-slim .cw-filters .fg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:5px;padding-bottom:2px}
+.cw-slim .cw-filters .fg b{min-width:0;margin-right:2px;color:#bbf7d0;font-size:11px;flex:0 0 auto;white-space:nowrap}
+.cw-slim .cw-filters button{padding:3px 9px;font-size:12px;border-color:transparent;background:rgba(255,255,255,.92)}
+.cw-slim .cw-filters button.on{background:#fff;color:var(--brand);border-color:#fff}
+
+.cw-main{max-width:1400px;margin:0 auto;padding:8px 12px 16px}
+.cw-main h2{font-size:13.5px;margin:0 0 6px;line-height:1.3}
+.cw-main h2 .th{font-size:12px}
+
+/* Smaller top-post row */
+body.cw-page .cw-top{grid-auto-columns:132px;gap:8px;padding:0 0 8px;margin:0 0 4px}
+body.cw-page .cw-top .cwpost{border-radius:10px}
+body.cw-page .cw-top .cw-body{padding:5px 6px 6px;gap:2px}
+body.cw-page .cw-top .cw-logo,body.cw-page .cw-top .cw-logo-ph{width:18px;height:18px;border-radius:5px;flex-basis:18px}
+body.cw-page .cw-top .cw-meta{gap:5px}
+body.cw-page .cw-top .cw-who b{font-size:11px}
+body.cw-page .cw-top .cw-who .dt{font-size:10px}
+body.cw-page .cw-top .cap{font-size:11px;line-height:1.3;-webkit-line-clamp:1}
+body.cw-page .cw-top .cw-more,
+body.cw-page .cw-top .cw-open,
+body.cw-page .cw-top .lg-flag{display:none}
+body.cw-page .cw-top .cw-eng{font-size:10.5px;gap:2px 6px}
+body.cw-page .cw-top .cw-play{width:22px;height:22px;right:6px;bottom:6px}
+body.cw-page .cw-top .cw-ico{width:13px;height:13px}
+
+/* Denser feed: 5 / 4 / 2 columns */
+body.cw-page .cw-feed{grid-template-columns:repeat(5,1fr);gap:8px}
+body.cw-page .cw-feed-block{margin-top:4px}
+body.cw-page .cwpost{border-radius:12px;font-size:12px}
+body.cw-page .cw-body{padding:6px 8px 8px;gap:3px}
+body.cw-page .cw-logo,body.cw-page .cw-logo-ph{width:22px;height:22px;border-radius:6px;flex-basis:22px}
+body.cw-page .cw-who b{font-size:12px}
+body.cw-page .cw-who .dt{font-size:10.5px}
+body.cw-page .cwpost .cap{font-size:12px;line-height:1.35}
+body.cw-page .cw-eng{font-size:11px;gap:3px 8px}
+body.cw-page .cw-open{font-size:11.5px}
+body.cw-page .cw-more{font-size:11px}
+
+.cw-fold{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:12px 0 0}
+.cw-fold>summary{cursor:pointer;font-weight:700;color:var(--brand);font-size:13px}
+.cw-fold>summary .th,.cw-fold>summary .cnt{font-weight:500}
+.cw-fold[open]{padding-bottom:10px}
+.cw-fold .cw-brands,.cw-fold .cw-insights{margin:10px 0 0}
+
+.cw-foot{max-width:1400px;margin:0 auto;padding:4px 12px 28px}
+.cw-foot .cw-fold{margin-top:8px}
+
+@media(max-width:1200px){
+  body.cw-page .cw-feed{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:700px){
+  body.cw-page .cw-feed{grid-template-columns:repeat(2,1fr);gap:7px}
+  body.cw-page .cw-top{grid-auto-columns:124px}
+  .cw-slim-bar{padding:5px 10px 3px;gap:8px}
+  .cw-slim h1{font-size:15px;min-width:0}
+  .cw-main,.cw-foot,.cw-slim .cw-filters{padding-left:10px;padding-right:10px}
+}
+
+/* Undo the board's mobile rule that forces filter labels to width:100%. */
+body.cw-page .cw-filters .fg b{width:auto !important;display:inline-block}
+body.cw-page .cw-top .cw-eng{flex-wrap:nowrap;overflow:hidden;max-height:1.3em}
+body.cw-page .cw-top .cw-ico{flex:0 0 auto}
+
+@media(max-width:700px){
+  .cw-slim-bar{flex-wrap:nowrap;padding:5px 8px 2px}
+  .cw-slim h1{font-size:14px;white-space:nowrap;min-width:0}
+  .cw-slim h1 .th{display:none}
+  .cw-back-full{display:none}.cw-back-short{display:inline}
+  .cw-slim .bdg{font-size:10px;padding:2px 6px;white-space:nowrap}
+  body.cw-page .cw-top .cw-body{padding:4px 5px 5px}
+  body.cw-page .cw-top .cap{display:none}
+}

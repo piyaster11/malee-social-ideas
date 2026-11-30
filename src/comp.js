@@ -222,7 +222,7 @@
   }
 
   function render(){
-    $("#cwBadge").textContent="Public sample · 31 Oct–30 Nov 2026";
+    $("#cwBadge").textContent=document.body.classList.contains("cw-page")?"31 Oct–30 Nov 2026":"Public sample · 31 Oct–30 Nov 2026";
     $("#cwAsOf").textContent="Data as of "+(DATA.collected_at_label||DATA.collected_at)+" · ข้อมูล ณ เวลาไทย. Window: "+DATA.window_start+" to "+DATA.window_end+". Thumbnails are copies stored with this page because live CDN links expire.";
     $("#cwDisc").textContent=(DATA.disclaimer||"")+" "+(DATA.disclaimer_th||"");
     renderFilters();

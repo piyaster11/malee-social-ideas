@@ -77,6 +77,16 @@ function staticChecks(){
   const missing = comp.posts.filter(p=>p.image && p.image.file && !fs.existsSync(path.join(ROOT,p.image.file)));
   check(missing.length===0, "every post image file exists in the repo");
   check(page.includes('id="cwTop"') && page.includes("cw-feed"), "competitor tab has a top-posts row and a visual feed");
+  const cpage = fs.readFileSync(path.join(ROOT,"src/comp-page.html"), "utf8");
+  const compHtml = fs.readFileSync(path.join(ROOT,"competitors.html"), "utf8");
+  const compOff = fs.readFileSync(path.join(ROOT,"competitors-offline.html"), "utf8");
+  check(cpage.includes('class="cw-page"') && cpage.includes("cw-slim") && cpage.includes("About this data"), "standalone competitor template is compact with a slim header and an about footer");
+  check(compHtml.includes('href="src/comp-stand.css"') && compHtml.includes('src="src/comp.js"') && !/<script\s+src="\//.test(compHtml), "competitors.html uses relative css and scripts");
+  check(compHtml.includes('href="index.html"') && index.includes('href="competitors.html"'), "the board and the competitor page link to each other");
+  check(offline.includes('href="competitors-offline.html"') && compOff.includes('href="dashboard-offline.html"'), "offline board and competitor page link to each other");
+  check(!compOff.includes("<link rel=\"stylesheet\"") && compOff.includes("window.SI_COMP_SOCIAL"), "competitors-offline.html inlines css and data");
+  check(cpage.indexOf('id="cwFilters"') < cpage.indexOf('id="cwTop"') && cpage.indexOf('id="cwTop"') < cpage.indexOf('id="cwFeed"'), "standalone filters sit above the top-posts row and the feed");
+  check(cpage.indexOf("<details") < cpage.indexOf('id="cwBrands"') && cpage.includes('id="cwCoverage"'), "brand cards and coverage start collapsed in details");
   const inWin = comp.posts.filter(p=>p.in_window);
   const withImg = inWin.filter(p=>p.image && p.image.file);
   check(withImg.length>=100, "most in-window posts have a stored thumbnail ("+withImg.length+"/"+inWin.length+")");

@@ -3,7 +3,8 @@
 
 index.html uses project-relative assets so GitHub Pages can serve the repo at
 /malee-social-ideas/. dashboard-offline.html inlines CSS, data and SheetJS so
-it still opens from a file with the network off.
+it still opens from a file with the network off. competitors.html is the
+compact live competitor feed; competitors-offline.html is the inlined copy.
 """
 import base64
 import json
@@ -45,14 +46,16 @@ def main():
         " · saved ideas stay in this browser"
     )
 
-    def fill(html):
+    def fill(html, trends_href, comp_href):
         html = html.replace("/*__TEMPLATE_CSV__*/", js(tpl))
         html = html.replace("/*__TEMPLATE_XLSX_B64__*/", js(base64.b64encode(xlsx).decode("ascii")))
         html = html.replace("/*__EXAMPLE_CSV__*/", js(example))
         html = html.replace("/*__BUILD__*/", js(stamp))
+        html = html.replace("/*__TRENDS_HREF__*/", trends_href)
+        html = html.replace("/*__COMP_HREF__*/", comp_href)
         return html
 
-    pages = fill(page)
+    pages = fill(page, "business-trends.html", "competitors.html")
     pages = pages.replace(
         "<style>/*__CSS__*/</style>",
         '<link rel="stylesheet" href="src/style.css">',
@@ -61,7 +64,6 @@ def main():
         "<!--__SHEETJS__-->",
         "<!-- SheetJS CE 0.20.3 loads from vendor/xlsx.full.min.js only if an Excel file is uploaded. -->",
     )
-    pages = pages.replace("/*__TRENDS_HREF__*/", "business-trends.html")
     pages = pages.replace(
         "<!--__SCRIPTS__-->",
         "\n".join([
@@ -74,8 +76,7 @@ def main():
         ]),
     )
 
-    offline = fill(page)
-    offline = offline.replace("/*__TRENDS_HREF__*/", "business-trends-offline.html")
+    offline = fill(page, "business-trends-offline.html", "competitors-offline.html")
     offline = offline.replace("/*__CSS__*/", css)
     offline = offline.replace("<!--__SHEETJS__-->", "<script>\n" + sheet + "\n</script>")
     offline = offline.replace(
@@ -97,8 +98,38 @@ def main():
     (ROOT / "index.html").write_text(pages, encoding="utf-8")
     (ROOT / "dashboard-offline.html").write_text(offline, encoding="utf-8")
     write_trends()
+    write_competitors(comp_data, comp)
     print("index.html %d bytes" % len(pages.encode("utf-8")))
     print("dashboard-offline.html %d bytes" % len(offline.encode("utf-8")))
+
+
+def write_competitors(comp_data, comp):
+    page = (ROOT / "src" / "comp-page.html").read_text(encoding="utf-8")
+    css = (ROOT / "src" / "style.css").read_text(encoding="utf-8")
+    stand = (ROOT / "src" / "comp-stand.css").read_text(encoding="utf-8")
+    online = page.replace(
+        "<!--__COMP_HEAD__-->",
+        '<link rel="stylesheet" href="src/style.css">\n<link rel="stylesheet" href="src/comp-stand.css">',
+    )
+    online = online.replace("/*__HOME__*/", "index.html")
+    online = online.replace(
+        "<!--__COMP_SCRIPTS__-->",
+        '\n'.join([
+            '<script src="src/comp-data.js"></script>',
+            '<script src="src/comp.js"></script>',
+        ]),
+    )
+    offline = page.replace("<!--__COMP_HEAD__-->", "<style>\n" + css + "\n" + stand + "\n</style>")
+    offline = offline.replace("/*__HOME__*/", "dashboard-offline.html")
+    offline = offline.replace(
+        "<!--__COMP_SCRIPTS__-->",
+        "<script>\n" + comp_data + "\n</script>\n<script>\n" + comp + "\n</script>",
+    )
+    for name, html in (("competitors.html", online), ("competitors-offline.html", offline)):
+        if "/*__" in html or "__COMP_" in html:
+            raise SystemExit("unreplaced competitor placeholder in " + name)
+        (ROOT / name).write_text(html, encoding="utf-8")
+        print(name, len(html.encode("utf-8")), "bytes")
 
 
 def write_trends():

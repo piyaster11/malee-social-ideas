@@ -34,11 +34,15 @@ jobs:
           test -f _site/vendor/xlsx.full.min.js
           test -f _site/business-trends.html
           test -f _site/business-trends-offline.html
+          test -f _site/competitors.html
+          test -f _site/competitors-offline.html
           test -f _site/business/trends.json
           test -f _site/src/biz.js
           grep -q 'href="src/style.css"' _site/index.html
           grep -q 'business-trends.html' _site/index.html
           grep -q 'href="src/biz.css"' _site/business-trends.html
+          grep -q 'href="src/comp-stand.css"' _site/competitors.html
+          grep -q 'competitors.html' _site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

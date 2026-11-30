@@ -28,6 +28,8 @@ November cards N1–N7 stay in the archive on their original dates. The Results 
 - `src/app.js`, `src/page.html`, `src/style.css`
 - `index.html` — built page, project-relative assets
 - `dashboard-offline.html` — one file, including SheetJS, for use with the network off
+- `competitors.html` — compact live competitor feed (posts start at the top of the page)
+- `competitors-offline.html` — the same feed in one file
 - `business-trends.html` — F&B, coconut and value-chain radar for the 8 Nov 2026 snapshot. It is a separate page, linked from the top of Social Ideas. This refresh does not rebuild it and does not add search-popularity charts.
 - `business-trends-offline.html` — the same radar in one file
 - `business/trends.json` — the 15 watchpoints and 10 sources
@@ -36,7 +38,7 @@ November cards N1–N7 stay in the archive on their original dates. The Results 
 
 ## Competitor social tab
 
-The **What competitors are posting** section on the board is a public-page sample of Malee and nine rivals (Tipco, Doi Kham, Chabaa, UFC Refresh, if, Cocomax, Chaokoh, Dutch Mill, Foremost) on Facebook, Instagram, TikTok and X.
+The compact live feed is **`competitors.html`**. The **What competitors are posting** section on the board links to that page and also keeps a copy of the sample of Malee and nine rivals (Tipco, Doi Kham, Chabaa, UFC Refresh, if, Cocomax, Chaokoh, Dutch Mill, Foremost) on Facebook, Instagram, TikTok and X.
 
 - `data/competitors.json` — collected posts, follower counts, coverage notes and the “So what for Malee” analysis
 - `src/comp-data.js` — the same file as `window.SI_COMP_SOCIAL` (rewritten by `build/build.py`)

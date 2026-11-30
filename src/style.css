@@ -191,6 +191,9 @@ html,body{max-width:100%;overflow-x:hidden}
 details.arch>summary{cursor:pointer;font-weight:700;color:var(--brand);margin:6px 0 10px}
 
 .pl.x{background:#111;color:#fff}
+.cw-stand-link{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:14px}
+.cw-stand-link a{font-weight:800;color:var(--brand);text-decoration:none}
+.cw-stand-link a:hover{text-decoration:underline}
 /* Competitor visual feed */
 .cw-disc{margin:4px 0 10px;font-size:13px;color:var(--mut)}
 .cw-disc summary{cursor:pointer;font-weight:700;color:var(--brand);font-size:13px}
