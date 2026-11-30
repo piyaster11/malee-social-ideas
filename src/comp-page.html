@@ -8,19 +8,24 @@
 <!--__COMP_HEAD__-->
 </head>
 <body class="cw-page">
+<nav class="site-nav" aria-label="Primary">
+  <a href="/*__HOME__*/">Ideas Board · กระดานไอเดีย</a>
+  <a class="site-nav-cw" href="/*__COMP_HREF__*/" aria-current="page">🔍 Competitor Watch · โซเชียลคู่แข่ง</a>
+</nav>
 <header class="cw-slim">
   <div class="cw-slim-bar">
-    <a class="cw-back" href="/*__HOME__*/">← <span class="cw-back-short">Board</span><span class="cw-back-full">Ideas board · กระดานไอเดีย</span></a>
     <h1>Live competitors <span class="th">โซเชียลคู่แข่ง</span></h1>
     <span class="bdg real" id="cwBadge">Public posts · โพสต์สาธารณะ</span>
   </div>
   <div id="cwFilters" class="cw-filters"></div>
+  <div id="cwScore" class="cw-score" aria-live="polite"></div>
 </header>
 
 <main class="cw-main" id="compwatch">
   <section class="cw-top-block">
     <h2>Top posts <span class="th">โพสต์เด่นตามยอดในตัวกรองนี้</span> <span class="cnt" id="cwTopCount"></span></h2>
     <div id="cwTop" class="cw-top"></div>
+    <div id="cwTopDetail" class="cw-top-detail" hidden></div>
   </section>
 
   <section class="cw-feed-block">

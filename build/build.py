@@ -29,6 +29,10 @@ def main():
     json.loads(raw_comp)  # validate
     comp_data = "window.SI_COMP_SOCIAL = " + raw_comp.rstrip() + ";\n"
     (ROOT / "src" / "comp-data.js").write_text(comp_data, encoding="utf-8")
+    raw_insights = (ROOT / "data" / "top_post_insights.json").read_text(encoding="utf-8")
+    json.loads(raw_insights)  # validate
+    insights_js = "window.SI_TOP_INSIGHTS = " + raw_insights.rstrip() + ";\n"
+    (ROOT / "src" / "top-insights.js").write_text(insights_js, encoding="utf-8")
     comp = (ROOT / "src/comp.js").read_text(encoding="utf-8")
     tpl = (ROOT / "templates/social_posts_template.csv").read_text(encoding="utf-8")
     example = (ROOT / "data/social_posts_EXAMPLE.csv").read_text(encoding="utf-8")
@@ -46,16 +50,17 @@ def main():
         " · saved ideas stay in this browser"
     )
 
-    def fill(html, trends_href, comp_href):
+    def fill(html, trends_href, comp_href, home_href):
         html = html.replace("/*__TEMPLATE_CSV__*/", js(tpl))
         html = html.replace("/*__TEMPLATE_XLSX_B64__*/", js(base64.b64encode(xlsx).decode("ascii")))
         html = html.replace("/*__EXAMPLE_CSV__*/", js(example))
         html = html.replace("/*__BUILD__*/", js(stamp))
         html = html.replace("/*__TRENDS_HREF__*/", trends_href)
         html = html.replace("/*__COMP_HREF__*/", comp_href)
+        html = html.replace("/*__HOME__*/", home_href)
         return html
 
-    pages = fill(page, "business-trends.html", "competitors.html")
+    pages = fill(page, "business-trends.html", "competitors.html", "index.html")
     pages = pages.replace(
         "<style>/*__CSS__*/</style>",
         '<link rel="stylesheet" href="src/style.css">',
@@ -72,11 +77,12 @@ def main():
             '<script src="src/archive.js"></script>',
             '<script src="src/app.js"></script>',
             '<script src="src/comp-data.js"></script>',
+            '<script src="src/top-insights.js"></script>',
             '<script src="src/comp.js"></script>',
         ]),
     )
 
-    offline = fill(page, "business-trends-offline.html", "competitors-offline.html")
+    offline = fill(page, "business-trends-offline.html", "competitors-offline.html", "dashboard-offline.html")
     offline = offline.replace("/*__CSS__*/", css)
     offline = offline.replace("<!--__SHEETJS__-->", "<script>\n" + sheet + "\n</script>")
     offline = offline.replace(
@@ -87,6 +93,7 @@ def main():
             "<script>\n" + archive + "\n</script>",
             "<script>\n" + app + "\n</script>",
             "<script>\n" + comp_data + "\n</script>",
+            "<script>\n" + insights_js + "\n</script>",
             "<script>\n" + comp + "\n</script>",
         ]),
     )
@@ -98,12 +105,12 @@ def main():
     (ROOT / "index.html").write_text(pages, encoding="utf-8")
     (ROOT / "dashboard-offline.html").write_text(offline, encoding="utf-8")
     write_trends()
-    write_competitors(comp_data, comp)
+    write_competitors(comp_data, insights_js, comp)
     print("index.html %d bytes" % len(pages.encode("utf-8")))
     print("dashboard-offline.html %d bytes" % len(offline.encode("utf-8")))
 
 
-def write_competitors(comp_data, comp):
+def write_competitors(comp_data, insights_js, comp):
     page = (ROOT / "src" / "comp-page.html").read_text(encoding="utf-8")
     css = (ROOT / "src" / "style.css").read_text(encoding="utf-8")
     stand = (ROOT / "src" / "comp-stand.css").read_text(encoding="utf-8")
@@ -112,18 +119,21 @@ def write_competitors(comp_data, comp):
         '<link rel="stylesheet" href="src/style.css">\n<link rel="stylesheet" href="src/comp-stand.css">',
     )
     online = online.replace("/*__HOME__*/", "index.html")
+    online = online.replace("/*__COMP_HREF__*/", "competitors.html")
     online = online.replace(
         "<!--__COMP_SCRIPTS__-->",
         '\n'.join([
             '<script src="src/comp-data.js"></script>',
+            '<script src="src/top-insights.js"></script>',
             '<script src="src/comp.js"></script>',
         ]),
     )
     offline = page.replace("<!--__COMP_HEAD__-->", "<style>\n" + css + "\n" + stand + "\n</style>")
     offline = offline.replace("/*__HOME__*/", "dashboard-offline.html")
+    offline = offline.replace("/*__COMP_HREF__*/", "competitors-offline.html")
     offline = offline.replace(
         "<!--__COMP_SCRIPTS__-->",
-        "<script>\n" + comp_data + "\n</script>\n<script>\n" + comp + "\n</script>",
+        "<script>\n" + comp_data + "\n</script>\n<script>\n" + insights_js + "\n</script>\n<script>\n" + comp + "\n</script>",
     )
     for name, html in (("competitors.html", online), ("competitors-offline.html", offline)):
         if "/*__" in html or "__COMP_" in html:

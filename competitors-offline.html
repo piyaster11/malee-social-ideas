@@ -12,7 +12,7 @@ body{margin:0;font-family:"Noto Sans Thai","Noto Sans",system-ui,-apple-system,"
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 .th{color:var(--mut);font-weight:500}
 h1 .th{display:block;font-size:.62em;color:#d1fae5}
-.top{background:linear-gradient(135deg,#0f766e,#065f46 60%,#14532d);color:#fff;padding:18px 0 10px;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.top{background:linear-gradient(135deg,#0f766e,#065f46 60%,#14532d);color:#fff;padding:18px 0 10px;position:relative;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .top .sub{margin:4px 0 0;font-size:13px;color:#d1fae5}.top .sub .th{color:#a7f3d0}
 .ttl{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
 h1{margin:0;font-size:26px;line-height:1.2}
@@ -28,7 +28,7 @@ h1{margin:0;font-size:26px;line-height:1.2}
 .legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:11.5px}
 .lg-flag{padding:2px 8px;border-radius:99px;background:#fff7ed;color:var(--warn);font-weight:600}
 .lg-flag.jay{background:#fef9c3;color:#854d0e}
-section{padding:26px 0 6px;scroll-margin-top:150px}
+section{padding:26px 0 6px;scroll-margin-top:56px}
 h2{font-size:21px;margin:0 0 10px}h2 .th{font-size:.72em;margin-left:4px}
 h3{font-size:14px;margin:0 0 8px}
 .note{font-size:12.5px;color:var(--mut);margin:4px 0 10px}
@@ -187,7 +187,7 @@ h1{font-size:20px}.top{position:static}section{scroll-margin-top:10px}.two{grid-
 .leadtag{font-size:11px;font-weight:700;color:#92400e;background:#fde68a;border-radius:6px;padding:1px 6px;display:inline-block;margin-bottom:4px}
 .thcard.match{outline:2px solid #0f766e}.thcard.dim{opacity:.4}
 @media(max-width:600px){.thgrid{grid-template-columns:1fr}}
-html,body{max-width:100%;overflow-x:hidden}
+html,body{max-width:100%;overflow-x:clip}
 .calwrap,.tblwrap{max-width:100%}
 .card,.ecard,.lcard,.thcard,.cap,.hook,.kv,.note,h1,h2{overflow-wrap:break-word}
 .evtag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;margin:0 0 6px}
@@ -282,6 +282,51 @@ details.arch>summary{cursor:pointer;font-weight:700;color:var(--brand);margin:6p
   .cw-filters .fg b{min-width:0;width:100%}
 }
 
+/* Shared sticky nav: always visible, no menu required on mobile. */
+.site-nav{position:sticky;top:0;z-index:80;display:flex;gap:8px;align-items:center;flex-wrap:nowrap;overflow-x:auto;background:#0b5f58;padding:7px 16px;box-shadow:0 2px 8px rgba(0,0,0,.18);scrollbar-width:none}
+.site-nav a{flex:0 0 auto;color:#ecfdf5;text-decoration:none;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.site-nav a:hover{background:rgba(255,255,255,.16)}
+.site-nav a[aria-current="page"]{background:#fff;color:#0f766e}
+.site-nav a.site-nav-cw{background:#fde68a;color:#78350f;font-weight:800}
+.site-nav a.site-nav-cw[aria-current="page"]{background:#fff;color:#0f766e;box-shadow:inset 0 0 0 2px #fde68a}
+@media(max-width:520px){
+  .site-nav{padding:6px 10px;gap:6px}
+  .site-nav a{font-size:12.5px;padding:6px 10px}
+}
+
+/* Scoreboard follows the Date / brand / platform filters. Keep this compact. */
+.cw-score{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin:8px 0 12px}
+.cw-score .cell{min-width:4.5em;min-height:0;height:auto;background:transparent;border:0;border-radius:0;padding:0;font-size:inherit;position:static}
+.cw-score .lab{display:block;font-size:10px;font-weight:800;color:var(--mut);letter-spacing:.03em}
+.cw-score .num{display:block;font-size:18px;font-weight:800;color:var(--brand);line-height:1.15}
+.cw-score .unit{display:none}
+.cw-score .freq{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.cw-score .freq .lab{margin-right:2px}
+.cw-score .hint{flex:1 1 100%;font-size:11px;color:var(--mut);margin:0}
+.cw-score .plat{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#f3f4f6;color:#374151}
+.cw-score .plat.fb{background:#dbeafe;color:#1d4ed8}
+.cw-score .plat.tt{background:#111;color:#fff}
+.cw-score .plat.x{background:#111;color:#fff}
+.cw-score .plat.ig{background:#fce7f3;color:#9d174d}
+
+/* Top-post / card Analysis panel */
+.cw-an{margin-top:4px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:5px 7px 6px;font-size:11.5px;line-height:1.4;color:#1f2937}
+.cw-an .k{font-size:10px;font-weight:800;color:#92400e;letter-spacing:.04em}
+.cw-an .why-short{margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cw-an.open .why-short{display:none}
+.cw-an .full{display:none;margin-top:4px}
+.cw-an.open .full{display:block}
+.cw-an .full p{margin:4px 0}
+.cw-an-more{margin-top:3px;border:0;background:none;color:var(--brand);font-weight:700;font-size:11px;padding:0;cursor:pointer}
+.cw-an-facts{color:#6b7280}
+.cw-top-detail{margin:0 0 10px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 12px}
+.cw-top-detail[hidden]{display:none}
+.cw-top-detail .cw-an{margin:0;border:0;background:transparent;padding:0}
+.cw-ins-note{font-size:12.5px;color:var(--mut);margin:0 0 8px}
+.cwpost{cursor:default}
+#cwTop .cwpost{cursor:pointer}
+
+
 /* Compact standalone competitor feed. Posts should appear in the first screen. */
 html:has(body.cw-page), body.cw-page{overflow-x:visible}
 body.cw-page{font-size:14px;line-height:1.4;background:var(--bg)}
@@ -370,22 +415,55 @@ body.cw-page .cw-top .cw-ico{flex:0 0 auto}
   body.cw-page .cw-top .cap{display:none}
 }
 
+/* Site nav + slim filter bar both stay in view. */
+body.cw-page .site-nav{padding-left:12px;padding-right:12px}
+body.cw-page .cw-slim{top:46px}
+body.cw-page .cw-slim .cw-score{max-width:1400px;margin:0 auto;padding:0 12px 8px;background:transparent;border:0;border-radius:0;gap:2px 16px}
+body.cw-page .cw-slim .cw-score .lab{color:#bbf7d0}
+body.cw-page .cw-slim .cw-score .num{font-size:16px;color:#fff}
+body.cw-page .cw-slim .cw-score .hint{color:#d1fae5}
+body.cw-page .cw-slim .cw-score .plat{background:rgba(255,255,255,.92)}
+body.cw-page .cw-slim .cw-score .plat.tt,body.cw-page .cw-slim .cw-score .plat.x{background:#111;color:#fff}
+body.cw-page .cw-top-detail{margin:0 0 8px;padding:8px 10px;font-size:12.5px}
+
+/* 1-line analysis on the compact top row; expand opens the strip under the row. */
+body.cw-page .cw-top .cw-an{padding:3px 5px 4px;font-size:10.5px;border-radius:6px}
+body.cw-page .cw-top .cw-an .why-short{-webkit-line-clamp:1}
+body.cw-page .cw-top .cw-an .full{display:none}
+body.cw-page .cw-top .cw-an-more{font-size:10px}
+body.cw-page .cw-top .cw-more{display:none}
+
+@media(max-width:700px){
+  body.cw-page .site-nav{padding-left:10px;padding-right:10px}
+  body.cw-page .cw-slim{top:42px}
+  body.cw-page .cw-slim .cw-score{padding:0 10px 6px}
+  body.cw-page .cw-slim .cw-score .num{font-size:15px}
+  body.cw-page .cw-slim .cw-score .hint{font-size:10px}
+  /* Keep the 1-line why visible even when the caption is hidden. */
+  body.cw-page .cw-top .cw-an{display:block}
+}
+
 </style>
 </head>
 <body class="cw-page">
+<nav class="site-nav" aria-label="Primary">
+  <a href="dashboard-offline.html">Ideas Board · กระดานไอเดีย</a>
+  <a class="site-nav-cw" href="competitors-offline.html" aria-current="page">🔍 Competitor Watch · โซเชียลคู่แข่ง</a>
+</nav>
 <header class="cw-slim">
   <div class="cw-slim-bar">
-    <a class="cw-back" href="dashboard-offline.html">← <span class="cw-back-short">Board</span><span class="cw-back-full">Ideas board · กระดานไอเดีย</span></a>
     <h1>Live competitors <span class="th">โซเชียลคู่แข่ง</span></h1>
     <span class="bdg real" id="cwBadge">Public posts · โพสต์สาธารณะ</span>
   </div>
   <div id="cwFilters" class="cw-filters"></div>
+  <div id="cwScore" class="cw-score" aria-live="polite"></div>
 </header>
 
 <main class="cw-main" id="compwatch">
   <section class="cw-top-block">
     <h2>Top posts <span class="th">โพสต์เด่นตามยอดในตัวกรองนี้</span> <span class="cnt" id="cwTopCount"></span></h2>
     <div id="cwTop" class="cw-top"></div>
+    <div id="cwTopDetail" class="cw-top-detail" hidden></div>
   </section>
 
   <section class="cw-feed-block">
@@ -3835,9 +3913,9 @@ window.SI_COMP_SOCIAL = {
       "platform": "tiktok",
       "date": "2026-11-28",
       "date_precision": "upload_date",
-      "caption": "นัดเพื่อนไปเมาท์ ชวนแฟนไปเดต",
-      "url": "https://www.tiktok.com/@tipco.online",
-      "permalink_known": false,
+      "caption": "นัดเพื่อนไปเมาท์ ชวนแฟนไปเดต \nพกจัสท์ สควีซด์เย็น ๆ ไปเปิดมู้ดจู๊ยซ์ด้วยกัน ✨\n\nกับน้ำสับปะรดหอมสุวรรณ 🍍 \nและน้ำทับทิมตูนิเซีย ❤️ \nวันหยุดนี้..อยากชวนใคร แท็กชวนด่วนเลย! #JustSqueezedbyTIPCO #JustSqueezedเปิดมู้ดจู๊ยซ์สิ #น้ำผลไม้ใหม่ของคนเมือง",
+      "url": "https://www.tiktok.com/@tipco.online/video/7712815235337604370",
+      "permalink_known": true,
       "views": 136,
       "likes": 2,
       "comments": 0,
@@ -3851,7 +3929,11 @@ window.SI_COMP_SOCIAL = {
       "account": "tipco.online",
       "hashtags": [],
       "themes": [],
-      "image": null
+      "image": {
+        "file": "media/competitors/tt-7712815235337604370.webp",
+        "width": 400,
+        "height": 400
+      }
     },
     {
       "brand": "Tipco",
@@ -4026,7 +4108,7 @@ window.SI_COMP_SOCIAL = {
       "platform": "tiktok",
       "date": "2026-11-12",
       "date_precision": "upload_date",
-      "caption": "สควีซด์จากผลไม้ 100% ✨ หวานฉ่ำ สดชื่นดีต่อใจ.. ดื่มเลย..  โมเมนต์ไหนก...",
+      "caption": "สควีซด์จากผลไม้ 100% ✨ หวานฉ่ำ สดชื่นดีต่อใจ.. ดื่มเลย..  โมเมนต์ไหนก็ไม่อ่อม! 🛒 “เปิดมู้ดจู๊ยซ์สิ” ได้แล้ววันนี้ 7-Eleven ทั่วประเทศ #JustSqueezedbyTIPCO #JustSqueezedเปิดมู้ดจู๊ยซ์สิ #น้ำผลไม้ใหม่ของคนเมือง",
       "url": "https://www.tiktok.com/@tipco.online/video/7707227296565824775",
       "permalink_known": true,
       "views": 187400,
@@ -4115,7 +4197,7 @@ window.SI_COMP_SOCIAL = {
       "platform": "tiktok",
       "date": "2026-11-04",
       "date_precision": "upload_date",
-      "caption": "สควีซด์จากผลไม้ 100% ✨ หอม.. หวานละมุน สดชื่นทุกหยด ดื่มเลย..  โมเมนต...",
+      "caption": "สควีซด์จากผลไม้ 100% ✨ หอม.. หวานละมุน สดชื่นทุกหยด ดื่มเลย..  โมเมนต์ไหนก็ไม่มอม! 🛒 “เปิดมู้ดจู๊ยซ์สิ” ได้แล้ววันนี้ 7-Eleven ทั่วประเทศ #JustSqueezedbyTIPCO #JustSqueezedเปิดมู้ดจู๊ยซ์สิ #น้ำผลไม้ใหม่ของคนเมือง",
       "url": "https://www.tiktok.com/@tipco.online/video/7704242210035731720",
       "permalink_known": true,
       "views": 175000,
@@ -8733,7 +8815,7 @@ window.SI_COMP_SOCIAL = {
       "platform": "tiktok",
       "date": "2026-11-23",
       "date_precision": "upload_date",
-      "caption": "✨อร่อยดี ได้ประโยชน์แบบอัพ อัพ!! ⬆️ นี่เลย “ใหม่ สูตรอัพเกรด นมเปรี้ย...",
+      "caption": "✨อร่อยดี ได้ประโยชน์แบบอัพ อัพ!! ⬆️ นี่เลย “ใหม่ สูตรอัพเกรด นมเปรี้ยวดัชมิลล์ ทริปเปิล อัพ” 🩵👀 . #DutchMill #นมเปรี้ยวดัชมิลล์ #นมเปรี้ยวดัชมิลล์ทริปเปิลอัพ #อร่อยดีมีประโยชน์แบบอัพๆ",
       "url": "https://www.tiktok.com/@dutchmill.yoghurtdrink/video/7711301412008791302",
       "permalink_known": true,
       "views": 442500,
@@ -10757,7 +10839,7 @@ window.SI_COMP_SOCIAL = {
       "platform": "tiktok",
       "date": "2026-11-29",
       "date_precision": "upload_date",
-      "caption": "🔥เปิดตัวสินค้าใหม่ #โปรเท็นนมโปรตีนสูงxภูวินทร์  💪เติมโปรตีนง่ายๆกับภ...",
+      "caption": "🔥เปิดตัวสินค้าใหม่ #โปรเท็นนมโปรตีนสูงxภูวินทร์  💪เติมโปรตีนง่ายๆกับภูวินทร์ “แค่ดื่ม Proten” 📸ทุกคำสั่งซื้อโปรเท็นในไลฟ์มีสิทธิ์รับ “รูปโพลารอยด์พร้อมลายเซ็น จำนวน 20 รางวัล” 📍ช่องทาง Live TikTok: @DutchMillDelivery ⏰พบกันวันที่ 30 พ.ย. 69 เวลา 19.10 - 20.10 น. นี้เท่านั้นนน! Hashtags #ProtenxPhuwin 🩵 . #ภูวินทร์ #phuwintang #นมโปรตีน",
       "url": "https://www.tiktok.com/@dutchmilldelivery/video/7713469721659657524",
       "permalink_known": true,
       "views": 8821,
@@ -12925,6 +13007,144 @@ window.SI_COMP_SOCIAL = {
 
 </script>
 <script>
+window.SI_TOP_INSIGHTS = {
+  "_readme": "Qualitative analysis for Top posts, keyed by post id (tt-{videoId}, x-{statusId}, or the Facebook image stem). why / learning / recommendation are written by a person from the collected caption and first frame; do not invent. Live median multiples are computed in the page from the current Date filter — do not treat stored numbers as the only why. write_top_insights.py lists new top ids that still need a panel; it does not overwrite these texts.",
+  "tt-7704194721794542869": {
+    "why_short": "First-frame pack shot of a 'chewable yoghurt drink' with visible fruit cubes — this clip led the 30-day sample by a wide margin.",
+    "why": "The cover is a tight pack shot of Dutch Mill drinkable yoghurt, Guava flavour, on a fluffy cream background. On-image copy leads with «ครั้งแรก! นมเปรี้ยวเคี้ยวได้» and points to fruit cubes plus a thick straw. The collected caption is a tasting hook: «เคี้ยวอร่อยที่ฟรุต บอกเลยว่า 2/10» and «มีชิ้นเนื้อฝรั่งเต็มคำสะใจ» (the rest of the caption was truncated in collection; the public description could not be refetched). Format is a TikTok video; duration was not collected. No celebrity is visible. In the 30-day all-brand sample this clip had 908,400 views.",
+    "learning": "A simple pack-shot cover that shows a new texture (fruit you can chew in a yoghurt drink) can far outrun this brand's typical TikTok views, even without a presenter.",
+    "recommendation": "For Malee juice or Malee Coco, shoot a short TikTok pack shot that shows a real fruit piece or coconut pulp in the pack, with a first-frame line like «ครั้งแรก! …» only if that product fact is true, and a one-line tasting CTA."
+  },
+  "tt-7711301412008791302": {
+    "why_short": "41-second 'upgraded formula' video of a young woman sipping several flavours, not a text-only launch card.",
+    "why": "The cover is a collage of a young woman in a uniform and headband, eyes closed, sipping Dutch Mill cartons in several fruit colours. The caption names the product: «ใหม่ สูตรอัพเกรด นมเปรี้ยวดัชมิลล์ ทริปเปิล อัพ» and «อร่อยดี ได้ประโยชน์แบบอัพ อัพ!!». Runtime is 41 seconds. In the 30-day sample this clip had 442,500 views.",
+    "learning": "A new-formula message works when the cover is a repeating, close-up drinking face across flavour SKUs, rather than a text-only launch card.",
+    "recommendation": "For a Malee juice or dairy SKU that has a real formula change, film a 30–45s TikTok of one talent tasting two or three flavours in tight close-up, and put the upgrade name in the first line of the caption."
+  },
+  "x-2122148900932870385": {
+    "why_short": "Official ambassador still of Xiao Zhan with if coconut water; 1,102 reposts on 16,720 views.",
+    "why": "The image is a beach campaign still: Xiao Zhan holding an if coconut-water bottle, labelled «if Global Brand Ambassador», headline «if MOMENT ดื่มอีฟ เอนจอยทุกโมเมนต์», plus on-image claims «หวานจากธรรมชาติ ไม่ใส่วัตถุกันเสีย ไม่เติมน้ำตาล» (competitor claims, not verified here). The caption names «พี่จ้าน อีฟ Global Brand Ambassador» and uses #เซียวจ้าน and #XiaoZhanIFGlobalBrandAmbassador. Format is an image post on X. This account only has two posts in the 30-day window, so a median multiple is a weak comparison; the standout collected fact is the share rate (1,102 reposts on 16,720 views, 1,261 likes).",
+    "learning": "A single official ambassador still, clearly named on the image and in the hashtags, can drive far more reposts than likes or views alone.",
+    "recommendation": "If Malee Coco has a cleared presenter still, post it on X with the talent's name in the caption and on the image, and keep any nutrition line as pack-legal text only after Legal (อย.) review."
+  },
+  "tt-7707227296565824775": {
+    "why_short": "13-second Just Squeezed Tunisia pomegranate launch with a 7-Eleven 'buy now' line — far ahead of Tipco's usual TikTok views.",
+    "why": "The cover is a high-chroma pack pour of Just Squeezed Tunisia pomegranate, with the headline «ความอิ่ม is Calling...», «เปิด! จัสท์ สควีซด์», and a 7-Eleven bug. The caption says «สควีซด์จากผลไม้ 100%» and «“เปิดมู้ดจู๊ยซ์สิ” ได้แล้ววันนี้ 7-Eleven ทั่วประเทศ». Runtime is 13 seconds. In the 30-day sample this clip had 187,400 views, against a quiet Tipco TikTok baseline.",
+    "learning": "A short, single-SKU launch with a clear retail CTA can dwarf a quiet account's usual view counts.",
+    "recommendation": "For Malee juice (NFC) or Malee Coco in 7-Eleven, post a 10–15s TikTok pour of one SKU with the flavour name on the first frame and a «ซื้อได้ที่ 7-Eleven วันนี้» end card."
+  },
+  "tt-7704242210035731720": {
+    "why_short": "Same 13-second Just Squeezed pattern, this time Homsuwan pineapple — the second clip in a matched pair.",
+    "why": "The cover repeats the Just Squeezed system for Homsuwan pineapple: «ความยม is Calling...», «เปิด! จัสท์ สควีซด์», 7-Eleven bug. The caption again points to 7-Eleven nationwide. Runtime is 13 seconds. In the 30-day sample this clip had 175,000 views, close behind the pomegranate twin dated 12 Nov.",
+    "learning": "A matched pair of short flavour films, same length and CTA, can both land in a brand's top posts rather than splitting the audience to zero.",
+    "recommendation": "Pair a Malee juice flavour line (for example orange and apple, or Malee Coco and one juice SKU) as two short TikToks in the same visual system, posted days apart, each with a 7-Eleven CTA."
+  },
+  "x-2123598452663714055": {
+    "why_short": "Teaser video whose cover hides the ambassador («อยู่ที่ไหนกันนะ?») and still drew 699 reposts.",
+    "why": "The cover is a green beach illustration, not the ambassador's face — matching the caption hook «พี่จ้าน อีฟ Global Brand Ambassador อยู่ที่ไหนกันนะ?». Format is a video on X. In the 30-day two-post set, views (11,301) and likes (751) sit below the other Xiao Zhan still; what remains strong is 699 reposts.",
+    "learning": "A hide-and-seek ambassador hook can still earn shares when the cover is not a celebrity close-up, but on this account it did not beat the clearer pack-and-face still.",
+    "recommendation": "For Malee Coco, test one X teaser that asks where the presenter is, then reply in-thread or the next day with the product still — only with a talent Malee has actually signed."
+  },
+  "fb-ifofficialTH-2026-11-29-1": {
+    "why_short": "Flavour-vote mechanic («รสต่อไปให้คุณเลือก») that requires a comment and a public share for a case prize.",
+    "why": "The cover shows a row of if bottles and a large «?» pack, headline «อีฟ รสต่อไป.. ให้คุณเลือก?». The caption asks people to comment a Thai flavour they want, use #อีฟรสต่อไปให้คุณเลือก, like the post and share it publicly, to win 1 case (10 prizes). The activity runs from this post's date (29 Nov 2026) through 5 Dec 2026, with winners on 9 Dec. Collected engagement: 445 reactions, 372 comments and 372 shares — the last two match the required actions. Facebook views were not visible.",
+    "learning": "A vote-and-win post that requires a public share will inflate comments and shares relative to a brand's usual Facebook reactions.",
+    "recommendation": "For Malee juice, run a Facebook flavour vote («น้ำส้มสูตรไหนที่อยากให้มาลีทำต่อ») with a short, clear rule set and a modest pack prize, and have Legal review the mechanic before going live."
+  },
+  "tt-7713469721659657524": {
+    "why_short": "93-second Proten launch with Phuwin, a same-day TikTok Live, and 20 signed Polaroid prizes — likes ran far ahead of views.",
+    "why": "The cover is a Live announcement still: «โปรเท็นนมโปรตีนสูง x ภูวินทร์», TikTok LIVE 30 Nov 19.10–20.10, 20 signed Polaroids, and two Proten cartons. The caption repeats the talent, the live time, and the prize, plus #โปรเท็นนมโปรตีนสูงxภูวินทร์. Runtime is 93 seconds, posted 29 Nov, the day before the Live. In the 30-day sample likes (889) ran far ahead of this brand's typical TikTok likes, while views (8,821) stayed closer to the usual range.",
+    "learning": "A presenter plus a time-boxed Live and a merch prize can lift likes even when views stay close to the brand's usual range.",
+    "recommendation": "If Malee dairy or a protein-adjacent SKU is cleared for a Live, post a same-day TikTok still that names the talent, the exact ICT start time, and one concrete viewer prize."
+  },
+  "fb-CocomaxThailand-2026-11-27-2": {
+    "why_short": "Billkin presenter plus a buy-6-and-comment contest for 10 signed caps, with a 7-Eleven path.",
+    "why": "The cover is Billkin in a white uniform pointing at «บิวกิ้นพลัสละ คุณล่ะพลัสยัง?» with a signed Coco Max cap (10 prizes) and the Plus Magnesium 350 ml bottle. The caption requires a follow, a public share, a purchase of 6× 350 ml at 7-Eleven / 7-Delivery / All Online, and a receipt photo comment, from 27 Nov to 11 Dec 2026 (winners 18 Dec). Collected reactions: 819. Facebook views were not visible.",
+    "learning": "A presenter question plus a receipt-upload prize tied to a specific pack size gives Facebook a clear action and a shop path.",
+    "recommendation": "For Malee Coco 350 ml, try a Facebook contest that asks for a 7-Eleven receipt photo and a one-line «when do you take a coconut break?», only if Legal signs off the mechanic — do not copy Billkin or the magnesium claim."
+  },
+  "fb-DutchieYoghurt-2026-11-27-2": {
+    "why_short": "New Dutchie probiotic cup range shown as five fruit-topped SKUs, with no contest in the caption.",
+    "why": "The cover is a bright product lineup under «เติมโพรไบโอติกแบบไม่จำเจ» — five Dutchie cups with visible fruit pieces (mixed fruit, cereal, strawberry, nata de coco, original). The caption lists those flavours and names BB-12 (a competitor health claim, not verified here). Collected reactions: 838. Facebook views were not visible. This is a product-line launch still, not a prize post.",
+    "learning": "A new cup-line launch with a colour-coded flavour lineup can earn strong Facebook reactions even without a contest.",
+    "recommendation": "For a Malee dairy or yoghurt-style cup, post a Facebook lineup still of three to five flavours with visible fruit pieces, and keep any probiotic wording as pack-legal text after Legal (อย.) review."
+  },
+  "tt-7712694078256778517": {
+    "why_short": "Same-day TikTok Live invite with Jimmy and a 20-winner signed-photo prize for Deena's new look.",
+    "why": "The cover reads «ดีน่าโฉมใหม่ x JIMMY», «พบกันวันนี้!! 19.10–20.10 น.», @DUTCH MILL DELIVERY, 20 Polaroid prizes, and a row of new Deena packs. Runtime is 61 seconds, dated 27 Nov. The collected caption starts «วันนี้อย่าลืม! มาพบกันที่ LIVE พิเศษกับสินค้าดีน่า!». In the 7-day sample this clip had 11,400 views and 694 likes.",
+    "learning": "A same-day «พบกันวันนี้» Live card with a named talent and a small merch prize is how this shop account tees up a product drop.",
+    "recommendation": "For Malee juice or Malee Coco on TikTok Live, post a same-day vertical still with the contracted talent (if any), the exact ICT time, and one new pack shot."
+  },
+  "tt-7712847637745028373": {
+    "why_short": "11-second teaser of signed Jimmy Polaroids for «ดีน่า โฉมใหม่», with the 20-winner prize on the first frame.",
+    "why": "The cover is a scatter of signed Polaroids of Jimmy, the Dutch Mill logo, and «ดีน่า โฉมใหม่ x Jimmy ใครจะเป็นผู้โชคดี 20 ท่านนี้». Runtime is 11 seconds. The collected caption is short: «รอเลยค้าบบบ» plus #ดีน่าโฉมใหม่xJimmy and talent hashtags. In the 7-day sample: 4,255 views and 663 likes.",
+    "learning": "A very short merch-and-talent teaser can rack up likes even when the caption is thin, if the prize is visible on the first frame.",
+    "recommendation": "If Malee runs a talent signing, cut an 8–12s TikTok of the signed stills only, and put the prize count on the cover."
+  },
+  "fb-DutchieYoghurt-2026-11-24-5": {
+    "why_short": "Receipt-and-share contest for Dutchie Bio in dust season, led by a high-value Dyson prize.",
+    "why": "The cover says «เอาใจนักป้ายยา กับฤดูฝุ่นที่กำลังจะมา… ลุ้นรับเครื่องฟอกอากาศ Dyson ฟรี!», dates 24 Nov–8 Dec 2026, Bio bottles, a Dyson Big+Quiet Formaldehyde BP03 (stated 37,900 baht) and 20× TrueMoney 500. Rules: buy at 7-Eleven, comment a receipt photo plus a 'ป้ายยา' answer, like and share publicly (winners 15 Dec). Collected reactions: 80 — smaller than the Billkin and probiotic lineup posts, but the high-ticket prize still puts it in a 7-day top row. Facebook views were not visible. The dust-season hook is the brand's framing, not a verified health claim.",
+    "learning": "A high-ticket prize can put a Facebook post into a short-window top list even when raw reactions are modest; the hook is the prize and the share rule, not a view count.",
+    "recommendation": "For Malee juice at 7-Eleven, if the brand wants a share-to-enter post, use a modest, relevant prize and a short question, and have Legal review — do not lean on a health claim about dust or lungs."
+  },
+  "fb-CocomaxThailand-2026-11-26-3": {
+    "why_short": "Situational 'waiting for the idol' still for the new Plus Magnesium SKU, with 7-Eleven links and no contest.",
+    "why": "The cover shows a fan at a barrier holding a phone, with «รอเมนจนเอา แต่เจอเขาต้องกรี๊ดให้สุด ขอเบรกพลัสเติมแรงก่อน!» and a flying Cocomax Plus Magnesium bottle. The caption matches that wait-and-cheer scene («มารอเมนมาตั้งแต่เช้า») and adds 7-Eleven / All Online links. Collected reactions: 648. Facebook views were not visible. This is a scene launch, not a prize post.",
+    "learning": "A very specific fan-moment scene can launch a new coconut SKU without a contest.",
+    "recommendation": "For Malee Coco, test one Facebook still of a real Thai wait-it-out moment (queue, commute, rehearsal) with the pack in-hand and a 7-Eleven link — do not copy the magnesium claim."
+  },
+  "tt-7678327012502670600": {
+    "why_short": "6-second Foremost Chocolate clip aimed at parents and kids; 61.5 million views in the all-collected set.",
+    "why": "No thumbnail was collected for this older post (it sits outside the 31 Oct–30 Nov 2026 window), so this note uses the caption, length and counts only. The caption is a parent-and-child hook: «อร่อยถูกใจลูก ประโยชน์ถูกใจคุณพ่อคุณแม่ โฟร์โมสต์ ช็อกโกแลต». Runtime is 6 seconds. Collected counts: 61,500,000 views and 18,500 likes. Those figures are lifetime views as collected, not 30-day views.",
+    "learning": "A very short, clearly labelled flavour clip with a parent-and-child payoff can accumulate a very large lifetime view count on a milk brand's TikTok.",
+    "recommendation": "For Malee dairy, test a 6–8s TikTok that names one flavour in the first line and speaks to both the child and the parent, without copying unverified health claims."
+  },
+  "tt-7664141388161895700": {
+    "why_short": "15-second 'What's in my bag' clip that plants Foremost as a taste accessory; 40.6 million views.",
+    "why": "No thumbnail was collected for this older post, so this note uses the caption, length and counts only. The caption is a bag-dump hook: «What's in my bag ฉบับคน Taste ดี ก็ต้องมี Foremost ด้วย». Runtime is 15 seconds. Collected counts: 40,600,000 views and 20,300 likes (lifetime as collected).",
+    "learning": "A familiar TikTok format (what's in my bag) can carry a pack as an everyday 'taste' item rather than as a hard sell.",
+    "recommendation": "For Malee juice or Malee Coco, film a 12–15s 'what's in my bag' TikTok where the pack is one of three everyday objects, with the brand name spoken once at the end."
+  },
+  "tt-7663377205472464149": {
+    "why_short": "59-second behind-the-scenes 'brake' clip on the Cocomax shop account; 36.6 million views.",
+    "why": "No thumbnail was collected for this older post, so this note uses the caption, length and counts only. The caption invites a backstage look: «ส่องเบื้องหลังผู้นำด้านการเบรก บอกเลยว่าทั้งหล่อ ทั้งเท่ ทั้งน่ารัก». Runtime is 59 seconds — longer than the other all-collected toppers. Collected counts: 36,600,000 views and 31,900 likes (lifetime as collected).",
+    "learning": "A longer behind-the-scenes cut can still sit among a coconut brand's all-time view leaders, especially when the hook is a person, not a pack shot.",
+    "recommendation": "If Malee Coco has a cleared presenter, post one 45–60s TikTok of a real behind-the-scenes moment (set, travel, packing) and keep the product in frame without inventing a talent Malee has not signed."
+  },
+  "tt-7663358635728243989": {
+    "why_short": "15-second Billkin line «คนไทยต้องเบรก!» for Cocomax Break; 33.9 million views.",
+    "why": "No thumbnail was collected for this older post, so this note uses the caption, length and counts only. The caption leads with a presenter line: «บิวกิ้นลั่น คนไทยต้องเบรก!» and names Cocomax Break. Runtime is 15 seconds. Collected counts: 33,900,000 views and 24,500 likes (lifetime as collected).",
+    "learning": "A short, shoutable presenter line tied to a product name can hold a very large lifetime view count.",
+    "recommendation": "For Malee Coco, if a presenter is contracted, cut a 10–15s TikTok around one cleared spoken line and the pack name — do not copy «คนไทยต้องเบรก»."
+  },
+  "tt-7693160312593288469": {
+    "why_short": "15-second 'don't overthink it — just grab Foremost' habit hook; 29.5 million views.",
+    "why": "No thumbnail was collected for this older post, so this note uses the caption, length and counts only. The caption is a habit shortcut: «ถ้าเป็นคำอาจจะต้องคิดนาน แต่ถ้าเป็น Foremost ไม่ต้องคิด หยิบดื่มไ…». Runtime is 15 seconds. Collected counts: 29,500,000 views and 15,400 likes (lifetime as collected).",
+    "learning": "A 'don't think, just pick it up' line can travel far when the brand is already a default milk choice.",
+    "recommendation": "For Malee juice in a convenience-store pack, test a 12–15s TikTok of a hand grabbing the pack from a fridge with a caption like «ไม่ต้องคิด หยิบมาลี» — only as a habit line, not a health claim."
+  },
+  "tt-7698311600729541895": {
+    "why_short": "6-second Foremost Omega Smart clip that leads with a long-running sales-rank claim; 27.2 million views.",
+    "why": "No thumbnail was collected for this older post, so this note uses the caption, length and counts only. The caption says «โฟร์โมสต์ โอเมก้า สมาร์ท การันตีคุณภาพ นมยอดขายอันดับ 1 ยาวนานถึง 7 ป…» (a competitor sales claim, not verified here). Runtime is 6 seconds. Collected counts: 27,200,000 views and 8,520 likes (lifetime as collected).",
+    "learning": "A very short SKU bumper that opens on a rank or quality line can still gather a large lifetime view count — but that line is a claim that needs evidence.",
+    "recommendation": "For Malee dairy, a 6s SKU bumper is worth testing, but any 'no. 1' or nutrition line must be pack-legal text after Legal (อย.) and a check of the evidence, not a copy of this caption."
+  },
+  "tt-7669716081484762386": {
+    "why_short": "10-second 'mum already checked' clip for children's energy; 26.6 million views.",
+    "why": "No thumbnail was collected for this older post, so this note uses the caption, length and counts only. The caption is a parent-trust hook: «อยากให้ลูกได้สนุกและเติมพลังเต็มที่ในทุกๆวัน แม่เช็กมาแล้วต้องโฟร์โมส…». Runtime is 10 seconds. Collected counts: 26,600,000 views and 8,919 likes (lifetime as collected).",
+    "learning": "A short 'a parent already checked this' line can carry a kids' milk SKU to a very large lifetime view count.",
+    "recommendation": "For Malee dairy aimed at families, test a 8–12s TikTok voiced as a parent who has already chosen the pack, and keep any benefit line as pack-legal text after Legal (อย.) review."
+  },
+  "tt-7698310763462610183": {
+    "why_short": "15-second 'new formula' clip for Foremost Omega Smart that leads on a DHA-increase claim; 23.6 million views.",
+    "why": "No thumbnail was collected for this older post, so this note uses the caption, length and counts only. The caption says «ใหม่ สูตรที่เหนือกว่าเดิม โฟร์โมสต์ โอเมก้า สมาร์ท มี DHA เพิ่มขึ้น 6…» (a competitor nutrition claim, not verified here). Runtime is 15 seconds. Collected counts: 23,600,000 views and 7,355 likes (lifetime as collected). This sits next to another Omega Smart clip from the same date (26 Oct).",
+    "learning": "A formula-upgrade caption can still rank among all-time views when it names a specific nutrient change — but that change is a claim that needs evidence.",
+    "recommendation": "If a Malee dairy or juice SKU has a real, approved formula change, film a 12–15s TikTok that names the change in pack-legal words after Legal (อย.) review; do not copy this DHA figure."
+  }
+};
+
+</script>
+<script>
 /* Competitor social tab. Reads window.SI_COMP_SOCIAL. Real collected posts only. */
 (function(){
   function $(s, r){return (r||document).querySelector(s)}
@@ -12932,6 +13152,9 @@ window.SI_COMP_SOCIAL = {
   function nf(n){if(n==null||n==="")return "—"; n=Number(n); if(!isFinite(n))return "—"; return n.toLocaleString("en-US")}
   var DATA=window.SI_COMP_SOCIAL;
   if(!DATA||!$("#compwatch"))return;
+  var INSIGHTS=window.SI_TOP_INSIGHTS||{};
+  var LAST_POSTS=[];
+  var LAST_TOP=[];
 
   var ST={brand:"all", plat:"all", range:"30"};
   var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -12962,6 +13185,12 @@ window.SI_COMP_SOCIAL = {
     if(ST.plat!=="all"&&p.platform!==ST.plat)return false;
     return inRange(p);
   }
+  function rangePhrase(){
+    return {7:"in the last 7 days",30:"in the last 30 days",all:"in all collected"}[ST.range]||"in this period";
+  }
+  function rangeLabel(){
+    return {7:"Last 7 days · 7 วัน",30:"Last 30 days · 30 วัน",all:"All collected · ทั้งหมดที่เก็บ"}[ST.range]||"This period";
+  }
   function platLabel(k){
     return {facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",x:"X"}[k]||k;
   }
@@ -12988,6 +13217,23 @@ window.SI_COMP_SOCIAL = {
   }
   function score(p){
     return (p.views||0)*0.01 + (p.likes||0) + (p.reactions||0) + (p.comments||0)*2 + (p.shares||0);
+  }
+  function postId(p){
+    var u=p.url||"";
+    var m;
+    if(p.platform==="tiktok"){
+      m=u.match(/\/video\/(\d+)/);
+      if(m)return "tt-"+m[1];
+    }
+    if(p.platform==="x"){
+      m=u.match(/\/status\/(\d+)/);
+      if(m)return "x-"+m[1];
+    }
+    if(p.image&&p.image.file){
+      var base=p.image.file.split("/").pop().replace(/\.(webp|jpe?g|png)$/i,"");
+      if(base)return base;
+    }
+    return [p.brand,p.platform,p.date,(p.caption||"").slice(0,40)].join("|");
   }
   function brandLogo(name, post){
     if(post&&post.logo&&post.logo.file)return post.logo.file;
@@ -13030,7 +13276,59 @@ window.SI_COMP_SOCIAL = {
   function needsMore(text){
     return (text||"").length>72;
   }
-  function postCard(p){
+  function median(arr){
+    var a=arr.filter(function(v){return v!=null&&isFinite(Number(v))}).map(Number).sort(function(x,y){return x-y});
+    if(!a.length)return null;
+    var m=Math.floor(a.length/2);
+    return a.length%2?a[m]:(a[m-1]+a[m])/2;
+  }
+  function fmtMult(v, m){
+    if(v==null||m==null||!m)return "";
+    var x=Number(v)/Number(m);
+    if(!isFinite(x))return "";
+    return (x>=10?x.toFixed(1).replace(/\.0$/,""):x.toFixed(1))+"x";
+  }
+  function liveFacts(p, posts){
+    var peers=(posts||[]).filter(function(x){return x.brand===p.brand&&x.platform===p.platform});
+    var n=peers.length;
+    var bits=[];
+    function add(label, val, key){
+      if(val==null)return;
+      var med=median(peers.map(function(x){return x[key]}));
+      var m=fmtMult(val, med);
+      if(!m)return;
+      var weak=n<2?" (n="+n+", weak comparison)":" (n="+n+")";
+      bits.push(m+" this brand's median "+platLabel(p.platform)+" "+label+" in the current filter"+weak);
+    }
+    add("views", p.views, "views");
+    add("likes", p.likes, "likes");
+    add("reactions", p.reactions, "reactions");
+    return bits;
+  }
+  function analysisPanel(p, posts, opts){
+    opts=opts||{};
+    var id=postId(p);
+    var ins=INSIGHTS[id];
+    if(!ins||typeof ins!=="object"||!(ins.why||ins.why_short))return "";
+    var facts=liveFacts(p, posts);
+    var factsHtml=facts.length?'<p class="cw-an-facts">In this filter: '+esc(facts.join("; "))+'.</p>':"";
+    var why=ins.why||ins.why_short||"";
+    var short=ins.why_short||why;
+    var open=opts.open?" open":"";
+    var moreLab=opts.open?"Less · ย่อ":"More · เพิ่ม";
+    return '<div class="cw-an'+open+'" data-an="'+esc(id)+'">'+
+      '<div class="k">Analysis</div>'+
+      '<p class="why-short">'+esc(short)+'</p>'+
+      '<div class="full">'+
+        '<p><b>Why it worked.</b> '+esc(why)+'</p>'+
+        factsHtml+
+        (ins.learning?'<p><b>Key learning.</b> '+esc(ins.learning)+'</p>':'')+
+        (ins.recommendation?'<p><b>Recommendation for Malee.</b> '+esc(ins.recommendation)+'</p>':'')+
+      '</div>'+
+      '<button type="button" class="cw-an-more" data-an-more="1">'+moreLab+'</button>'+
+    '</div>';
+  }
+  function postCard(p, posts, where){
     var logo=brandLogo(p.brand,p);
     var logoHtml=logo?'<img class="cw-logo" src="'+esc(logo)+'" alt="" width="32" height="32">':'<span class="cw-logo-ph" aria-hidden="true"></span>';
     var cap=p.caption||"(no caption collected)";
@@ -13040,12 +13338,14 @@ window.SI_COMP_SOCIAL = {
       ?'<a class="cw-open" href="'+esc(p.url)+'" target="_blank" rel="noopener">Open post · เปิดโพสต์</a>'
       :'<a class="cw-open" href="'+esc(p.url)+'" target="_blank" rel="noopener">Open page · เปิดเพจ</a><span class="note"> permalink not exposed</span>';
     var ours=p.brand==="Malee"?" ours":"";
-    return '<article class="cwpost '+platCls(p.platform)+ours+'">'+
+    var pid=postId(p);
+    var analysis=analysisPanel(p, posts, {compact:where==="top"});
+    return '<article class="cwpost '+platCls(p.platform)+ours+'" data-pid="'+esc(pid)+'">'+
       mediaBlock(p)+
       '<div class="cw-body">'+
         '<div class="cw-meta">'+logoHtml+'<div class="cw-who"><b>'+esc(p.brand)+'</b><span class="dt">'+esc(fmtDate(p.date))+'</span></div>'+ico(p.platform)+'</div>'+
         '<p class="cap">'+esc(cap)+'</p>'+more+
-        engBits(p)+flags+link+
+        engBits(p)+flags+analysis+link+
       '</div></article>';
   }
 
@@ -13058,13 +13358,19 @@ window.SI_COMP_SOCIAL = {
   }
 
   function winLine(brand){
-    var c=DATA.counts[brand]||{};
+    var posts=(DATA.posts||[]).filter(function(p){
+      if(p.brand!==brand)return false;
+      if(ST.plat!=="all"&&p.platform!==ST.plat)return false;
+      return inRange(p);
+    });
+    var c={};
+    posts.forEach(function(p){c[p.platform]=(c[p.platform]||0)+1});
     var parts=["facebook","tiktok","instagram","x"].filter(function(k){return c[k]}).map(function(k){
       return c[k]+" "+platLabel(k);
     });
-    var total=["facebook","tiktok","instagram","x"].reduce(function(s,k){return s+(c[k]||0)},0);
-    if(!total)return '<div class="cw-win empty">0 posts in the 30-day window</div>';
-    return '<div class="cw-win">'+total+' in 30 days · '+esc(parts.join(" · "))+'</div>';
+    var total=posts.length;
+    if(!total)return '<div class="cw-win empty">0 posts '+esc(rangePhrase())+'</div>';
+    return '<div class="cw-win">'+total+' posts '+esc(rangePhrase())+' · '+esc(parts.join(" · "))+'</div>';
   }
 
   function renderFilters(){
@@ -13084,8 +13390,36 @@ window.SI_COMP_SOCIAL = {
       '<div class="fg"><b>Date · ช่วงเวลา</b> '+chips("range",ranges,function(it){return it[1]})+'</div>';
   }
 
+  function renderScore(posts){
+    var el=$("#cwScore");
+    if(!el)return;
+    var n=posts.length;
+    var viewsPosts=posts.filter(function(p){return p.views!=null});
+    var views=viewsPosts.reduce(function(s,p){return s+(Number(p.views)||0)},0);
+    var likesPosts=posts.filter(function(p){return p.likes!=null||p.reactions!=null});
+    var likes=posts.reduce(function(s,p){return s+(Number(p.likes)||0)+(Number(p.reactions)||0)},0);
+    var plat={};
+    posts.forEach(function(p){plat[p.platform]=(plat[p.platform]||0)+1});
+    var badges=["facebook","tiktok","instagram","x"].filter(function(k){return plat[k]}).map(function(k){
+      return '<span class="plat '+platCls(k)+'">'+esc(platLabel(k))+' '+esc(nf(plat[k]))+'</span>';
+    }).join("");
+    var viewHint=viewsPosts.length
+      ?(nf(views)+" views on "+nf(viewsPosts.length)+" posts"+(ST.range==="all"?" (includes older collected posts)":""))
+      :"no view counts in this filter (Facebook often shows reactions, not views)";
+    el.innerHTML=
+      '<div class="cell"><span class="lab">Posts · โพสต์</span><span class="num" id="cwScorePosts">'+esc(nf(n))+'</span></div>'+
+      '<div class="cell"><span class="lab">Likes / reactions</span><span class="num" id="cwScoreLikes">'+esc(nf(likes))+'</span></div>'+
+      '<div class="cell"><span class="lab">Views</span><span class="num" id="cwScoreViews">'+esc(viewsPosts.length?nf(views):"—")+'</span></div>'+
+      '<div class="freq"><span class="lab">Frequency</span>'+badges+'</div>'+
+      '<p class="hint">'+esc(rangeLabel())+' · '+esc(viewHint)+'. Frequency is the post count in this filter, not posts per week.</p>';
+  }
+
   function renderInsights(){
-    $("#cwInsights").innerHTML=(DATA.insights||[]).map(function(ins){
+    var note="";
+    if(ST.range!=="30"||ST.brand!=="all"||ST.plat!=="all"){
+      note='<p class="cw-ins-note">The notes below were written from the 31 Oct–30 Nov 2026 collection. The scoreboard, Top posts (and their Analysis), brand-card counts and the feed above follow the filters you picked — currently '+esc(rangeLabel())+(ST.brand!=="all"?" · "+ST.brand:"")+(ST.plat!=="all"?" · "+platLabel(ST.plat):"")+'.</p>';
+    }
+    $("#cwInsights").innerHTML=note+(DATA.insights||[]).map(function(ins){
       return '<div class="cw-ins"><span class="tag">Analysis · บทวิเคราะห์ จากข้อมูลที่เก็บได้เท่านั้น</span><b>'+esc(ins.title_en)+'</b><span class="th">'+esc(ins.title_th)+'</span><p>'+esc(ins.body_en)+'</p><p class="th">'+esc(ins.body_th)+'</p></div>';
     }).join("");
   }
@@ -13121,25 +13455,44 @@ window.SI_COMP_SOCIAL = {
     });
   }
 
+  function openTopDetail(pid){
+    var el=$("#cwTopDetail");
+    if(!el)return;
+    var p=LAST_TOP.filter(function(x){return postId(x)===pid})[0];
+    if(!p){ el.hidden=true; el.innerHTML=""; return; }
+    var ins=INSIGHTS[pid];
+    if(!ins||!(ins.why||ins.why_short)){ el.hidden=true; el.innerHTML=""; return; }
+    el.hidden=false;
+    el.innerHTML='<div class="cw-who" style="margin-bottom:4px"><b>'+esc(p.brand)+'</b> · '+esc(platLabel(p.platform))+' · '+esc(fmtDate(p.date))+'</div>'+
+      analysisPanel(p, LAST_POSTS, {open:true});
+    var btn=el.querySelector("[data-an-more]");
+    if(btn)btn.textContent="Less · ย่อ";
+  }
+
   function renderTop(posts){
     var top=posts.slice().sort(function(a,b){return score(b)-score(a)}).filter(function(p){return score(p)>0}).slice(0,8);
+    LAST_TOP=top;
     $("#cwTopCount").textContent=top.length?("top "+top.length+" by engagement"):"";
+    var detail=$("#cwTopDetail");
+    if(detail){ detail.hidden=true; detail.innerHTML=""; }
     if(!top.length){
       $("#cwTop").innerHTML='<p class="note">No scored posts in this filter. Engagement is hidden on some public views, and Instagram posts were not collected in this run.</p>';
       return;
     }
-    $("#cwTop").innerHTML=top.map(postCard).join("");
+    $("#cwTop").innerHTML=top.map(function(p){return postCard(p, posts, "top")}).join("");
   }
 
   function renderFeed(){
     var posts=filteredPosts();
+    LAST_POSTS=posts;
     $("#cwPostCount").textContent=posts.length+" posts";
+    renderScore(posts);
     renderTop(posts);
     if(!posts.length){
       $("#cwFeed").innerHTML='<p class="note">No posts match these filters. Instagram posts were not collected in this run, so an Instagram filter will be empty even when follower counts exist.</p>';
       return;
     }
-    $("#cwFeed").innerHTML=posts.map(postCard).join("");
+    $("#cwFeed").innerHTML=posts.map(function(p){return postCard(p, posts, "feed")}).join("");
   }
 
   function renderCov(){
@@ -13166,13 +13519,40 @@ window.SI_COMP_SOCIAL = {
     render();
   });
   document.addEventListener("click",function(e){
-    var b=e.target.closest("#compwatch [data-more]");
-    if(!b)return;
-    e.preventDefault();
-    var cap=b.previousElementSibling;
-    if(!cap||!cap.classList.contains("cap"))return;
-    var open=cap.classList.toggle("open");
-    b.textContent=open?"Less · ย่อ":"More · เพิ่ม";
+    var more=e.target.closest("#compwatch [data-more]");
+    if(more){
+      e.preventDefault();
+      var body=more.closest(".cw-body");
+      var cap=body&&body.querySelector(".cap");
+      if(!cap)return;
+      var open=cap.classList.toggle("open");
+      more.textContent=open?"Less · ย่อ":"More · เพิ่ม";
+      return;
+    }
+    var anMore=e.target.closest("#compwatch [data-an-more]");
+    if(anMore){
+      e.preventDefault();
+      var pan=anMore.closest(".cw-an");
+      var card=anMore.closest(".cwpost");
+      if(card&&card.closest("#cwTop")){
+        var detail=$("#cwTopDetail");
+        if(detail&&!detail.hidden&&detail.querySelector('[data-an="'+card.dataset.pid+'"]')){
+          detail.hidden=true;
+          detail.innerHTML="";
+          return;
+        }
+        openTopDetail(card.dataset.pid);
+        return;
+      }
+      if(!pan)return;
+      var isOpen=pan.classList.toggle("open");
+      anMore.textContent=isOpen?"Less · ย่อ":"More · เพิ่ม";
+      return;
+    }
+    var topCard=e.target.closest("#cwTop .cwpost");
+    if(topCard&&!e.target.closest("a,button")){
+      openTopDetail(topCard.dataset.pid);
+    }
   });
 
   render();

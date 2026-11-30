@@ -85,3 +85,31 @@ body.cw-page .cw-top .cw-ico{flex:0 0 auto}
   body.cw-page .cw-top .cw-body{padding:4px 5px 5px}
   body.cw-page .cw-top .cap{display:none}
 }
+
+/* Site nav + slim filter bar both stay in view. */
+body.cw-page .site-nav{padding-left:12px;padding-right:12px}
+body.cw-page .cw-slim{top:46px}
+body.cw-page .cw-slim .cw-score{max-width:1400px;margin:0 auto;padding:0 12px 8px;background:transparent;border:0;border-radius:0;gap:2px 16px}
+body.cw-page .cw-slim .cw-score .lab{color:#bbf7d0}
+body.cw-page .cw-slim .cw-score .num{font-size:16px;color:#fff}
+body.cw-page .cw-slim .cw-score .hint{color:#d1fae5}
+body.cw-page .cw-slim .cw-score .plat{background:rgba(255,255,255,.92)}
+body.cw-page .cw-slim .cw-score .plat.tt,body.cw-page .cw-slim .cw-score .plat.x{background:#111;color:#fff}
+body.cw-page .cw-top-detail{margin:0 0 8px;padding:8px 10px;font-size:12.5px}
+
+/* 1-line analysis on the compact top row; expand opens the strip under the row. */
+body.cw-page .cw-top .cw-an{padding:3px 5px 4px;font-size:10.5px;border-radius:6px}
+body.cw-page .cw-top .cw-an .why-short{-webkit-line-clamp:1}
+body.cw-page .cw-top .cw-an .full{display:none}
+body.cw-page .cw-top .cw-an-more{font-size:10px}
+body.cw-page .cw-top .cw-more{display:none}
+
+@media(max-width:700px){
+  body.cw-page .site-nav{padding-left:10px;padding-right:10px}
+  body.cw-page .cw-slim{top:42px}
+  body.cw-page .cw-slim .cw-score{padding:0 10px 6px}
+  body.cw-page .cw-slim .cw-score .num{font-size:15px}
+  body.cw-page .cw-slim .cw-score .hint{font-size:10px}
+  /* Keep the 1-line why visible even when the caption is hidden. */
+  body.cw-page .cw-top .cw-an{display:block}
+}

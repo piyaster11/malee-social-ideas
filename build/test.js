@@ -90,6 +90,34 @@ function staticChecks(){
   const inWin = comp.posts.filter(p=>p.in_window);
   const withImg = inWin.filter(p=>p.image && p.image.file);
   check(withImg.length>=100, "most in-window posts have a stored thumbnail ("+withImg.length+"/"+inWin.length+")");
+  check(withImg.length===inWin.length, "every in-window post has a stored thumbnail after recoveries ("+withImg.length+"/"+inWin.length+")");
+  const tipco28 = comp.posts.find(p => (p.url||"").includes("7712815235337604370"));
+  check(!!tipco28 && tipco28.permalink_known===true && tipco28.image && tipco28.image.file==="media/competitors/tt-7712815235337604370.webp" && tipco28.views===136, "Tipco 28 Nov TikTok has a recovered permalink, stored thumb, and the collected view count (136)");
+  const insights = JSON.parse(fs.readFileSync(path.join(ROOT,"data/top_post_insights.json"),"utf8"));
+  function score(p){return (p.views||0)*0.01 + (p.likes||0) + (p.reactions||0) + (p.comments||0)*2 + (p.shares||0)}
+  function postId(p){
+    const u=p.url||"";
+    let m;
+    if(p.platform==="tiktok"){ m=u.match(/\/video\/(\d+)/); if(m) return "tt-"+m[1]; }
+    if(p.platform==="x"){ m=u.match(/\/status\/(\d+)/); if(m) return "x-"+m[1]; }
+    if(p.image && p.image.file) return path.basename(p.image.file).replace(/\.(webp|jpe?g|png)$/i,"");
+    return [p.brand,p.platform,p.date,(p.caption||"").slice(0,40)].join("|");
+  }
+  const top30 = inWin.slice().sort((a,b)=>score(b)-score(a)).filter(p=>score(p)>0).slice(0,8);
+  const missingInsights = top30.filter(p => !(insights[postId(p)] && insights[postId(p)].why));
+  check(missingInsights.length===0, "default 30-day top 8 each have a stored Analysis panel");
+  const js = fs.readFileSync(path.join(ROOT,"src/comp.js"),"utf8");
+  check((js.match(/Date · ช่วงเวลา/g)||[]).length===1, "there is one Date filter, not a second date control");
+  check(js.includes('ST.range==="7"') && js.includes('ST.range==="30"') && js.includes('ST.range==="all"'), "the existing Date filter still has Last 7 days, Last 30 days and All collected");
+  check(!/Frequency[^\n]*posts\s*\/\s*week/i.test(js) && !js.includes("posts/week"), "scoreboard Frequency is not posts/week");
+  check(js.includes("Frequency is the post count") && js.includes("function renderScore") && js.includes("function analysisPanel"), "scoreboard Frequency is the post total and Analysis is wired");
+  check(js.includes("posts '+esc(rangePhrase())") || js.includes("posts '+esc(rangePhrase())+'"), "brand cards say posts in the selected date range");
+  check(cpage.includes('class="site-nav"') && cpage.includes("site-nav-cw") && cpage.includes('id="cwScore"') && cpage.includes('id="cwTopDetail"'), "standalone page has the shared nav, a scoreboard and a top-post analysis strip");
+  check(page.includes('class="site-nav"') && page.includes("site-nav-cw") && page.includes("Competitor Watch") && page.includes('id="cwScore"'), "the Ideas Board has a prominent Competitor Watch nav and a scoreboard");
+  check(compHtml.includes("src/top-insights.js") && index.includes("src/top-insights.js"), "both live pages load top-post insights");
+  check(compOff.includes("window.SI_TOP_INSIGHTS") && offline.includes("window.SI_TOP_INSIGHTS"), "offline pages inline top-post insights");
+  const dateChips = (js.match(/Last 7 days|Last 30 days|All collected/g)||[]);
+  check(dateChips.length>=3, "all three date-filter labels are present");
   const themesAt = page.indexOf('id="themes"');
   const easyAt = page.indexOf('id="easy"');
   check(themesAt>0 && easyAt>themesAt && page.slice(themesAt, easyAt).indexOf("<section")===page.slice(themesAt, easyAt).lastIndexOf("<section"), "themes section sits directly above easy posts");

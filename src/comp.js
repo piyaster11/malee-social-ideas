@@ -5,6 +5,9 @@
   function nf(n){if(n==null||n==="")return "—"; n=Number(n); if(!isFinite(n))return "—"; return n.toLocaleString("en-US")}
   var DATA=window.SI_COMP_SOCIAL;
   if(!DATA||!$("#compwatch"))return;
+  var INSIGHTS=window.SI_TOP_INSIGHTS||{};
+  var LAST_POSTS=[];
+  var LAST_TOP=[];
 
   var ST={brand:"all", plat:"all", range:"30"};
   var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -35,6 +38,12 @@
     if(ST.plat!=="all"&&p.platform!==ST.plat)return false;
     return inRange(p);
   }
+  function rangePhrase(){
+    return {7:"in the last 7 days",30:"in the last 30 days",all:"in all collected"}[ST.range]||"in this period";
+  }
+  function rangeLabel(){
+    return {7:"Last 7 days · 7 วัน",30:"Last 30 days · 30 วัน",all:"All collected · ทั้งหมดที่เก็บ"}[ST.range]||"This period";
+  }
   function platLabel(k){
     return {facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",x:"X"}[k]||k;
   }
@@ -61,6 +70,23 @@
   }
   function score(p){
     return (p.views||0)*0.01 + (p.likes||0) + (p.reactions||0) + (p.comments||0)*2 + (p.shares||0);
+  }
+  function postId(p){
+    var u=p.url||"";
+    var m;
+    if(p.platform==="tiktok"){
+      m=u.match(/\/video\/(\d+)/);
+      if(m)return "tt-"+m[1];
+    }
+    if(p.platform==="x"){
+      m=u.match(/\/status\/(\d+)/);
+      if(m)return "x-"+m[1];
+    }
+    if(p.image&&p.image.file){
+      var base=p.image.file.split("/").pop().replace(/\.(webp|jpe?g|png)$/i,"");
+      if(base)return base;
+    }
+    return [p.brand,p.platform,p.date,(p.caption||"").slice(0,40)].join("|");
   }
   function brandLogo(name, post){
     if(post&&post.logo&&post.logo.file)return post.logo.file;
@@ -103,7 +129,59 @@
   function needsMore(text){
     return (text||"").length>72;
   }
-  function postCard(p){
+  function median(arr){
+    var a=arr.filter(function(v){return v!=null&&isFinite(Number(v))}).map(Number).sort(function(x,y){return x-y});
+    if(!a.length)return null;
+    var m=Math.floor(a.length/2);
+    return a.length%2?a[m]:(a[m-1]+a[m])/2;
+  }
+  function fmtMult(v, m){
+    if(v==null||m==null||!m)return "";
+    var x=Number(v)/Number(m);
+    if(!isFinite(x))return "";
+    return (x>=10?x.toFixed(1).replace(/\.0$/,""):x.toFixed(1))+"x";
+  }
+  function liveFacts(p, posts){
+    var peers=(posts||[]).filter(function(x){return x.brand===p.brand&&x.platform===p.platform});
+    var n=peers.length;
+    var bits=[];
+    function add(label, val, key){
+      if(val==null)return;
+      var med=median(peers.map(function(x){return x[key]}));
+      var m=fmtMult(val, med);
+      if(!m)return;
+      var weak=n<2?" (n="+n+", weak comparison)":" (n="+n+")";
+      bits.push(m+" this brand's median "+platLabel(p.platform)+" "+label+" in the current filter"+weak);
+    }
+    add("views", p.views, "views");
+    add("likes", p.likes, "likes");
+    add("reactions", p.reactions, "reactions");
+    return bits;
+  }
+  function analysisPanel(p, posts, opts){
+    opts=opts||{};
+    var id=postId(p);
+    var ins=INSIGHTS[id];
+    if(!ins||typeof ins!=="object"||!(ins.why||ins.why_short))return "";
+    var facts=liveFacts(p, posts);
+    var factsHtml=facts.length?'<p class="cw-an-facts">In this filter: '+esc(facts.join("; "))+'.</p>':"";
+    var why=ins.why||ins.why_short||"";
+    var short=ins.why_short||why;
+    var open=opts.open?" open":"";
+    var moreLab=opts.open?"Less · ย่อ":"More · เพิ่ม";
+    return '<div class="cw-an'+open+'" data-an="'+esc(id)+'">'+
+      '<div class="k">Analysis</div>'+
+      '<p class="why-short">'+esc(short)+'</p>'+
+      '<div class="full">'+
+        '<p><b>Why it worked.</b> '+esc(why)+'</p>'+
+        factsHtml+
+        (ins.learning?'<p><b>Key learning.</b> '+esc(ins.learning)+'</p>':'')+
+        (ins.recommendation?'<p><b>Recommendation for Malee.</b> '+esc(ins.recommendation)+'</p>':'')+
+      '</div>'+
+      '<button type="button" class="cw-an-more" data-an-more="1">'+moreLab+'</button>'+
+    '</div>';
+  }
+  function postCard(p, posts, where){
     var logo=brandLogo(p.brand,p);
     var logoHtml=logo?'<img class="cw-logo" src="'+esc(logo)+'" alt="" width="32" height="32">':'<span class="cw-logo-ph" aria-hidden="true"></span>';
     var cap=p.caption||"(no caption collected)";
@@ -113,12 +191,14 @@
       ?'<a class="cw-open" href="'+esc(p.url)+'" target="_blank" rel="noopener">Open post · เปิดโพสต์</a>'
       :'<a class="cw-open" href="'+esc(p.url)+'" target="_blank" rel="noopener">Open page · เปิดเพจ</a><span class="note"> permalink not exposed</span>';
     var ours=p.brand==="Malee"?" ours":"";
-    return '<article class="cwpost '+platCls(p.platform)+ours+'">'+
+    var pid=postId(p);
+    var analysis=analysisPanel(p, posts, {compact:where==="top"});
+    return '<article class="cwpost '+platCls(p.platform)+ours+'" data-pid="'+esc(pid)+'">'+
       mediaBlock(p)+
       '<div class="cw-body">'+
         '<div class="cw-meta">'+logoHtml+'<div class="cw-who"><b>'+esc(p.brand)+'</b><span class="dt">'+esc(fmtDate(p.date))+'</span></div>'+ico(p.platform)+'</div>'+
         '<p class="cap">'+esc(cap)+'</p>'+more+
-        engBits(p)+flags+link+
+        engBits(p)+flags+analysis+link+
       '</div></article>';
   }
 
@@ -131,13 +211,19 @@
   }
 
   function winLine(brand){
-    var c=DATA.counts[brand]||{};
+    var posts=(DATA.posts||[]).filter(function(p){
+      if(p.brand!==brand)return false;
+      if(ST.plat!=="all"&&p.platform!==ST.plat)return false;
+      return inRange(p);
+    });
+    var c={};
+    posts.forEach(function(p){c[p.platform]=(c[p.platform]||0)+1});
     var parts=["facebook","tiktok","instagram","x"].filter(function(k){return c[k]}).map(function(k){
       return c[k]+" "+platLabel(k);
     });
-    var total=["facebook","tiktok","instagram","x"].reduce(function(s,k){return s+(c[k]||0)},0);
-    if(!total)return '<div class="cw-win empty">0 posts in the 30-day window</div>';
-    return '<div class="cw-win">'+total+' in 30 days · '+esc(parts.join(" · "))+'</div>';
+    var total=posts.length;
+    if(!total)return '<div class="cw-win empty">0 posts '+esc(rangePhrase())+'</div>';
+    return '<div class="cw-win">'+total+' posts '+esc(rangePhrase())+' · '+esc(parts.join(" · "))+'</div>';
   }
 
   function renderFilters(){
@@ -157,8 +243,36 @@
       '<div class="fg"><b>Date · ช่วงเวลา</b> '+chips("range",ranges,function(it){return it[1]})+'</div>';
   }
 
+  function renderScore(posts){
+    var el=$("#cwScore");
+    if(!el)return;
+    var n=posts.length;
+    var viewsPosts=posts.filter(function(p){return p.views!=null});
+    var views=viewsPosts.reduce(function(s,p){return s+(Number(p.views)||0)},0);
+    var likesPosts=posts.filter(function(p){return p.likes!=null||p.reactions!=null});
+    var likes=posts.reduce(function(s,p){return s+(Number(p.likes)||0)+(Number(p.reactions)||0)},0);
+    var plat={};
+    posts.forEach(function(p){plat[p.platform]=(plat[p.platform]||0)+1});
+    var badges=["facebook","tiktok","instagram","x"].filter(function(k){return plat[k]}).map(function(k){
+      return '<span class="plat '+platCls(k)+'">'+esc(platLabel(k))+' '+esc(nf(plat[k]))+'</span>';
+    }).join("");
+    var viewHint=viewsPosts.length
+      ?(nf(views)+" views on "+nf(viewsPosts.length)+" posts"+(ST.range==="all"?" (includes older collected posts)":""))
+      :"no view counts in this filter (Facebook often shows reactions, not views)";
+    el.innerHTML=
+      '<div class="cell"><span class="lab">Posts · โพสต์</span><span class="num" id="cwScorePosts">'+esc(nf(n))+'</span></div>'+
+      '<div class="cell"><span class="lab">Likes / reactions</span><span class="num" id="cwScoreLikes">'+esc(nf(likes))+'</span></div>'+
+      '<div class="cell"><span class="lab">Views</span><span class="num" id="cwScoreViews">'+esc(viewsPosts.length?nf(views):"—")+'</span></div>'+
+      '<div class="freq"><span class="lab">Frequency</span>'+badges+'</div>'+
+      '<p class="hint">'+esc(rangeLabel())+' · '+esc(viewHint)+'. Frequency is the post count in this filter, not posts per week.</p>';
+  }
+
   function renderInsights(){
-    $("#cwInsights").innerHTML=(DATA.insights||[]).map(function(ins){
+    var note="";
+    if(ST.range!=="30"||ST.brand!=="all"||ST.plat!=="all"){
+      note='<p class="cw-ins-note">The notes below were written from the 31 Oct–30 Nov 2026 collection. The scoreboard, Top posts (and their Analysis), brand-card counts and the feed above follow the filters you picked — currently '+esc(rangeLabel())+(ST.brand!=="all"?" · "+ST.brand:"")+(ST.plat!=="all"?" · "+platLabel(ST.plat):"")+'.</p>';
+    }
+    $("#cwInsights").innerHTML=note+(DATA.insights||[]).map(function(ins){
       return '<div class="cw-ins"><span class="tag">Analysis · บทวิเคราะห์ จากข้อมูลที่เก็บได้เท่านั้น</span><b>'+esc(ins.title_en)+'</b><span class="th">'+esc(ins.title_th)+'</span><p>'+esc(ins.body_en)+'</p><p class="th">'+esc(ins.body_th)+'</p></div>';
     }).join("");
   }
@@ -194,25 +308,44 @@
     });
   }
 
+  function openTopDetail(pid){
+    var el=$("#cwTopDetail");
+    if(!el)return;
+    var p=LAST_TOP.filter(function(x){return postId(x)===pid})[0];
+    if(!p){ el.hidden=true; el.innerHTML=""; return; }
+    var ins=INSIGHTS[pid];
+    if(!ins||!(ins.why||ins.why_short)){ el.hidden=true; el.innerHTML=""; return; }
+    el.hidden=false;
+    el.innerHTML='<div class="cw-who" style="margin-bottom:4px"><b>'+esc(p.brand)+'</b> · '+esc(platLabel(p.platform))+' · '+esc(fmtDate(p.date))+'</div>'+
+      analysisPanel(p, LAST_POSTS, {open:true});
+    var btn=el.querySelector("[data-an-more]");
+    if(btn)btn.textContent="Less · ย่อ";
+  }
+
   function renderTop(posts){
     var top=posts.slice().sort(function(a,b){return score(b)-score(a)}).filter(function(p){return score(p)>0}).slice(0,8);
+    LAST_TOP=top;
     $("#cwTopCount").textContent=top.length?("top "+top.length+" by engagement"):"";
+    var detail=$("#cwTopDetail");
+    if(detail){ detail.hidden=true; detail.innerHTML=""; }
     if(!top.length){
       $("#cwTop").innerHTML='<p class="note">No scored posts in this filter. Engagement is hidden on some public views, and Instagram posts were not collected in this run.</p>';
       return;
     }
-    $("#cwTop").innerHTML=top.map(postCard).join("");
+    $("#cwTop").innerHTML=top.map(function(p){return postCard(p, posts, "top")}).join("");
   }
 
   function renderFeed(){
     var posts=filteredPosts();
+    LAST_POSTS=posts;
     $("#cwPostCount").textContent=posts.length+" posts";
+    renderScore(posts);
     renderTop(posts);
     if(!posts.length){
       $("#cwFeed").innerHTML='<p class="note">No posts match these filters. Instagram posts were not collected in this run, so an Instagram filter will be empty even when follower counts exist.</p>';
       return;
     }
-    $("#cwFeed").innerHTML=posts.map(postCard).join("");
+    $("#cwFeed").innerHTML=posts.map(function(p){return postCard(p, posts, "feed")}).join("");
   }
 
   function renderCov(){
@@ -239,13 +372,40 @@
     render();
   });
   document.addEventListener("click",function(e){
-    var b=e.target.closest("#compwatch [data-more]");
-    if(!b)return;
-    e.preventDefault();
-    var cap=b.previousElementSibling;
-    if(!cap||!cap.classList.contains("cap"))return;
-    var open=cap.classList.toggle("open");
-    b.textContent=open?"Less · ย่อ":"More · เพิ่ม";
+    var more=e.target.closest("#compwatch [data-more]");
+    if(more){
+      e.preventDefault();
+      var body=more.closest(".cw-body");
+      var cap=body&&body.querySelector(".cap");
+      if(!cap)return;
+      var open=cap.classList.toggle("open");
+      more.textContent=open?"Less · ย่อ":"More · เพิ่ม";
+      return;
+    }
+    var anMore=e.target.closest("#compwatch [data-an-more]");
+    if(anMore){
+      e.preventDefault();
+      var pan=anMore.closest(".cw-an");
+      var card=anMore.closest(".cwpost");
+      if(card&&card.closest("#cwTop")){
+        var detail=$("#cwTopDetail");
+        if(detail&&!detail.hidden&&detail.querySelector('[data-an="'+card.dataset.pid+'"]')){
+          detail.hidden=true;
+          detail.innerHTML="";
+          return;
+        }
+        openTopDetail(card.dataset.pid);
+        return;
+      }
+      if(!pan)return;
+      var isOpen=pan.classList.toggle("open");
+      anMore.textContent=isOpen?"Less · ย่อ":"More · เพิ่ม";
+      return;
+    }
+    var topCard=e.target.closest("#cwTop .cwpost");
+    if(topCard&&!e.target.closest("a,button")){
+      openTopDetail(topCard.dataset.pid);
+    }
   });
 
   render();

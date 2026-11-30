@@ -8,6 +8,10 @@
 <style>/*__CSS__*/</style>
 </head>
 <body>
+<nav class="site-nav" aria-label="Primary">
+  <a href="/*__HOME__*/" aria-current="page">Ideas Board · กระดานไอเดีย</a>
+  <a class="site-nav-cw" href="/*__COMP_HREF__*/">🔍 Competitor Watch · โซเชียลคู่แข่ง</a>
+</nav>
 <header class="top">
   <div class="wrap">
     <div class="ttl">
@@ -120,8 +124,10 @@
     <p class="note" id="cwDisc"></p>
   </details>
   <div id="cwFilters" class="cw-filters"></div>
+  <div id="cwScore" class="cw-score" aria-live="polite"></div>
   <h3>Top posts <span class="th">โพสต์เด่นตามยอดเห็น / ยอดถูกใจในตัวกรองนี้</span> <span class="cnt" id="cwTopCount"></span></h3>
   <div id="cwTop" class="cw-top"></div>
+  <div id="cwTopDetail" class="cw-top-detail" hidden></div>
   <h3>Brand cards <span class="th">การ์ดแบรนด์</span> <span class="cnt" id="cwBrandCount"></span></h3>
   <div id="cwBrands" class="cw-brands"></div>
   <h3>Post feed <span class="th">ฟีดโพสต์ที่เก็บได้</span> <span class="cnt" id="cwPostCount"></span></h3>
