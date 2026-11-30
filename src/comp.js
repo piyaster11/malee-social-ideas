@@ -554,7 +554,7 @@
     table.innerHTML='<thead>'+head1+head2+'</thead><tbody>'+body+'</tbody><tfoot>'+footHtml+'</tfoot>';
     var note=$("#cwSumNote");
     if(note){
-      note.innerHTML="Followers are the current public snapshot <b>as of "+esc(asOfShort())+"</b> and do not change with the Date filter. Some Facebook and Instagram counts are rounded (แสน / หมื่น). Where a brand has more than one official account on a platform, followers are summed. Posts, likes/reactions, views and average engagement follow the Date filter ("+esc(rangeLabel())+"). Instagram posts were not collected in this run (followers only), so Instagram post metrics are — and must not be read as inactivity. Facebook did not expose view counts, so Facebook views are —. A dash (—) means not collected or not exposed, not a measured zero. A 0 in Posts means that platform was collected and no post fell in this date range. Average engagement is (likes + reactions + comments + shares) ÷ posts in this filter. Total followers sum the platform snapshots; they are not unique people. Foremost Instagram and X handles are unconfirmed.";
+      note.innerHTML="Followers are the current public snapshot <b>as of "+esc(asOfShort())+"</b> and do not change with the Date filter. Some Facebook and Instagram counts are rounded (แสน / หมื่น). Where a brand has more than one official account on a platform, followers are summed. Posts, likes/reactions, views and average engagement follow the Date filter ("+esc(rangeLabel())+"). Instagram shows follower counts only — posts, likes and views are — because collecting Instagram posts needs a login; a dash there is not proof of inactivity. Facebook did not expose view counts, so Facebook views are —. A dash (—) means not collected or not exposed, not a measured zero. A 0 in Posts means that platform was collected and no post fell in this date range. Average engagement is (likes + reactions + comments + shares) ÷ posts in this filter. Total followers sum the platform snapshots; they are not unique people. Foremost Instagram and X handles are unconfirmed.";
     }
   }
   function csvEscape(s){
@@ -570,7 +570,7 @@
     ["Facebook","TikTok","Instagram","X","Total"].forEach(function(g){
       headers.push(g+" followers", g+" posts", g+" likes_reactions", g+" views", g+" avg_engagement");
     });
-    var lines=["# Malee competitor summary · "+rangeLabel()+" · followers as of "+asOfShort(),"#"+" Post metrics follow the Date filter. A blank cell means not collected or not exposed (never a measured zero). Instagram posts and Facebook views were not available. Followers do not change with the Date filter."];
+    var lines=["# Malee competitor summary · "+rangeLabel()+" · followers as of "+asOfShort(),"#"+" Post metrics follow the Date filter. A blank cell means not collected or not exposed (never a measured zero). Instagram posts need a login, so Instagram post/like/view cells are blank. Facebook views were not exposed. Followers do not change with the Date filter."];
     lines.push(headers.map(csvEscape).join(","));
     function pushRow(name, bag){
       var out=[name];
