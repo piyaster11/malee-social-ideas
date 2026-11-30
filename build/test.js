@@ -111,6 +111,8 @@ function staticChecks(){
   check(js.includes('ST.range==="7"') && js.includes('ST.range==="30"') && js.includes('ST.range==="all"'), "the existing Date filter still has Last 7 days, Last 30 days and All collected");
   check(!/Frequency[^\n]*posts\s*\/\s*week/i.test(js) && !js.includes("posts/week"), "scoreboard Frequency is not posts/week");
   check(js.includes("Frequency is the post count") && js.includes("function renderScore") && js.includes("function analysisPanel"), "scoreboard Frequency is the post total and Analysis is wired");
+  check(js.includes("si-cw-score-open") && js.includes("cwScoreToggle") && js.includes("aria-expanded") && js.includes("Show details"), "scoreboard collapses behind an accessible Show details toggle and remembers state");
+  check(cpage.includes("is-collapsed"), "scoreboard starts collapsed in the standalone template");
   check(js.includes("posts '+esc(rangePhrase())") || js.includes("posts '+esc(rangePhrase())+'"), "brand cards say posts in the selected date range");
   check(cpage.includes('class="site-nav"') && cpage.includes("site-nav-cw") && cpage.includes('id="cwScore"') && cpage.includes('id="cwTopDetail"'), "standalone page has the shared nav, a scoreboard and a top-post analysis strip");
   check(page.includes('class="site-nav"') && page.includes("site-nav-cw") && page.includes("Competitor Watch") && page.includes('id="cwScore"'), "the Ideas Board has a prominent Competitor Watch nav and a scoreboard");

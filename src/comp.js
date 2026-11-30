@@ -243,28 +243,89 @@
       '<div class="fg"><b>Date · ช่วงเวลา</b> '+chips("range",ranges,function(it){return it[1]})+'</div>';
   }
 
-  function renderScore(posts){
-    var el=$("#cwScore");
-    if(!el)return;
+  var SCORE_KEY="si-cw-score-open";
+  function scoreOpen(){
+    try{ return localStorage.getItem(SCORE_KEY)==="1"; }catch(e){ return false; }
+  }
+  function setScoreOpen(on){
+    try{ localStorage.setItem(SCORE_KEY, on?"1":"0"); }catch(e){}
+    applyScoreOpen(on);
+  }
+  function applyScoreOpen(on){
+    var box=$("#cwScore");
+    if(!box)return;
+    box.classList.toggle("is-open", !!on);
+    box.classList.toggle("is-collapsed", !on);
+    var det=$("#cwScoreDetails");
+    if(det) det.hidden=!on;
+    var btn=$("#cwScoreToggle");
+    if(btn){
+      btn.setAttribute("aria-expanded", on?"true":"false");
+      btn.textContent=on?"▾ Hide":"▸ Show details";
+    }
+  }
+  function metricBag(posts){
     var n=posts.length;
     var viewsPosts=posts.filter(function(p){return p.views!=null});
     var views=viewsPosts.reduce(function(s,p){return s+(Number(p.views)||0)},0);
-    var likesPosts=posts.filter(function(p){return p.likes!=null||p.reactions!=null});
-    var likes=posts.reduce(function(s,p){return s+(Number(p.likes)||0)+(Number(p.reactions)||0)},0);
+    var likesN=0, likes=0;
+    posts.forEach(function(p){
+      if(p.likes!=null||p.reactions!=null){
+        likes+=(Number(p.likes)||0)+(Number(p.reactions)||0);
+        likesN++;
+      }
+    });
+    return {
+      posts:n,
+      likes:likesN?likes:null,
+      views:viewsPosts.length?views:null,
+      viewsN:viewsPosts.length,
+      likesN:likesN
+    };
+  }
+  function fmtScoreNum(n){
+    if(n==null||n==="")return "—";
+    return compact(n)||nf(n);
+  }
+  function postsWord(n){
+    return n===1?"post":"posts";
+  }
+  function renderScore(posts){
+    var el=$("#cwScore");
+    if(!el)return;
+    var all=metricBag(posts);
+    var maleePosts=(DATA.posts||[]).filter(function(p){
+      if(p.brand!=="Malee")return false;
+      if(ST.plat!=="all"&&p.platform!==ST.plat)return false;
+      return inRange(p);
+    });
+    var malee=metricBag(maleePosts);
     var plat={};
     posts.forEach(function(p){plat[p.platform]=(plat[p.platform]||0)+1});
     var badges=["facebook","tiktok","instagram","x"].filter(function(k){return plat[k]}).map(function(k){
       return '<span class="plat '+platCls(k)+'">'+esc(platLabel(k))+' '+esc(nf(plat[k]))+'</span>';
     }).join("");
-    var viewHint=viewsPosts.length
-      ?(nf(views)+" views on "+nf(viewsPosts.length)+" posts"+(ST.range==="all"?" (includes older collected posts)":""))
+    var viewHint=all.viewsN
+      ?(nf(all.views)+" views on "+nf(all.viewsN)+" posts"+(ST.range==="all"?" (includes older collected posts)":""))
       :"no view counts in this filter (Facebook often shows reactions, not views)";
+    var maleeLine="Malee "+esc(nf(malee.posts))+" "+postsWord(malee.posts)+" · "+esc(fmtScoreNum(malee.likes))+" likes · "+esc(fmtScoreNum(malee.views))+" views";
+    var allLine=esc(nf(all.posts))+" "+postsWord(all.posts)+" · "+esc(fmtScoreNum(all.likes))+" likes · "+esc(fmtScoreNum(all.views))+" views";
     el.innerHTML=
-      '<div class="cell"><span class="lab">Posts · โพสต์</span><span class="num" id="cwScorePosts">'+esc(nf(n))+'</span></div>'+
-      '<div class="cell"><span class="lab">Likes / reactions</span><span class="num" id="cwScoreLikes">'+esc(nf(likes))+'</span></div>'+
-      '<div class="cell"><span class="lab">Views</span><span class="num" id="cwScoreViews">'+esc(viewsPosts.length?nf(views):"—")+'</span></div>'+
-      '<div class="freq"><span class="lab">Frequency</span>'+badges+'</div>'+
-      '<p class="hint">'+esc(rangeLabel())+' · '+esc(viewHint)+'. Frequency is the post count in this filter, not posts per week.</p>';
+      '<div class="cw-score-bar">'+
+        '<p class="cw-score-line">'+
+          '<span class="cw-score-range">'+esc(rangeLabel())+'</span>'+
+          ' · <span class="cw-score-malee">'+maleeLine+'</span>'+
+          ' · <span class="cw-score-all">All <span id="cwScorePosts">'+esc(nf(all.posts))+'</span> '+postsWord(all.posts)+
+          ' · <span id="cwScoreLikes">'+esc(fmtScoreNum(all.likes))+'</span> likes'+
+          ' · <span id="cwScoreViews">'+esc(fmtScoreNum(all.views))+'</span> views</span>'+
+        '</p>'+
+        '<button type="button" id="cwScoreToggle" aria-expanded="false" aria-controls="cwScoreDetails">▸ Show details</button>'+
+      '</div>'+
+      '<div id="cwScoreDetails" class="cw-score-details" hidden>'+
+        '<div class="freq"><span class="lab">Frequency</span>'+badges+'</div>'+
+        '<p class="hint">'+esc(viewHint)+'. Frequency is the post count in this filter, not posts per week.</p>'+
+      '</div>';
+    applyScoreOpen(scoreOpen());
   }
 
   function renderInsights(){
@@ -645,6 +706,12 @@
   if(csvBtn){
     csvBtn.addEventListener("click",function(){ downloadSummaryCsv(); });
   }
+  document.addEventListener("click",function(e){
+    var btn=e.target.closest("#cwScoreToggle");
+    if(!btn)return;
+    e.preventDefault();
+    setScoreOpen(!scoreOpen());
+  });
   var sumWrap=$("#cwSumWrap");
   if(sumWrap){
     sumWrap.addEventListener("click",function(e){
