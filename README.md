@@ -1,6 +1,6 @@
 # Malee Social Ideas
 
-Draft social-content board for a Bangkok planning week of **9–15 November 2026**, with a three-week calendar through **29 November 2026** and a Father's Day preparation note for **5 December 2026**.
+Draft social-content board for a Bangkok planning week of **30 November–6 December 2026**, with a calendar through **3 January 2027**. Father's Day is **Saturday 5 December 2026**.
 
 Thai is the line meant for a post. English is an optional translation. This site does not publish anything to Facebook, Instagram, or TikTok.
 
@@ -8,25 +8,27 @@ The page is a **public mockup** once GitHub Pages is on. A `github.io` address c
 
 ## What is verified
 
-Checked **8 November 2026 ICT**:
+Checked **30 November 2026 ICT**:
 
-- **11.11** is a commerce window on KTC's Double Day page (promotion period 7–13 Nov 2026). That is not a Malee price, voucher, or Live slot.
-- **Loy Krathong** night is **Tuesday 24 November 2026** (TAT Newsroom, 5 Nov 2026). This week is for a home light setup, not the festival night.
-- **Father's Day / National Day** is **Saturday 5 December 2026**, with **Monday 7 December** as the substitute holiday on the Bank of Thailand list. The board uses that only to time preparation.
+- **Father's Day / National Day** is **Saturday 5 December 2026**. The Bank of Thailand notification lists **Monday 7 December** as the substitute holiday. That is a timing fact, not a Malee closure or a sale.
+- **12.12** (Saturday 12 December 2026) is named as a Double Day on KTC's TikTok Shop page, inside a campaign window dated through 31 December 2026. That is not a Malee price, voucher, or Live slot. KTC's Shopee 12.12 page was still headed 12 December 2025 when opened, so it is not used.
+- **16 December 2026** is a special holiday for the Royal Cremation. The Government Public Relations Department (11 Nov 2026) places the ceremonies on **15–19 December**. The Bank of Thailand holiday page also lists 16 December as a bank holiday. The calendar leaves those days free of product posts.
+- **31 December 2026** is New Year's Eve on the Bank of Thailand list. Christmas Day, 25 December, is not on that list.
+- The Meteorological Department outlook issued 9 October 2026 describes the cool season into about mid-February 2027. A TNN interview on 29 November 2026 describes another cool pulse around 6–7 December. The pour ideas are editorial.
 
-Cards marked **editorial** are filming suggestions. They are not measured trends and they are not popularity claims. A short "what we are not chasing" note records one public X Thailand snapshot from 8 Nov 2026. It has no volumes.
+Cards marked **editorial** are filming suggestions. They are not measured trends and they are not popularity claims. A short "what we are not chasing" note records one public X Thailand snapshot from 30 Nov 2026. Volumes from that snapshot are not shown.
 
-The Results section stays labelled **EXAMPLE** until someone uploads a file in their own browser. Uploads and saved ideas stay in that browser. They are not sent to this site, and they do not move with you from an older preview address. Export CSV first.
+November cards N1–N7 stay in the archive on their original dates. The Results section stays labelled **EXAMPLE** until someone uploads a file in their own browser. Uploads and saved ideas stay in that browser. They are not sent to this site, and they do not move with you from an older preview address. Export CSV first.
 
 ## Layout
 
-- `src/data.js` — current ideas, themes, calendar, sources
-- `src/archive.js` — October 2026 cards, original dates, not this plan
+- `src/data.js` — current ideas, themes, calendar, sources (checked 30 Nov 2026)
+- `src/archive.js` — October cards and November cards N1–N7, original dates, not this plan
 - `src/gen.js` — offline synonym list and caption templates (no AI service)
 - `src/app.js`, `src/page.html`, `src/style.css`
 - `index.html` — built page, project-relative assets
 - `dashboard-offline.html` — one file, including SheetJS, for use with the network off
-- `business-trends.html` — F&B, coconut and value-chain radar for the same 8 Nov 2026 snapshot. It is a separate page, linked from the top of Social Ideas. There are no search-popularity charts: no numerical series was retrieved.
+- `business-trends.html` — F&B, coconut and value-chain radar for the 8 Nov 2026 snapshot. It is a separate page, linked from the top of Social Ideas. This refresh does not rebuild it and does not add search-popularity charts.
 - `business-trends-offline.html` — the same radar in one file
 - `business/trends.json` — the 15 watchpoints and 10 sources
 - `vendor/xlsx.full.min.js` — SheetJS Community Edition 0.20.3 (Apache-2.0). See `vendor/NOTICE-SheetJS.txt`
