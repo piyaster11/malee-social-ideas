@@ -113,6 +113,9 @@ function staticChecks(){
   check(js.includes("Frequency is the post count") && js.includes("function renderScore") && js.includes("function analysisPanel"), "scoreboard Frequency is the post total and Analysis is wired");
   check(js.includes("si-cw-score-open") && js.includes("cwScoreToggle") && js.includes("aria-expanded") && js.includes("Show details"), "scoreboard collapses behind an accessible Show details toggle and remembers state");
   check(cpage.includes("is-collapsed"), "scoreboard starts collapsed in the standalone template");
+  check(cpage.includes("cw-slim-top") && cpage.indexOf("</header>") < cpage.indexOf('id="cwTabs"'), "green header is a slim 4-row bar; Summary/Feed tabs sit below it");
+  const stand = fs.readFileSync(path.join(ROOT,"src/comp-stand.css"), "utf8");
+  check(stand.includes("flex-wrap:nowrap") && stand.includes("overflow-x:auto") && stand.includes("text-overflow:ellipsis") && stand.includes("position:absolute"), "filter rows do not wrap, and score details open as an overlay");
   check(js.includes("posts '+esc(rangePhrase())") || js.includes("posts '+esc(rangePhrase())+'"), "brand cards say posts in the selected date range");
   check(cpage.includes('class="site-nav"') && cpage.includes("site-nav-cw") && cpage.includes('id="cwScore"') && cpage.includes('id="cwTopDetail"'), "standalone page has the shared nav, a scoreboard and a top-post analysis strip");
   check(page.includes('class="site-nav"') && page.includes("site-nav-cw") && page.includes("Competitor Watch") && page.includes('id="cwScore"'), "the Ideas Board has a prominent Competitor Watch nav and a scoreboard");

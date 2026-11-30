@@ -330,9 +330,9 @@ details.arch>summary{cursor:pointer;font-weight:700;color:var(--brand);margin:6p
 
 
 /* Brand × platform summary table */
-.cw-tabs{display:flex;gap:6px;max-width:1400px;margin:0 auto;padding:0 12px 8px}
-.cw-tabs button{border:0;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;cursor:pointer}
-.cw-tabs button.on,.cw-tabs button[aria-selected="true"]{background:#fff;color:var(--brand)}
+.cw-tabs{display:flex;gap:6px;max-width:1400px;margin:0 auto;padding:0 0 8px}
+.cw-tabs button{border:1px solid var(--line);background:#fff;color:var(--brand);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;cursor:pointer;font-family:inherit}
+.cw-tabs button.on,.cw-tabs button[aria-selected="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
 .cw-sum-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 6px}
 .cw-sum-head h2,.cw-sum-head h3{margin:0}
 .cw-sum-csv{border:1px solid var(--line);background:#fff;color:var(--brand);font-weight:700;font-size:12.5px;padding:5px 10px;border-radius:8px;cursor:pointer}

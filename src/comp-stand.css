@@ -1,26 +1,54 @@
 /* Compact standalone competitor feed. Posts should appear in the first screen. */
-html:has(body.cw-page), body.cw-page{overflow-x:visible}
-body.cw-page{font-size:14px;line-height:1.4;background:var(--bg)}
-body.cw-page h1 .th{display:inline;font-size:13px;color:#a7f3d0;font-weight:600;margin-left:6px}
+html:has(body.cw-page), body.cw-page{overflow-x:clip}
+body.cw-page{font-size:14px;line-height:1.4;background:var(--bg);--cw-nav-h:34px}
+body.cw-page h1 .th{display:inline;font-size:12px;color:#a7f3d0;font-weight:600;margin-left:6px}
 body.cw-page section{padding:0;scroll-margin-top:0}
 
-.cw-slim{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,#0f766e,#065f46 70%,#14532d);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.16)}
-.cw-slim-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:1400px;margin:0 auto;padding:4px 12px 2px}
-.cw-slim h1{font-size:15px;line-height:1.2;margin:0;flex:1;min-width:12em;color:#fff}
+/* Sticky nav is one tight row; the green header is at most 4 single-line rows. */
+body.cw-page .site-nav{padding:4px 12px;gap:6px}
+body.cw-page .site-nav a{padding:4px 10px;font-size:12.5px}
+
+.cw-slim{position:sticky;top:var(--cw-nav-h);z-index:40;background:linear-gradient(135deg,#0f766e,#065f46 70%,#14532d);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.16);padding:3px 0 4px;overflow:visible}
+.cw-slim-top{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;max-width:1400px;margin:0 auto;padding:0 12px;min-height:26px}
+.cw-slim h1{font-size:14px;line-height:1.2;margin:0;flex:0 1 auto;min-width:0;color:#fff;white-space:nowrap}
+.cw-title-short,.cw-tog-short{display:none}
 .cw-back{color:#d1fae5;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}
 .cw-back:hover{color:#fff;text-decoration:underline}
 .cw-back-short{display:none}
-.cw-slim .bdg.real{flex:0 0 auto}
 
-.cw-slim .cw-filters{margin:0 auto;padding:0 12px 4px;max-width:1400px;gap:2px}
-.cw-slim .cw-filters .fg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:4px;padding-bottom:0}
-.cw-slim .cw-filters .fg b{min-width:0;margin-right:2px;color:#bbf7d0;font-size:11px;flex:0 0 auto;white-space:nowrap}
-.cw-slim .cw-filters button{padding:2px 8px;font-size:11.5px;border-color:transparent;background:rgba(255,255,255,.92)}
-.cw-slim .cw-filters button.on{background:#fff;color:var(--brand);border-color:#fff}
+/* Row 1: title + one-line score + toggle. Details open as an overlay under the header. */
+body.cw-page .cw-slim .cw-score{flex:1 1 auto;min-width:0;max-width:none;margin:0;padding:0;background:transparent;border:0;border-radius:0;position:static}
+body.cw-page .cw-slim .cw-score-bar{gap:6px;min-width:0}
+body.cw-page .cw-slim .cw-score-line{font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.cw-page .cw-slim .cw-score-malee{color:#ecfdf5}
+body.cw-page .cw-slim .cw-score-all{color:#fff}
+body.cw-page .cw-slim .cw-score-all span{font-weight:800}
+body.cw-page .cw-slim .cw-score-range{color:#065f46;font-weight:800;margin:0 0 4px}
+body.cw-page .cw-slim #cwScoreToggle{background:rgba(255,255,255,.92);border-color:transparent;color:#065f46;padding:2px 8px;font-size:11px;line-height:1.2}
+body.cw-page .cw-slim #cwScoreToggle:hover{background:#fff}
+body.cw-page .cw-slim .cw-score-details{position:absolute;top:100%;left:0;right:0;z-index:45;margin:0;padding:8px 12px 10px;border:0;border-top:1px solid rgba(15,23,42,.08);border-radius:0 0 12px 12px;background:#fff;color:#111;box-shadow:0 10px 24px rgba(0,0,0,.22);max-width:1400px;margin-left:auto;margin-right:auto}
+body.cw-page .cw-slim .cw-score-details[hidden]{display:none}
+body.cw-page .cw-slim .cw-score .lab{color:#6b7280}
+body.cw-page .cw-slim .cw-score .num{font-size:15px;color:var(--brand)}
+body.cw-page .cw-slim .cw-score .hint{color:#4b5563}
+body.cw-page .cw-slim .cw-score .plat{background:#f3f4f6}
 
-.cw-main{max-width:1400px;margin:0 auto;padding:8px 12px 16px}
+/* Rows 2–4: Date, Brand, Platform — each a single non-wrapping row (chips scroll sideways). */
+body.cw-page .cw-slim .cw-filters{display:flex;flex-direction:column;gap:2px;margin:2px auto 0;padding:0 12px;max-width:1400px}
+body.cw-page .cw-slim .cw-filters .fg{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-height:0;padding:0}
+body.cw-page .cw-slim .cw-filters .fg::-webkit-scrollbar{display:none;width:0;height:0}
+body.cw-page .cw-slim .cw-filters .fg b{min-width:0;width:auto !important;margin-right:0;color:#bbf7d0;font-size:10.5px;flex:0 0 auto;white-space:nowrap;line-height:1.2;display:flex;align-items:center;height:19px}
+body.cw-page .cw-slim .cw-filters button{flex:0 0 auto;white-space:nowrap;padding:2px 8px;font-size:11px;line-height:1.2;border-color:transparent;background:rgba(255,255,255,.92)}
+body.cw-page .cw-slim .cw-filters button.on{background:#fff;color:var(--brand);border-color:#fff}
+
+.cw-main{max-width:1400px;margin:0 auto;padding:6px 12px 16px}
 .cw-main h2{font-size:13.5px;margin:0 0 6px;line-height:1.3}
 .cw-main h2 .th{font-size:12px}
+
+/* Tabs live under the sticky green header, not inside it. */
+body.cw-page .cw-tabs{max-width:none;margin:0 0 8px;padding:0;gap:5px}
+body.cw-page .cw-tabs button{background:#fff;color:var(--brand);border:1px solid var(--line);font-size:12.5px;padding:4px 10px}
+body.cw-page .cw-tabs button.on,body.cw-page .cw-tabs button[aria-selected="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
 
 /* Smaller top-post row */
 body.cw-page .cw-top{grid-auto-columns:132px;gap:8px;padding:0 0 8px;margin:0 0 4px}
@@ -64,11 +92,28 @@ body.cw-page .cw-more{font-size:11px}
   body.cw-page .cw-feed{grid-template-columns:repeat(4,1fr)}
 }
 @media(max-width:700px){
+  body.cw-page{--cw-nav-h:31px}
+  body.cw-page .site-nav{padding:3px 8px;gap:5px}
+  body.cw-page .site-nav a{padding:4px 8px;font-size:12px}
   body.cw-page .cw-feed{grid-template-columns:repeat(2,1fr);gap:7px}
   body.cw-page .cw-top{grid-auto-columns:124px}
-  .cw-slim-bar{padding:5px 10px 3px;gap:8px}
-  .cw-slim h1{font-size:15px;min-width:0}
-  .cw-main,.cw-foot,.cw-slim .cw-filters{padding-left:10px;padding-right:10px}
+  .cw-slim{padding:2px 0 3px}
+  .cw-slim-top{padding:0 10px;gap:6px;min-height:24px}
+  .cw-slim h1{font-size:13px}
+  .cw-slim h1 .th,.cw-title-full,.cw-tog-full{display:none}
+  .cw-title-short{display:inline}
+  .cw-tog-short{display:none}
+  body.cw-page .cw-slim #cwScoreToggle{padding:2px 6px}
+  body.cw-page .cw-slim .cw-score-line{font-size:10.5px;letter-spacing:-0.01em}
+  .cw-back-full{display:none}.cw-back-short{display:inline}
+  body.cw-page .cw-slim .cw-filters{padding:0 10px}
+  body.cw-page .cw-slim .cw-score-line{font-size:10.5px}
+  body.cw-page .cw-slim .cw-score-line .u{display:none}
+  body.cw-page .cw-slim #cwScoreToggle{padding:2px 7px;font-size:10.5px}
+  body.cw-page .cw-slim .cw-score-details{padding:8px 10px 10px}
+  body.cw-page .cw-main,.cw-foot{padding-left:10px;padding-right:10px}
+  body.cw-page .cw-top .cw-body{padding:4px 5px 5px}
+  body.cw-page .cw-top .cap{display:none}
 }
 
 /* Undo the board's mobile rule that forces filter labels to width:100%. */
@@ -76,31 +121,6 @@ body.cw-page .cw-filters .fg b{width:auto !important;display:inline-block}
 body.cw-page .cw-top .cw-eng{flex-wrap:nowrap;overflow:hidden;max-height:1.3em}
 body.cw-page .cw-top .cw-ico{flex:0 0 auto}
 
-@media(max-width:700px){
-  .cw-slim-bar{flex-wrap:nowrap;padding:5px 8px 2px}
-  .cw-slim h1{font-size:14px;white-space:nowrap;min-width:0}
-  .cw-slim h1 .th{display:none}
-  .cw-back-full{display:none}.cw-back-short{display:inline}
-  .cw-slim .bdg{font-size:10px;padding:2px 6px;white-space:nowrap}
-  body.cw-page .cw-top .cw-body{padding:4px 5px 5px}
-  body.cw-page .cw-top .cap{display:none}
-}
-
-/* Site nav + slim filter bar both stay in view. */
-body.cw-page .site-nav{padding-left:12px;padding-right:12px}
-body.cw-page .cw-slim{top:46px}
-body.cw-page .cw-slim .cw-score{max-width:1400px;margin:0 auto;padding:0 12px 4px;background:transparent;border:0;border-radius:0}
-body.cw-page .cw-slim .cw-score-range{color:#fff}
-body.cw-page .cw-slim .cw-score-malee{color:#ecfdf5}
-body.cw-page .cw-slim .cw-score-all{color:#fff}
-body.cw-page .cw-slim #cwScoreToggle{background:rgba(255,255,255,.92);border-color:transparent;color:#065f46;padding:2px 8px;font-size:11.5px}
-body.cw-page .cw-slim #cwScoreToggle:hover{background:#fff}
-body.cw-page .cw-slim .cw-score-details{border-top-color:rgba(255,255,255,.25);margin-top:6px;padding-top:6px}
-body.cw-page .cw-slim .cw-score .lab{color:#bbf7d0}
-body.cw-page .cw-slim .cw-score .num{font-size:15px;color:#fff}
-body.cw-page .cw-slim .cw-score .hint{color:#d1fae5}
-body.cw-page .cw-slim .cw-score .plat{background:rgba(255,255,255,.92)}
-body.cw-page .cw-slim .cw-score .plat.tt,body.cw-page .cw-slim .cw-score .plat.x{background:#111;color:#fff}
 body.cw-page .cw-top-detail{margin:0 0 8px;padding:8px 10px;font-size:12.5px}
 
 /* 1-line analysis on the compact top row; expand opens the strip under the row. */
@@ -111,24 +131,10 @@ body.cw-page .cw-top .cw-an-more{font-size:10px}
 body.cw-page .cw-top .cw-more{display:none}
 
 @media(max-width:700px){
-  body.cw-page .site-nav{padding-left:10px;padding-right:10px}
-  body.cw-page .cw-slim{top:42px}
-  body.cw-page .cw-slim .cw-score{padding:0 10px 4px}
-  body.cw-page .cw-slim .cw-score .num{font-size:14px}
-  body.cw-page .cw-slim .cw-score .hint{font-size:10px}
-  body.cw-page .cw-slim .cw-score-line{font-size:11.5px;gap:2px 8px}
-  body.cw-page .cw-tabs{padding:0 10px 6px;gap:5px}
-  body.cw-page .cw-tabs button{font-size:12.5px;padding:4px 10px}
   /* Keep the 1-line why visible even when the caption is hidden. */
   body.cw-page .cw-top .cw-an{display:block}
 }
 
-/* Summary table + view tabs on the compact page */
-body.cw-page .cw-tabs{padding:0 12px 6px}
 body.cw-page .cw-sum{font-size:11px}
 body.cw-page .cw-sum th,body.cw-page .cw-sum td{padding:4px 6px}
 body.cw-page .cw-sum-note{font-size:11px;margin-top:6px}
-@media(max-width:700px){
-  body.cw-page .cw-tabs{padding:0 10px 8px;gap:5px}
-  body.cw-page .cw-tabs button{font-size:12.5px;padding:5px 10px}
-}

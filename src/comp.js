@@ -229,18 +229,19 @@
   function renderFilters(){
     var brands=["all"].concat(DATA.brands.map(function(b){return b.name}));
     var plats=["all","facebook","tiktok","instagram","x"];
-    var ranges=[["7","Last 7 days · 7 วัน"],["30","Last 30 days · 30 วัน"],["all","All collected · ทั้งหมดที่เก็บ"]];
-    function chips(key, items, labelFn){
+    var ranges=[["7","7 days · 7 วัน","Last 7 days · 7 วัน"],["30","30 days · 30 วัน","Last 30 days · 30 วัน"],["all","All · ทั้งหมด","All collected · ทั้งหมดที่เก็บ"]];
+    function chips(key, items, labelFn, titleFn){
       return items.map(function(it){
         var val=typeof it==="string"?it:it[0];
         var lab=labelFn?labelFn(it):(val==="all"?"All · ทั้งหมด":it);
-        return '<button type="button" class="'+(ST[key]===val?"on":"")+'" data-k="'+key+'" data-v="'+esc(val)+'">'+esc(lab)+'</button>';
+        var title=titleFn?titleFn(it):lab;
+        return '<button type="button" class="'+(ST[key]===val?"on":"")+'" data-k="'+key+'" data-v="'+esc(val)+'" title="'+esc(title)+'" aria-label="'+esc(title)+'">'+esc(lab)+'</button>';
       }).join("");
     }
     $("#cwFilters").innerHTML=
-      '<div class="fg"><b>Brand · แบรนด์</b> '+chips("brand",brands,function(v){return v==="all"?"All · ทั้งหมด":v})+'</div>'+
-      '<div class="fg"><b>Platform · แพลตฟอร์ม</b> '+chips("plat",plats,function(v){return v==="all"?"All · ทั้งหมด":platLabel(v)})+'</div>'+
-      '<div class="fg"><b>Date · ช่วงเวลา</b> '+chips("range",ranges,function(it){return it[1]})+'</div>';
+      '<div class="fg fg-range"><b>Date · ช่วงเวลา</b> '+chips("range",ranges,function(it){return it[1]},function(it){return it[2]})+'</div>'+
+      '<div class="fg fg-brand"><b>Brand · แบรนด์</b> '+chips("brand",brands,function(v){return v==="all"?"All · ทั้งหมด":v})+'</div>'+
+      '<div class="fg fg-plat"><b>Platform · แพลตฟอร์ม</b> '+chips("plat",plats,function(v){return v==="all"?"All · ทั้งหมด":platLabel(v)})+'</div>';
   }
 
   var SCORE_KEY="si-cw-score-open";
@@ -261,8 +262,13 @@
     var btn=$("#cwScoreToggle");
     if(btn){
       btn.setAttribute("aria-expanded", on?"true":"false");
-      btn.textContent=on?"▾ Hide":"▸ Show details";
+      btn.setAttribute("aria-label", on?"Hide details":"Show details");
+      btn.innerHTML=on
+        ?'<span aria-hidden="true">▾</span> <span class="cw-tog-full">Hide</span><span class="cw-tog-short">Hide</span>'
+        :'<span aria-hidden="true">▸</span> <span class="cw-tog-full">Show details</span><span class="cw-tog-short">Details</span>';
     }
+    var slim=$("header.cw-slim");
+    if(slim) slim.classList.toggle("score-open", !!on);
   }
   function metricBag(posts){
     var n=posts.length;
@@ -308,22 +314,21 @@
     var viewHint=all.viewsN
       ?(nf(all.views)+" views on "+nf(all.viewsN)+" posts"+(ST.range==="all"?" (includes older collected posts)":""))
       :"no view counts in this filter (Facebook often shows reactions, not views)";
-    var maleeLine="Malee "+esc(nf(malee.posts))+" "+postsWord(malee.posts)+" · "+esc(fmtScoreNum(malee.likes))+" likes · "+esc(fmtScoreNum(malee.views))+" views";
-    var allLine=esc(nf(all.posts))+" "+postsWord(all.posts)+" · "+esc(fmtScoreNum(all.likes))+" likes · "+esc(fmtScoreNum(all.views))+" views";
+    var maleeLine='<span class="cw-score-malee">Malee <span class="n">'+esc(nf(malee.posts))+'</span><span class="u"> '+postsWord(malee.posts)+'</span> · <span class="n">'+esc(fmtScoreNum(malee.likes))+'</span><span class="u"> likes</span> · <span class="n">'+esc(fmtScoreNum(malee.views))+'</span><span class="u"> views</span></span>';
     el.innerHTML=
       '<div class="cw-score-bar">'+
         '<p class="cw-score-line">'+
-          '<span class="cw-score-range">'+esc(rangeLabel())+'</span>'+
-          ' · <span class="cw-score-malee">'+maleeLine+'</span>'+
-          ' · <span class="cw-score-all">All <span id="cwScorePosts">'+esc(nf(all.posts))+'</span> '+postsWord(all.posts)+
-          ' · <span id="cwScoreLikes">'+esc(fmtScoreNum(all.likes))+'</span> likes'+
-          ' · <span id="cwScoreViews">'+esc(fmtScoreNum(all.views))+'</span> views</span>'+
+          maleeLine+
+          ' · <span class="cw-score-all">All <span id="cwScorePosts">'+esc(nf(all.posts))+'</span><span class="u"> '+postsWord(all.posts)+'</span>'+
+          ' · <span id="cwScoreLikes">'+esc(fmtScoreNum(all.likes))+'</span><span class="u"> likes</span>'+
+          ' · <span id="cwScoreViews">'+esc(fmtScoreNum(all.views))+'</span><span class="u"> views</span></span>'+
         '</p>'+
-        '<button type="button" id="cwScoreToggle" aria-expanded="false" aria-controls="cwScoreDetails">▸ Show details</button>'+
+        '<button type="button" id="cwScoreToggle" aria-expanded="false" aria-controls="cwScoreDetails"><span aria-hidden="true">▸</span> <span class="cw-tog-full">Show details</span><span class="cw-tog-short">Details</span></button>'+
       '</div>'+
       '<div id="cwScoreDetails" class="cw-score-details" hidden>'+
+        '<p class="cw-score-range">'+esc(rangeLabel())+'</p>'+
         '<div class="freq"><span class="lab">Frequency</span>'+badges+'</div>'+
-        '<p class="hint">'+esc(viewHint)+'. Frequency is the post count in this filter, not posts per week.</p>'+
+        '<p class="hint">'+esc(viewHint)+'. Frequency is the post count in this filter, not posts per week. Window: 31 Oct–30 Nov 2026.</p>'+
       '</div>';
     applyScoreOpen(scoreOpen());
   }
@@ -677,7 +682,8 @@
   }
 
   function render(){
-    $("#cwBadge").textContent=document.body.classList.contains("cw-page")?"31 Oct–30 Nov 2026":"Public sample · 31 Oct–30 Nov 2026";
+    var badge=$("#cwBadge");
+    if(badge) badge.textContent=document.body.classList.contains("cw-page")?"31 Oct–30 Nov 2026":"Public sample · 31 Oct–30 Nov 2026";
     $("#cwAsOf").textContent="Data as of "+(DATA.collected_at_label||DATA.collected_at)+" · ข้อมูล ณ เวลาไทย. Window: "+DATA.window_start+" to "+DATA.window_end+". Thumbnails are copies stored with this page because live CDN links expire.";
     $("#cwDisc").textContent=(DATA.disclaimer||"")+" "+(DATA.disclaimer_th||"");
     renderFilters();
@@ -708,9 +714,17 @@
   }
   document.addEventListener("click",function(e){
     var btn=e.target.closest("#cwScoreToggle");
-    if(!btn)return;
-    e.preventDefault();
-    setScoreOpen(!scoreOpen());
+    if(btn){
+      e.preventDefault();
+      setScoreOpen(!scoreOpen());
+      return;
+    }
+    if(scoreOpen() && document.body.classList.contains("cw-page") && e.target.closest && e.target.closest(".cw-main, .cw-foot, .site-nav")){
+      setScoreOpen(false);
+    }
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape" && scoreOpen()) setScoreOpen(false);
   });
   var sumWrap=$("#cwSumWrap");
   if(sumWrap){
