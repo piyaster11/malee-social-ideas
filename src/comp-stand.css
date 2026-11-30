@@ -113,3 +113,13 @@ body.cw-page .cw-top .cw-more{display:none}
   /* Keep the 1-line why visible even when the caption is hidden. */
   body.cw-page .cw-top .cw-an{display:block}
 }
+
+/* Summary table + view tabs on the compact page */
+body.cw-page .cw-tabs{padding:0 12px 8px}
+body.cw-page .cw-sum{font-size:11px}
+body.cw-page .cw-sum th,body.cw-page .cw-sum td{padding:4px 6px}
+body.cw-page .cw-sum-note{font-size:11px;margin-top:6px}
+@media(max-width:700px){
+  body.cw-page .cw-tabs{padding:0 10px 8px;gap:5px}
+  body.cw-page .cw-tabs button{font-size:12.5px;padding:5px 10px}
+}

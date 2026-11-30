@@ -118,6 +118,10 @@ function staticChecks(){
   check(compOff.includes("window.SI_TOP_INSIGHTS") && offline.includes("window.SI_TOP_INSIGHTS"), "offline pages inline top-post insights");
   const dateChips = (js.match(/Last 7 days|Last 30 days|All collected/g)||[]);
   check(dateChips.length>=3, "all three date-filter labels are present");
+  check(cpage.includes('id="cwSumTable"') && cpage.includes('id="cwSumCsv"') && cpage.includes('data-tab="summary"') && cpage.includes('data-tab="feed"'), "standalone page has a Summary · Brand × Platform table, a CSV button and Summary/Feed tabs");
+  check(page.includes('id="cwSumTable"') && page.includes('id="cwSumCsv"'), "the Ideas Board also mounts the brand × platform summary table");
+  check(js.includes("function renderSummary") && js.includes("function downloadSummaryCsv") && js.includes("Malee") && js.includes("platformPostsCollected"), "summary table is built in JS from the Date filter");
+  check(js.includes('if(plat==="instagram")return false') && js.includes('plat!=="facebook"') && js.includes('dash (—) means not collected'), "Instagram posts and Facebook views stay as dashes, not zero");
   const themesAt = page.indexOf('id="themes"');
   const easyAt = page.indexOf('id="easy"');
   check(themesAt>0 && easyAt>themesAt && page.slice(themesAt, easyAt).indexOf("<section")===page.slice(themesAt, easyAt).lastIndexOf("<section"), "themes section sits directly above easy posts");

@@ -19,9 +19,25 @@
   </div>
   <div id="cwFilters" class="cw-filters"></div>
   <div id="cwScore" class="cw-score" aria-live="polite"></div>
+  <div class="cw-tabs" id="cwTabs" role="tablist" aria-label="Competitor views">
+    <button type="button" class="on" role="tab" id="cwTabSummary" aria-selected="true" aria-controls="cwSummaryPanel" data-tab="summary">Summary · สรุป</button>
+    <button type="button" role="tab" id="cwTabFeed" aria-selected="false" aria-controls="cwFeedPanel" data-tab="feed">Feed · ฟีดโพสต์</button>
+  </div>
 </header>
 
 <main class="cw-main" id="compwatch">
+  <section class="cw-tab-panel" id="cwSummaryPanel" role="tabpanel" aria-labelledby="cwTabSummary">
+    <div class="cw-sum-head">
+      <h2>Summary · Brand × Platform <span class="th">สรุปตามแบรนด์และแพลตฟอร์ม</span></h2>
+      <button type="button" class="cw-sum-csv" id="cwSumCsv">Download CSV</button>
+    </div>
+    <div id="cwSumWrap" class="cw-sum-wrap">
+      <table id="cwSumTable" class="cw-sum"></table>
+    </div>
+    <p class="cw-sum-note" id="cwSumNote"></p>
+  </section>
+
+  <div id="cwFeedPanel" class="cw-tab-panel" role="tabpanel" aria-labelledby="cwTabFeed" hidden>
   <section class="cw-top-block">
     <h2>Top posts <span class="th">โพสต์เด่นตามยอดในตัวกรองนี้</span> <span class="cnt" id="cwTopCount"></span></h2>
     <div id="cwTop" class="cw-top"></div>
@@ -32,6 +48,7 @@
     <h2>Post feed <span class="th">ฟีดโพสต์ที่เก็บได้</span> <span class="cnt" id="cwPostCount"></span></h2>
     <div id="cwFeed" class="cw-feed"></div>
   </section>
+  </div>
 
   <details class="cw-fold">
     <summary>Brand cards <span class="th">การ์ดแบรนด์</span> <span class="cnt" id="cwBrandCount"></span></summary>

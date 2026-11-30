@@ -354,6 +354,267 @@
     }).join("");
   }
 
+
+  var PLATS=["facebook","tiktok","instagram","x"];
+  var SUM={sort:"default", dir:"asc", tab:"summary"};
+
+  function hasOfficialHandle(brand, plat){
+    var b=(DATA.brands||[]).filter(function(x){return x.name===brand})[0];
+    if(!b)return false;
+    return (b.accounts||[]).some(function(a){
+      return a.platform===plat && a.handle && !a.not_found_official;
+    });
+  }
+  function platformPostsCollected(brand, plat){
+    if(plat==="instagram")return false;
+    return hasOfficialHandle(brand, plat);
+  }
+  function followerSum(brand, plat){
+    var b=(DATA.brands||[]).filter(function(x){return x.name===brand})[0];
+    if(!b)return null;
+    var accs=(b.accounts||[]).filter(function(a){
+      return a.platform===plat && a.handle && !a.not_found_official;
+    });
+    if(!accs.length)return null;
+    var sum=0, n=0;
+    accs.forEach(function(a){
+      var fol=a.followers||{};
+      if(fol.approx!=null && isFinite(Number(fol.approx))){
+        sum+=Number(fol.approx); n++;
+      }
+    });
+    return n?sum:null;
+  }
+  function platMetrics(brand, plat, posts){
+    if(!platformPostsCollected(brand, plat)){
+      return {posts:null, likes:null, views:null, avg:null};
+    }
+    var ps=posts.filter(function(p){return p.brand===brand && p.platform===plat});
+    var n=ps.length;
+    if(!n)return {posts:0, likes:null, views:null, avg:null};
+    var likes=0, likesN=0, views=0, viewsN=0, eng=0, engN=0;
+    ps.forEach(function(p){
+      if(p.likes!=null || p.reactions!=null){
+        likes+=(Number(p.likes)||0)+(Number(p.reactions)||0);
+        likesN++;
+      }
+      if(plat!=="facebook" && p.views!=null){
+        views+=Number(p.views)||0; viewsN++;
+      }
+      if(p.likes!=null || p.reactions!=null || p.comments!=null || p.shares!=null){
+        eng+=(Number(p.likes)||0)+(Number(p.reactions)||0)+(Number(p.comments)||0)+(Number(p.shares)||0);
+        engN++;
+      }
+    });
+    return {
+      posts:n,
+      likes:likesN?likes:null,
+      views:(plat==="facebook")?null:(viewsN?views:null),
+      avg:engN?eng/n:null
+    };
+  }
+  function buildSummaryRows(){
+    var posts=(DATA.posts||[]).filter(inRange);
+    return (DATA.brands||[]).map(function(b){
+      var row={name:b.name, ours:b.role==="ours", plats:{}, total:{}};
+      var fol=0, folN=0, postsN=false, postSum=0, likes=0, likesN=0, views=0, viewsN=0, eng=0, engPosts=0;
+      PLATS.forEach(function(plat){
+        var m=platMetrics(b.name, plat, posts);
+        m.followers=followerSum(b.name, plat);
+        row.plats[plat]=m;
+        if(m.followers!=null){fol+=m.followers; folN++;}
+        if(m.posts!=null){postSum+=m.posts; postsN=true;}
+        if(m.likes!=null){likes+=m.likes; likesN++;}
+        if(m.views!=null){views+=m.views; viewsN++;}
+        if(m.avg!=null){eng+=m.avg*m.posts; engPosts+=m.posts;}
+      });
+      row.total={
+        followers:folN?fol:null,
+        posts:postsN?postSum:null,
+        likes:likesN?likes:null,
+        views:viewsN?views:null,
+        avg:engPosts?eng/engPosts:null
+      };
+      return row;
+    });
+  }
+  function sortSummaryRows(rows){
+    var key=SUM.sort, dir=SUM.dir==="desc"?-1:1;
+    var malee=rows.filter(function(r){return r.name==="Malee"});
+    var rest=rows.filter(function(r){return r.name!=="Malee"});
+    if(key==="default") return malee.concat(rest);
+    function val(r){
+      if(key==="name")return r.name.toLowerCase();
+      var parts=key.split(".");
+      var bag=parts[0]==="total"?r.total:(r.plats||{})[parts[0]];
+      if(!bag)return null;
+      var v=bag[parts[1]];
+      return v==null?null:v;
+    }
+    rest.sort(function(a,b){
+      var va=val(a), vb=val(b);
+      var na=va==null, nb=vb==null;
+      if(na&&nb)return a.name.localeCompare(b.name);
+      if(na)return 1;
+      if(nb)return -1;
+      if(typeof va==="string")return va.localeCompare(vb)*dir || a.name.localeCompare(b.name);
+      if(va<vb)return -1*dir;
+      if(va>vb)return 1*dir;
+      return a.name.localeCompare(b.name);
+    });
+    return malee.concat(rest);
+  }
+  function dash(){return '<span class="na">—</span>';}
+  function fmtSum(n){
+    if(n==null||n==="")return dash();
+    return esc(compact(n)||nf(n));
+  }
+  function fmtPosts(n){
+    if(n==null||n==="")return dash();
+    return esc(nf(n));
+  }
+  function fmtAvg(n){
+    if(n==null||n==="")return dash();
+    if(n>=10000)return esc(compact(n));
+    if(Math.abs(n-Math.round(n))<0.05)return esc(nf(Math.round(n)));
+    return esc((Math.round(n*10)/10).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1}));
+  }
+  function sortTh(key, label, group, title){
+    var on=SUM.sort===key;
+    var aria=on?(SUM.dir==="asc"?"ascending":"descending"):"none";
+    return '<th scope="col" class="sub '+group+'" data-sort="'+esc(key)+'" aria-sort="'+aria+'" title="'+esc(title||label)+'">'+esc(label)+'</th>';
+  }
+  function metricCells(m){
+    return '<td>'+fmtSum(m.followers)+'</td>'+
+      '<td>'+fmtPosts(m.posts)+'</td>'+
+      '<td>'+fmtSum(m.likes)+'</td>'+
+      '<td>'+fmtSum(m.views)+'</td>'+
+      '<td>'+fmtAvg(m.avg)+'</td>';
+  }
+  function asOfShort(){
+    var lab=DATA.collected_at_label||DATA.collected_at||"";
+    return lab.replace(/\s*\(Bangkok time, UTC\+7\)\s*/i,"").trim()||lab;
+  }
+  function summaryFoot(rows){
+    var out={};
+    PLATS.concat(["total"]).forEach(function(p){
+      var fol=0,folN=0,posts=0,postsN=false,likes=0,likesN=0,views=0,viewsN=0,eng=0,engP=0;
+      rows.forEach(function(r){
+        var m=p==="total"?r.total:r.plats[p];
+        if(m.followers!=null){fol+=m.followers;folN++;}
+        if(m.posts!=null){posts+=m.posts;postsN=true;}
+        if(m.likes!=null){likes+=m.likes;likesN++;}
+        if(m.views!=null){views+=m.views;viewsN++;}
+        if(m.avg!=null){eng+=m.avg*m.posts;engP+=m.posts;}
+      });
+      out[p]={
+        followers:folN?fol:null,
+        posts:postsN?posts:null,
+        likes:likesN?likes:null,
+        views:viewsN?views:null,
+        avg:engP?eng/engP:null
+      };
+    });
+    return out;
+  }
+  function renderSummary(){
+    var table=$("#cwSumTable");
+    if(!table)return;
+    var rows=sortSummaryRows(buildSummaryRows());
+    var groups=[["facebook","g-fb","Facebook"],["tiktok","g-tt","TikTok"],["instagram","g-ig","Instagram"],["x","g-x","X"],["total","g-tot","Total"]];
+    var nameAria=SUM.sort==="name"?(SUM.dir==="asc"?"ascending":"descending"):"none";
+    var head1='<tr><th scope="col" class="brand" data-sort="name" aria-sort="'+nameAria+'">Brand</th>';
+    groups.forEach(function(g){
+      head1+='<th class="cw-sum-group '+g[1]+'" colspan="5">'+esc(g[2])+'</th>';
+    });
+    head1+='</tr>';
+    var head2='<tr><th class="brand"></th>';
+    groups.forEach(function(g){
+      var p=g[0];
+      head2+=sortTh(p+".followers","Fol.",g[1],"Followers as of "+asOfShort())+
+        sortTh(p+".posts","Posts",g[1],"Posts in the selected date range")+
+        sortTh(p+".likes","Likes",g[1],"Likes / reactions")+
+        sortTh(p+".views","Views",g[1],"Views")+
+        sortTh(p+".avg","Avg.",g[1],"Average engagement per post (likes + reactions + comments + shares)")+
+        "";
+    });
+    head2+='</tr>';
+    var body=rows.map(function(r){
+      var name=esc(r.name)+(r.ours?'<span class="ours-tag">ours</span>':"");
+      var tds='<th scope="row" class="brand">'+name+'</th>';
+      PLATS.concat(["total"]).forEach(function(p){
+        tds+=metricCells(p==="total"?r.total:r.plats[p]);
+      });
+      return '<tr class="'+(r.ours?"ours":"")+'">'+tds+'</tr>';
+    }).join("");
+    var ft=summaryFoot(rows);
+    var footHtml='<tr><th scope="row" class="brand">All brands</th>';
+    PLATS.concat(["total"]).forEach(function(p){ footHtml+=metricCells(ft[p]); });
+    footHtml+='</tr>';
+    table.innerHTML='<thead>'+head1+head2+'</thead><tbody>'+body+'</tbody><tfoot>'+footHtml+'</tfoot>';
+    var note=$("#cwSumNote");
+    if(note){
+      note.innerHTML="Followers are the current public snapshot <b>as of "+esc(asOfShort())+"</b> and do not change with the Date filter. Some Facebook and Instagram counts are rounded (แสน / หมื่น). Where a brand has more than one official account on a platform, followers are summed. Posts, likes/reactions, views and average engagement follow the Date filter ("+esc(rangeLabel())+"). Instagram posts were not collected in this run (followers only), so Instagram post metrics are — and must not be read as inactivity. Facebook did not expose view counts, so Facebook views are —. A dash (—) means not collected or not exposed, not a measured zero. A 0 in Posts means that platform was collected and no post fell in this date range. Average engagement is (likes + reactions + comments + shares) ÷ posts in this filter. Total followers sum the platform snapshots; they are not unique people. Foremost Instagram and X handles are unconfirmed.";
+    }
+  }
+  function csvEscape(s){
+    s=String(s==null?"":s);
+    if(/[",\n\r]/.test(s)) return '"'+s.replace(/"/g,'""')+'"';
+    return s;
+  }
+  function csvNum(v){ return v==null?"":String(v); }
+  function csvAvg(v){ return v==null?"":String(Math.round(v*10)/10); }
+  function summaryCsvText(){
+    var rows=sortSummaryRows(buildSummaryRows());
+    var headers=["Brand"];
+    ["Facebook","TikTok","Instagram","X","Total"].forEach(function(g){
+      headers.push(g+" followers", g+" posts", g+" likes_reactions", g+" views", g+" avg_engagement");
+    });
+    var lines=["# Malee competitor summary · "+rangeLabel()+" · followers as of "+asOfShort(),"#"+" Post metrics follow the Date filter. A blank cell means not collected or not exposed (never a measured zero). Instagram posts and Facebook views were not available. Followers do not change with the Date filter."];
+    lines.push(headers.map(csvEscape).join(","));
+    function pushRow(name, bag){
+      var out=[name];
+      PLATS.concat(["total"]).forEach(function(p){
+        var m=bag[p];
+        out.push(csvNum(m.followers), csvNum(m.posts), csvNum(m.likes), csvNum(m.views), csvAvg(m.avg));
+      });
+      lines.push(out.map(csvEscape).join(","));
+    }
+    rows.forEach(function(r){
+      var bag={total:r.total};
+      PLATS.forEach(function(p){ bag[p]=r.plats[p]; });
+      pushRow(r.name, bag);
+    });
+    pushRow("All brands", summaryFoot(rows));
+    return lines.join("\r\n")+"\r\n";
+  }
+  function downloadSummaryCsv(){
+    var slug={7:"last-7-days",30:"last-30-days",all:"all-collected"}[ST.range]||ST.range;
+    var blob=new Blob(["\ufeff"+summaryCsvText()],{type:"text/csv;charset=utf-8"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="malee-competitor-summary-"+slug+".csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)}, 1500);
+  }
+  function showTab(tab){
+    if(tab!=="summary"&&tab!=="feed")return;
+    SUM.tab=tab;
+    var sum=$("#cwSummaryPanel"), feed=$("#cwFeedPanel");
+    if(!sum||!feed)return;
+    var isSum=tab==="summary";
+    sum.hidden=!isSum;
+    feed.hidden=isSum;
+    var tabs=document.querySelectorAll("#cwTabs [data-tab]");
+    Array.prototype.forEach.call(tabs, function(b){
+      var on=b.dataset.tab===tab;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on?"true":"false");
+    });
+  }
+
   function render(){
     $("#cwBadge").textContent=document.body.classList.contains("cw-page")?"31 Oct–30 Nov 2026":"Public sample · 31 Oct–30 Nov 2026";
     $("#cwAsOf").textContent="Data as of "+(DATA.collected_at_label||DATA.collected_at)+" · ข้อมูล ณ เวลาไทย. Window: "+DATA.window_start+" to "+DATA.window_end+". Thumbnails are copies stored with this page because live CDN links expire.";
@@ -362,6 +623,7 @@
     renderInsights();
     renderBrands();
     renderFeed();
+    renderSummary();
     renderCov();
   }
 
@@ -371,6 +633,29 @@
     ST[b.dataset.k]=b.dataset.v;
     render();
   });
+  var tabs=$("#cwTabs");
+  if(tabs){
+    tabs.addEventListener("click",function(e){
+      var b=e.target.closest("[data-tab]");
+      if(!b)return;
+      showTab(b.dataset.tab);
+    });
+  }
+  var csvBtn=$("#cwSumCsv");
+  if(csvBtn){
+    csvBtn.addEventListener("click",function(){ downloadSummaryCsv(); });
+  }
+  var sumWrap=$("#cwSumWrap");
+  if(sumWrap){
+    sumWrap.addEventListener("click",function(e){
+      var th=e.target.closest("th[data-sort]");
+      if(!th)return;
+      var key=th.getAttribute("data-sort");
+      if(SUM.sort===key) SUM.dir=SUM.dir==="asc"?"desc":"asc";
+      else { SUM.sort=key; SUM.dir=key==="name"?"asc":"desc"; }
+      renderSummary();
+    });
+  }
   document.addEventListener("click",function(e){
     var more=e.target.closest("#compwatch [data-more]");
     if(more){
