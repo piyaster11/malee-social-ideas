@@ -5,13 +5,16 @@ No login. Real data only. Run from the box, not assumed to work on GitHub Action
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from html import unescape
 
-OUT = Path("/tmp/malee-comp-research/pw")
+# Raw output folder. Set MALEE_RAW to keep each weekly run separate.
+OUT = Path(os.environ.get("MALEE_RAW", "/tmp/malee-comp-research")) / "pw"
+FB_POSTS_JS = (Path(__file__).resolve().parent / "fb_posts.js").read_text()
 OUT.mkdir(parents=True, exist_ok=True)
 ICT = timezone(timedelta(hours=7))
 
@@ -201,11 +204,20 @@ def main():
             plugin = (
                 "https://www.facebook.com/plugins/page.php?href="
                 + __import__("urllib.parse").parse.quote(url, safe="")
-                + "&tabs=timeline&width=500&height=1600&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false"
+                + "&tabs=timeline&width=500&height=2000&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false"
             )
             try:
                 resp = page.goto(plugin, wait_until="domcontentloaded")
-                time.sleep(4)
+                time.sleep(5)
+                for _ in range(8):
+                    page.mouse.move(300, 800)
+                    page.mouse.wheel(0, 1500)
+                    time.sleep(1.2)
+                try:
+                    rec["plugin_posts"] = page.evaluate(FB_POSTS_JS)
+                except Exception as e:
+                    rec["plugin_posts"] = []
+                    rec["plugin_posts_error"] = str(e)
                 html = page.content()
                 (OUT / f"fbplugin-{slug}.html").write_text(html)
                 vis = extract_visible(html, 80)
@@ -244,6 +256,11 @@ def main():
                     except Exception:
                         pass
                 time.sleep(1)
+                try:
+                    rec["www_posts"] = page.evaluate(FB_POSTS_JS)
+                except Exception as e:
+                    rec["www_posts"] = []
+                    rec["www_posts_error"] = str(e)
                 html = page.content()
                 (OUT / f"fbwww-{slug}.html").write_text(html)
                 rec["www_title"] = page.title()

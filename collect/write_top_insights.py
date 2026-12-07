@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "competitors.json"
 INSIGHTS = ROOT / "data" / "top_post_insights.json"
-SEVEN_START = "2026-11-24"  # inclusive, matches the page (window ends 30 Nov 2026)
+SEVEN_START = json.loads(DATA.read_text(encoding="utf-8")).get("seven_start", "2026-11-24")  # inclusive, matches the page
 
 
 def post_id(p: dict) -> str:

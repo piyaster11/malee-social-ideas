@@ -133,7 +133,8 @@ def parse_tiktok_file(path: Path, brand: str, handle: str):
     chunks = re.split(r"\n(?=\d{15,})", raw.strip()) if raw.strip() else []
     posts = []
     for ch in chunks:
-        first = ch.splitlines()[0]
+        # captions can contain real newlines; join the whole record onto one line
+        first = ch.replace("\r", " ").replace("\n", " ")
         parts = first.split("\\t") if ("\\t" in first and "\t" not in first) else first.split("\t")
         if len(parts) < 6:
             continue

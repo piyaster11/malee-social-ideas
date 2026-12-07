@@ -39,10 +39,12 @@ def main():
     xlsx = (ROOT / "templates/social_posts_template.xlsx").read_bytes()
     sheet = (ROOT / "vendor/xlsx.full.min.js").read_text(encoding="utf-8")
     ict = datetime.now(timezone(timedelta(hours=7)))
+    _c = datetime.fromisoformat(json.loads(raw_comp)["collected_at"])
+    comp_when = f"{_c.day} {_c.strftime('%b %Y')}"
     stamp = (
         "Built " + ict.strftime("%Y-%m-%d %H:%M") + " ICT"
         " · social plan checked 7 Dec 2026 ICT"
-        " · competitor social sample collected 30 Nov 2026 ICT"
+        " · competitor social sample collected " + comp_when + " ICT"
         " · business radar remains the 8 Nov 2026 snapshot"
         " · draft mockup, this page does not post"
         " · charts: local SVG"

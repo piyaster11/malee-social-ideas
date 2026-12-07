@@ -4,6 +4,7 @@
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]})}
   function nf(n){if(n==null||n==="")return "—"; n=Number(n); if(!isFinite(n))return "—"; return n.toLocaleString("en-US")}
   var DATA=window.SI_COMP_SOCIAL;
+  var WIN=(DATA&&DATA.window_label)||"31 Oct–30 Nov 2026";
   if(!DATA||!$("#compwatch"))return;
   var INSIGHTS=window.SI_TOP_INSIGHTS||{};
   var LAST_POSTS=[];
@@ -29,7 +30,7 @@
     if(!p.date)return false;
     if(ST.range==="30")return !!p.in_window;
     if(ST.range==="7"){
-      return p.date>="2026-11-24";
+      return p.date>=(DATA.seven_start||"2026-11-24");
     }
     return !!p.in_window;
   }
@@ -328,7 +329,7 @@
       '<div id="cwScoreDetails" class="cw-score-details" hidden>'+
         '<p class="cw-score-range">'+esc(rangeLabel())+'</p>'+
         '<div class="freq"><span class="lab">Frequency</span>'+badges+'</div>'+
-        '<p class="hint">'+esc(viewHint)+'. Frequency is the post count in this filter, not posts per week. Window: 31 Oct–30 Nov 2026.</p>'+
+        '<p class="hint">'+esc(viewHint)+'. Frequency is the post count in this filter, not posts per week. Window: '+esc(WIN)+'.</p>'+
       '</div>';
     applyScoreOpen(scoreOpen());
   }
@@ -336,7 +337,7 @@
   function renderInsights(){
     var note="";
     if(ST.range!=="30"||ST.brand!=="all"||ST.plat!=="all"){
-      note='<p class="cw-ins-note">The notes below were written from the 31 Oct–30 Nov 2026 collection. The scoreboard, Top posts (and their Analysis), brand-card counts and the feed above follow the filters you picked — currently '+esc(rangeLabel())+(ST.brand!=="all"?" · "+ST.brand:"")+(ST.plat!=="all"?" · "+platLabel(ST.plat):"")+'.</p>';
+      note='<p class="cw-ins-note">The notes below were written from the '+esc(WIN)+' collection. The scoreboard, Top posts (and their Analysis), brand-card counts and the feed above follow the filters you picked — currently '+esc(rangeLabel())+(ST.brand!=="all"?" · "+ST.brand:"")+(ST.plat!=="all"?" · "+platLabel(ST.plat):"")+'.</p>';
     }
     $("#cwInsights").innerHTML=note+(DATA.insights||[]).map(function(ins){
       return '<div class="cw-ins"><span class="tag">Analysis · บทวิเคราะห์ จากข้อมูลที่เก็บได้เท่านั้น</span><b>'+esc(ins.title_en)+'</b><span class="th">'+esc(ins.title_th)+'</span><p>'+esc(ins.body_en)+'</p><p class="th">'+esc(ins.body_th)+'</p></div>';
@@ -683,7 +684,7 @@
 
   function render(){
     var badge=$("#cwBadge");
-    if(badge) badge.textContent=document.body.classList.contains("cw-page")?"31 Oct–30 Nov 2026":"Public sample · 31 Oct–30 Nov 2026";
+    if(badge) badge.textContent=document.body.classList.contains("cw-page")?WIN:"Public sample · "+WIN;
     $("#cwAsOf").textContent="Data as of "+(DATA.collected_at_label||DATA.collected_at)+" · ข้อมูล ณ เวลาไทย. Window: "+DATA.window_start+" to "+DATA.window_end+". Thumbnails are copies stored with this page because live CDN links expire.";
     $("#cwDisc").textContent=(DATA.disclaimer||"")+" "+(DATA.disclaimer_th||"");
     renderFilters();

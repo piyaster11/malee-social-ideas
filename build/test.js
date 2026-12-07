@@ -94,7 +94,7 @@ function staticChecks(){
   check(withImg.length>=100, "most in-window posts have a stored thumbnail ("+withImg.length+"/"+inWin.length+")");
   check(withImg.length===inWin.length, "every in-window post has a stored thumbnail after recoveries ("+withImg.length+"/"+inWin.length+")");
   const tipco28 = comp.posts.find(p => (p.url||"").includes("7712815235337604370"));
-  check(!!tipco28 && tipco28.permalink_known===true && tipco28.image && tipco28.image.file==="media/competitors/tt-7712815235337604370.webp" && tipco28.views===136, "Tipco 28 Nov TikTok has a recovered permalink, stored thumb, and the collected view count (136)");
+  check(!!tipco28 && tipco28.permalink_known===true && tipco28.image && tipco28.image.file==="media/competitors/tt-7712815235337604370.webp" && typeof tipco28.views==="number" && tipco28.views>=136, "Tipco 28 Nov TikTok has a recovered permalink, stored thumb, and a collected view count (136 on 30 Nov, refreshed weekly)");
   const insights = JSON.parse(fs.readFileSync(path.join(ROOT,"data/top_post_insights.json"),"utf8"));
   function score(p){return (p.views||0)*0.01 + (p.likes||0) + (p.reactions||0) + (p.comments||0)*2 + (p.shares||0)}
   function postId(p){
