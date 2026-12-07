@@ -1,6 +1,6 @@
 # Malee Social Ideas
 
-Draft social-content board for a Bangkok planning week of **30 November–6 December 2026**, with a calendar through **3 January 2027**. Father's Day is **Saturday 5 December 2026**.
+Draft social-content board for a Bangkok planning week of **7–13 December 2026**, with a calendar through **10 January 2027**. 12.12 is **Saturday 12 December 2026**.
 
 Thai is the line meant for a post. English is an optional translation. This site does not publish anything to Facebook, Instagram, or TikTok.
 
@@ -8,22 +8,26 @@ The page is a **public mockup** once GitHub Pages is on. A `github.io` address c
 
 ## What is verified
 
-Checked **30 November 2026 ICT**:
+Checked **7 December 2026 ICT**:
 
-- **Father's Day / National Day** is **Saturday 5 December 2026**. The Bank of Thailand notification lists **Monday 7 December** as the substitute holiday. That is a timing fact, not a Malee closure or a sale.
-- **12.12** (Saturday 12 December 2026) is named as a Double Day on KTC's TikTok Shop page, inside a campaign window dated through 31 December 2026. That is not a Malee price, voucher, or Live slot. KTC's Shopee 12.12 page was still headed 12 December 2025 when opened, so it is not used.
-- **16 December 2026** is a special holiday for the Royal Cremation. The Government Public Relations Department (11 Nov 2026) places the ceremonies on **15–19 December**. The Bank of Thailand holiday page also lists 16 December as a bank holiday. The calendar leaves those days free of product posts.
-- **31 December 2026** is New Year's Eve on the Bank of Thailand list. Christmas Day, 25 December, is not on that list.
-- The Meteorological Department outlook issued 9 October 2026 describes the cool season into about mid-February 2027. A TNN interview on 29 November 2026 describes another cool pulse around 6–7 December. The pour ideas are editorial.
+- **Monday 7 December** is the substitute holiday for Father's Day. The Bank of Thailand notification was checked 30 Nov 2026. The Bangkok Insight, published 2 Dec 2026, lists the same Monday. That is a timing fact, not a Malee closure or a belated Father's Day post. The 5 Dec cards stay in the archive on 5 Dec.
+- **12.12** is Saturday 12 December 2026. POINTX, published 3 Dec 2026, dates a Shopee and Lazada points window to 10–14 Dec 2026. KTC's TikTok Shop page, opened 7 Dec 2026, still names 12.12 inside a campaign through 31 Dec 2026. The points rate and the baht amounts are not copied. Neither page is a Malee price.
+- **Thursday 10 December** is Constitution Day. This board has no product tie-in.
+- **16 December 2026** is a special holiday for the Royal Cremation. The Government Public Relations Department (11 Nov 2026) places the ceremonies on **15–19 December**. The Bank of Thailand holiday page, opened again 7 Dec 2026, still lists 16 December. The calendar leaves those days free of product posts.
+- **Friday 25 December** is Christmas and is not on the 2026 Bank of Thailand list. Section 70 of the Labour Protection Act does not set the 25th as a pay date (JOBTOPGUN, updated 3 Dec 2026). This board has no payday sale.
+- **Thursday 31 December 2026** is New Year's Eve on the 2026 Bank of Thailand list. Notification No. 37/2569, read 7 Dec 2026, lists **Friday 1 January 2027** as New Year's Day for financial institutions.
+- **Saturday 9 January 2027** is National Children's Day, the second Saturday of January (Thai Wikipedia, read 7 Dec 2026). It is not on the 2027 bank list. The 2027 slogan was not opened. No child is required on camera.
+- A Phayao area school calendar for academic year 2569 shows December still in term. The long break on that calendar starts 1 April 2570. This is not a national "school's out" week.
+- The Meteorological Department winter outlook issued 3 Dec 2026 runs the cool season to about February 2027 and says it is milder than last year. The 7-day forecast issued 6 Dec 2026 describes cool-to-cold mornings in the upper country. Degree figures are not copied. The pour ideas are editorial.
 
-Cards marked **editorial** are filming suggestions. They are not measured trends and they are not popularity claims. A short "what we are not chasing" note records one public X Thailand snapshot from 30 Nov 2026. Volumes from that snapshot are not shown.
+Cards marked **editorial** are filming suggestions. They are not measured trends and they are not popularity claims. A short "what we are not chasing" note records one public X Thailand snapshot from 7 Dec 2026, plus a TikTok roundup updated 6 Dec 2026. Volumes and view counts from those pages are not shown.
 
-November cards N1–N7 stay in the archive on their original dates. The Results section stays labelled **EXAMPLE** until someone uploads a file in their own browser. Uploads and saved ideas stay in that browser. They are not sent to this site, and they do not move with you from an older preview address. Export CSV first.
+November cards N1–N7 and the 30 Nov–6 Dec cards D1–D3 stay in the archive on their original dates. The Results section stays labelled **EXAMPLE** until someone uploads a file in their own browser. Uploads and saved ideas stay in that browser. They are not sent to this site, and they do not move with you from an older preview address. Export CSV first.
 
 ## Layout
 
-- `src/data.js` — current ideas, themes, calendar, sources (checked 30 Nov 2026)
-- `src/archive.js` — October cards and November cards N1–N7, original dates, not this plan
+- `src/data.js` — current ideas, themes, calendar, sources (checked 7 Dec 2026)
+- `src/archive.js` — October cards, November cards N1–N7, and D1–D3 from 30 Nov–5 Dec, original dates, not this plan
 - `src/gen.js` — offline synonym list and caption templates (no AI service)
 - `src/app.js`, `src/page.html`, `src/style.css`
 - `index.html` — built page, project-relative assets

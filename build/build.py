@@ -41,7 +41,7 @@ def main():
     ict = datetime.now(timezone(timedelta(hours=7)))
     stamp = (
         "Built " + ict.strftime("%Y-%m-%d %H:%M") + " ICT"
-        " · social plan checked 30 Nov 2026 ICT"
+        " · social plan checked 7 Dec 2026 ICT"
         " · competitor social sample collected 30 Nov 2026 ICT"
         " · business radar remains the 8 Nov 2026 snapshot"
         " · draft mockup, this page does not post"

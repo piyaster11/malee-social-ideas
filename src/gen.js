@@ -98,4 +98,4 @@ SI.GEN.tmpl = {
   {plat:["FB"],f:"FB photo contest (needs approval)",pl:"com",hTH:"ประกวดรูป{c} 📸 {e}",hEN:"{C} photo contest 📸 {e}",cTH:"โพสต์รูป{c}ใต้โพสต์นี้ {pe} (กติกาและของรางวัลต้องให้ฝ่ายกฎหมายตรวจก่อน)",cEN:"Post your {C} photo below {pe} (Rules and prizes need Legal review first.)",shot:"One sample photo + a clear rules graphic. · รูปตัวอย่าง + กราฟิกกติกา"}
  ]
 };
-SI.GEN.examples = ["มะพร้าว","coconut","วันพ่อ","12.12","คริสต์มาส","กระเช้า"];
+SI.GEN.examples = ["มะพร้าว","coconut","12.12","คริสต์มาส","กระเช้า","ปีใหม่"];
