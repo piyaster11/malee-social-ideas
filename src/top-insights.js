@@ -191,5 +191,59 @@ window.SI_TOP_INSIGHTS = {
     "why": "The image is a weather-app style illustration with the if mascot, temperatures for several places and the headline «อีฟ ซาวด์เช็คหน่อย โลเคชั่นที่ทุกคนอยู่ หนาวกี่องศา?». The caption asks followers to comment with a photo of their local temperature and say why cold weather needs if coconut water, then like and share publicly, to win 1 case (10 prizes). It runs until 31 Dec 2026, winners on 11 Jan 2027. The plugin showed 660 reactions, 354 comments and 384 shares two days after posting.",
     "learning": "A seasonal, low-effort comment mechanic (post your temperature) gets comments and shares quickly.",
     "recommendation": "For the cool season, run a simple Malee comment prompt tied to the weather or the New Year, with a small pack prize and rules checked by Legal."
+  },
+  "tt-7716404258530217236": {
+    "why_short": "A 6-second '90 days, really grew taller' proof card with an arrow graphic and school-trial claim: 3.2 million views in six days.",
+    "why": "Cover: Foremost 100% plain milk carton beside a big orange rising arrow and the line «พิสูจน์แล้ว 90 วัน เติบโตขึ้นจริง!» on a farm background. Caption: «นักเรียนสาธิต มศว. พิสูจน์แล้ว! 90 วัน เติบโตขึ้นจริง กับโฟร์โมสต์» with #DrTallsters #สูงแบบโฟร์โมสต์ #90วันหนูทำได้. Duration 6 s. By 14 Dec it had 3.2 million views but 874 likes, 7 comments and 127 shares, so likes are under 0.03% of views, which points to paid distribution. The matching Facebook posts on 9 Dec drew 97 and 248 reactions.",
+    "learning": "A single, concrete outcome claim (a named school, a 90-day result) on a very short card is what Foremost chose to put paid reach behind this week.",
+    "recommendation": "If Malee has a verifiable trial or test result for a product (for example a nutrition or taste test), turn it into a 6–10 s proof card with one number on the cover. Only use claims Legal and R&D can back."
+  },
+  "tt-7717303762297064725": {
+    "why_short": "Signed-Polaroid tease for Sky Wongravee's live: fans flooded likes (1,972) on only 20,900 views.",
+    "why": "Cover: a scatter of signed Polaroid photos of the artist with the DNA High Protein logo and «#DNAHighProtein30gxSKY ใครจะเป็นผู้โชคดี 20 ท่านนี้». Caption: «วันนี้ใครเติมโปรตีนกับสกาย รายงานตัวหน่อยคั้บบบ» with #ก้อนเมฆของสกาย (the fandom name). 15 s. 20,900 views, 1,972 likes, 37 comments, 51 shares: about 9% likes per view, far above the brand-wide norm, which means the fandom engaged rather than paid reach.",
+    "learning": "Tagging an artist's fandom name and offering a small signed prize turns a low-reach clip into the highest-engagement-rate posts in the set.",
+    "recommendation": "For a Malee live-commerce test, pair a creator with an active fandom, use their fan hashtag, and offer a small, clearly limited signed prize (for example 20 pieces) tied to purchases during the live."
+  },
+  "tt-7717683058169728277": {
+    "why_short": "Same Polaroid-prize format for Dew Jirawat's live: 1,823 likes on 10,000 views.",
+    "why": "Cover: signed Polaroids with «#DNAHighProteinxDEW ใครจะเป็นผู้โชคดี 20 ท่านนี้». Caption: «แล้วท่านอาจารย์โหดขนาดนี้🦊 คราวหน้าพามาทั้งสำนักดีไหมน้าา» with #DNAHighProteinxDEW #dew_jsu. 10 s. 10,000 views, 1,823 likes, 46 comments, 53 shares (about 18% likes per view).",
+    "learning": "Dutch Mill Delivery repeated the format the next day with a second artist, so one shoot template served two fan bases.",
+    "recommendation": "Build one reusable live-tease template (prize visual + date/time + artist) that Malee can re-skin per creator instead of producing each tease from scratch."
+  },
+  "tt-7717506108327202049": {
+    "why_short": "Day-of live card with date, time, product and the signed-Polaroid prize all on the cover.",
+    "why": "Cover: «ดีน่าไฮโปรตีน x ดิว» with a TikTok LIVE @Dutch Mill Delivery badge, two DNA High Protein 30 bottles, «พบกันวันที่ 10 ธ.ค. 69 เวลา 19.10–20.10 น.» and «20 รางวัล». Caption names the live «STAY LEAN, STAY HIGH», the 15 g and 30 g products, and «Polaroid พร้อมลายเซ็นดิว» for any order in the live. 23 s. 17,500 views, 1,540 likes, 11 comments, 68 shares.",
+    "learning": "Everything a viewer needs to show up (who, what, when, prize) is readable on the cover without opening the caption.",
+    "recommendation": "Put the live date, time, channel and prize on the cover of every Malee live tease, not only in the caption."
+  },
+  "fb-DutchieYoghurt-2026-12-10-6ed09d4a": {
+    "why_short": "Presenter holds the Dutchie Bio bottle to camera for a 'lazy mum' probiotic pitch: 1.7K reactions.",
+    "why": "Image: a male presenter (named «คุณต่อ» in the caption) holding a Dutchie Bio lactose-free drinking yoghurt bottle close to the lens. Caption: «คุณแม่สายขี้เกียจตักโยเกิร์ต แต่ก็ยังอยากเติมโพรไบโอติกดี ๆ» with a 3-step «เขย่า > เปิดฝา > ยกดื่ม» and «20,000 ล้านตัว» probiotic claim. Video, 1:14. 1.7K reactions but 9 comments and 10 shares in about four days, so reactions likely came largely from boosting.",
+    "learning": "A clear audience (busy mums), a 3-step use line and one big number made a simple product-in-hand video Dutchie's top Facebook post this week.",
+    "recommendation": "For a Malee functional product, try a presenter-holds-pack Facebook video with a named audience in the first line and a 3-step use instruction."
+  },
+  "tt-7717121240917478674": {
+    "why_short": "Two-artist live schedule (Sky 9 Dec, Dew 10 Dec) announced in one 40-second clip: 35,700 views.",
+    "why": "Cover: «ดีน่าไฮโปรตีน 30 กรัม x สกาย» TikTok LIVE card with confetti. Caption lists both lives: 9 Dec with Sky Wongravee and 10 Dec with Dew Jirawat, 19.10–20.10 on the Dutch Mill Delivery channel, 20 signed Polaroids. 40 s. 35,700 views, 749 likes, 17 comments, 25 shares.",
+    "learning": "Announcing a short series of artist lives in one post lets each fandom see the other's date and keeps the channel busy across two nights.",
+    "recommendation": "If Malee runs live commerce for 12.12 or New Year, schedule two or three back-to-back nights with different creators and announce them together."
+  },
+  "fb-ifofficialTH-2026-12-11-6affec69": {
+    "why_short": "Plain price card: if coconut water 1 L at 59 baht (from 70) for 7 days at 7-Eleven, 899 reactions.",
+    "why": "Image: two if coconut water 1,000 ml packs on a winter-snow background with «ลดอย่างแรง 7 วันเท่านั้น 10–16 ธ.ค. 2569», «1 ชิ้น ปกติ 70.-» and a big «59.-» (58 for ALL member). Caption repeats price, dates and 7-Eleven. 899 reactions, 3 comments, 16 shares.",
+    "learning": "if keeps running 7-Eleven «ลดอย่างแรง» price cards for coconut water; the price is the headline and the season (snow) is only decoration.",
+    "recommendation": "Malee Coco 1 L promos at 7-Eleven should show the before/after price and dates as the largest elements, matching how shoppers see if's offer in the same week."
+  },
+  "tt-7716901521148906772": {
+    "why_short": "Launch tease for DNA High Protein 30 g with Sky the day before the live.",
+    "why": "Cover: «ดีน่าไฮโปรตีน 30 กรัม X สกาย», TikTok LIVE badge, «NEW» on two bottles, «พบกันวันที่ 9 ธ.ค. 69 เวลา 19.10–20.10 น.» and the 20-Polaroid prize. Caption: «เปิดตัวสินค้าใหม่ ดีน่าไฮโปรตีน x สกาย» with #ก้อนเมฆของสกาย. 40 s. 17,600 views, 705 likes, 9 comments, 17 shares.",
+    "learning": "Dutch Mill launched a new SKU (DNA High Protein 30 g, banana and caramel) through TikTok live commerce with an artist rather than a TVC-style ad.",
+    "recommendation": "Consider launching Malee's next SKU with a creator live on TikTok Shop, with the new pack and 'NEW' tag on every tease cover."
+  },
+  "tt-7714183859847449876": {
+    "why_short": "Event invite: NeNe Royal at the 'Dutch Mill The New Upgrade' event, Siam Square Block I, 12 Dec, 773,500 views.",
+    "why": "Cover: the artist and three costumed performers in a Dutch Mill set with «ดัชมิลล์ ทริปเปิล UP», «วันที่ 12 ธันวาคม 2569 เวลา 11.00–20.00 น.» and «Block I สยามสแควร์ (ข้างตึก SIAM SCAPE)». Caption invites fans to the event and hints NeNe arrives from 17:00. 15 s. 773,500 views, 1,515 likes, 16 comments, 54 shares.",
+    "learning": "The Triple Up relaunch moved from online clips to an on-ground Siam Square event, with the TikTok clip used as the invitation.",
+    "recommendation": "If Malee runs a sampling or pop-up event, publish a 15 s invite with the date, time and exact spot on the cover a few days before."
   }
 };
