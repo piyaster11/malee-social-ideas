@@ -43,7 +43,7 @@ def main():
     comp_when = f"{_c.day} {_c.strftime('%b %Y')}"
     stamp = (
         "Built " + ict.strftime("%Y-%m-%d %H:%M") + " ICT"
-        " · social plan checked 7 Dec 2026 ICT"
+        " · social plan checked 14 Dec 2026 ICT"
         " · competitor social sample collected " + comp_when + " ICT"
         " · business radar remains the 8 Nov 2026 snapshot"
         " · draft mockup, this page does not post"

@@ -1,6 +1,7 @@
-/* October–early December 2026 idea archive. Original dates kept.
+/* October–13 December 2026 idea archive. Original dates kept.
    October cards were written for 12 Oct–8 Nov 2026. November cards N1–N7 keep 9–25 Nov 2026.
-   D1–D3 keep 30 Nov, 2 Dec and 5 Dec 2026. Not the 7 Dec 2026–10 Jan 2027 plan.
+   D1–D3 keep 30 Nov, 2 Dec and 5 Dec 2026. P1–P4 keep 8, 9, 12 and 13 Dec 2026.
+   Not the 14 Dec 2026–17 Jan 2027 plan.
    Do not reuse celebrity, concert, series, fashion-week, Halloween, 11.11, Loy Krathong,
    or health claims as current. Old popularity counts are not stored here. */
 SI.ARCHIVE = [
@@ -197,5 +198,49 @@ SI.ARCHIVE = [
   tags:"#มาลี #วันพ่อแห่งชาติ #FathersDay #เรื่องที่โต๊ะ",
   srcNote:"Date: Bank of Thailand notification, text checked 30 Nov 2026. Saturday 5 Dec 2026 is the commemorative day. Monday 7 Dec is the substitute holiday. Archived with its original date.",
   confirm:"Written consent for every person and voice. Cultural and brand review before anything about 5 Dec is published.",
-  caution:"Warm, inclusive wording. No pressure around grief. No royal portrait, emblem, or implied endorsement. No discount built on the day."}
+  caution:"Warm, inclusive wording. No pressure around grief. No royal portrait, emblem, or implied endorsement. No discount built on the day."},
+ {id:"dec-4",orig:1,archive:1,code:"P1",d:"2026-12-08",p:["IG"],f:"Reel · 10–12 s",pl:"fun",easy:1,mins:18,t:"L",evidence:"editorial",tr:"cool",
+  pr:"Approved Malee Coco coconut water · แพ็กน้ำมะพร้าวมาลีโคโค่ที่อนุมัติแล้ว",
+  slot:"Suggested 12:00 ICT, Tue 8 Dec · เวลาที่แนะนำ 12:00 น. อังคาร 8 ธ.ค. (ไม่ใช่เวลาที่วัดว่าดีที่สุด)",
+  hTH:"อากาศเย็นช่วงนี้ เทแก้วที่บ้านก็พอ",hEN:"Cool-season air. A glass at home is enough.",
+  cTH:"เทน้ำมะพร้าวใส่แก้วที่บ้าน แล้วไปต่อวันของคุณ วันนี้คุณนั่งมุมไหน?",cEN:"Pour coconut water at home, then get on with your day. Where are you sitting?",
+  shot:"Phone by a window. Open the approved pack, pour into a clear glass, hold for two seconds. Keep the real pour sound. No thermometer, no jacket added for the camera, no weather map. · มือถือข้างหน้าต่าง เปิดแพ็กที่อนุมัติ เทใส่แก้วใส ค้างสองวินาที ใช้เสียงเทจริง ไม่ใส่เทอร์โมมิเตอร์ ไม่ใส่เสื้อเพิ่มให้กล้อง และไม่ใส่แผนที่อากาศ",
+  steps:["Set one clear glass by the window (5 min) · วางแก้วใสข้างหน้าต่าง (5 นาที)","Film the open and the pour, two takes (8 min) · ถ่ายตอนเปิดและตอนเท สองเทค (8 นาที)","Cut to 10–12 seconds and write the caption (5 min) · ตัดเหลือ 10–12 วินาทีแล้วเขียนแคปชัน (5 นาที)"],
+  tags:"#มาลีโคโค่ #MaleeCoco #น้ำมะพร้าว #CoolSeason",
+  srcNote:"Editorial pour. Season context from the 7 Dec 2026 check. Archived with its original date.",
+  confirm:"Use an approved Malee Coco pack and a room Malee can show.",
+  caution:"Do not add a benefit line. The pour is only a drink in a glass."},
+ {id:"dec-5",orig:2,archive:1,code:"P2",d:"2026-12-09",p:["TT","IG"],f:"TikTok · 12 s",pl:"com",easy:1,mins:22,t:"E",evidence:"editorial",tr:"pick",
+  pr:"Approved Malee Coco coconut water and approved fruit juice · น้ำมะพร้าวมาลีโคโค่และน้ำผลไม้ที่อนุมัติแล้ว",
+  slot:"Suggested 19:30 ICT, Wed 9 Dec · เวลาที่แนะนำ 19:30 น. พุธ 9 ธ.ค. (ไม่ใช่เวลาที่วัดว่าดีที่สุด)",
+  hTH:"สองแก้ว เลือกแก้วเดียว",hEN:"Two glasses. Pick one.",
+  cTH:"น้ำมะพร้าวหรือน้ำผลไม้ วันนี้คุณหยิบแก้วไหน? ทั้งสองแก้วไม่ใส่แอลกอฮอล์ คอมเมนต์เลข 1 หรือ 2",cEN:"Coconut water or fruit juice. Which glass today? No alcohol in either glass. Comment 1 or 2.",
+  shot:"Phone overhead. Two clear glasses. Pour coconut water into the first, fruit juice into the second, then a finger points at one. Original pour sound only. No commercial song and no bottle of alcohol. · มือถือมุมบน แก้วใสสองใบ เทน้ำมะพร้าวลงใบแรก เทน้ำผลไม้ลงใบที่สอง แล้วนิ้วชี้ใบหนึ่ง ใช้เสียงเทของเราเอง ห้ามเพลงเชิงพาณิชย์ และห้ามขวดแอลกอฮอล์",
+  steps:["Two glasses and the two approved packs (5 min) · แก้วสองใบกับแพ็กที่อนุมัติสองชิ้น (5 นาที)","Film three takes from above (12 min) · ถ่ายมุมบนสามเทค (12 นาที)","Cut to 12 seconds and write the caption (5 min) · ตัดเหลือ 12 วินาทีแล้วเขียนแคปชัน (5 นาที)"],
+  tags:"#มาลี #MaleeCoco #น้ำมะพร้าว #เลือกแก้ว",
+  srcNote:"Editorial this-or-that from the 7 Dec 2026 check. Archived with its original date.",
+  confirm:"Brand team confirms the two packs may be shown together, and which is glass 1.",
+  caution:"Do not say one glass is healthier. No unlicensed music. No alcohol in frame."},
+ {id:"dec-6",orig:3,archive:1,code:"P3",d:"2026-12-12",p:["TT","IG"],f:"TikTok · 12 s",pl:"promo",easy:1,mins:22,t:"L",evidence:"verified",tr:"sale1212",
+  pr:"Approved fruit-juice multipack · แพ็กน้ำผลไม้ที่อนุมัติแล้ว",
+  slot:"Suggested 12:00 ICT, Sat 12 Dec · เวลาที่แนะนำ 12:00 น. เสาร์ 12 ธ.ค. (ไม่ใช่เวลาที่วัดว่าดีที่สุด)",
+  hTH:"ก่อนวัน 12.12 เช็ก 3 ข้อนี้",hEN:"Before 12.12, check these three things.",
+  cTH:"เสาร์ 12 ธันวาคม เช็กขนาดแพ็ก จำนวนที่ต้องการ และเงื่อนไขร้าน ราคาหรือของแถมต้องเป็นข้อที่ฝ่ายขายยืนยันแล้วเท่านั้น",cEN:"Saturday 12 December. Check pack size, the quantity you need, and the store's terms. A price or a gift with purchase only if Sales has confirmed it.",
+  shot:"Pack in frame, three fingers, then three short text cards: pack size, quantity, store terms. No checkout screen, no card logo, no personal data, no countdown of someone else's sale. · แพ็กในเฟรม ชูสามนิ้ว แล้วการ์ดข้อความสามใบ: ขนาดแพ็ก จำนวน เงื่อนไขร้าน ห้ามหน้าชำระเงิน โลโก้บัตร ข้อมูลส่วนตัว หรือนาฬิกานับถอยหลังของเซลคนอื่น",
+  steps:["Hero shot of the approved pack (8 min) · ถ่ายภาพหลักของแพ็กที่อนุมัติ (8 นาที)","Film the three checks (10 min) · ถ่ายสามข้อที่ต้องเช็ก (10 นาที)","Cut to 12 seconds with no price (4 min) · ตัดเหลือ 12 วินาทีโดยไม่ใส่ราคา (4 นาที)"],
+  tags:"#มาลี #1212 #เช็กก่อนช้อป #ShopCheck",
+  srcNote:"12.12 checklist from the 7 Dec 2026 check. Rates were not copied. Archived with its original date.",
+  confirm:"Sales must confirm any official store, SKU and terms before a link or an offer is added.",
+  caution:"No invented discount. Do not copy another company's offer onto Malee."},
+ {id:"dec-7",orig:4,archive:1,code:"P4",d:"2026-12-13",p:["IG","FB"],f:"Carousel · 4 slides",pl:"fest",t:"E",evidence:"editorial",tr:"gift",
+  pr:"Approved canned fruit · ผลไม้กระป๋องที่อนุมัติแล้ว",
+  slot:"Suggested 19:00 ICT, Sun 13 Dec · เวลาที่แนะนำ 19:00 น. อาทิตย์ 13 ธ.ค. (ไม่ใช่เวลาที่วัดว่าดีที่สุด)",
+  hTH:"เริ่มลิสต์ของขวัญบนโต๊ะ ไม่ใส่ราคา",hEN:"Start a gift list on the table. No price.",
+  cTH:"อาทิตย์ 13 ธันวาคม วางผลไม้กระป๋องที่อนุมัติแล้ว แล้วเขียนชื่อคนที่จะมอบให้บนกระดาษเปล่า ราคายังไม่ใส่ คุณจะเขียนชื่อใคร?",cEN:"Sunday 13 December. Set out approved canned fruit and write a name on a blank card. No price yet. Whose name would you write?",
+  shot:"Four overhead frames on one table: the can, the can in a plain box, a blank card, a hand writing a first name only. No price sticker, no alcohol, no ceremony image. · สี่ภาพมุมบนบนโต๊ะเดียว กระป๋อง กระป๋องในกล่องเรียบๆ การ์ดว่าง มือเขียนชื่อต้นอย่างเดียว ห้ามป้ายราคา แอลกอฮอล์ หรือภาพพระราชพิธี",
+  steps:["Confirm the can and clear the table (8 min) · ตรวจกระป๋องและเก็บโต๊ะให้โล่ง (8 นาที)","Four overhead photos (12 min) · ถ่ายมุมบนสี่รูป (12 นาที)","Caption with no price (5 min) · แคปชันโดยไม่ใส่ราคา (5 นาที)"],
+  tags:"#มาลี #ผลไม้กระป๋อง #ลิสต์ของขวัญ #GiftList",
+  srcNote:"Editorial gift list from the 7 Dec 2026 check. Archived with its original date.",
+  confirm:"Brand team confirms the SKU, shelf life and allergens from the label before the can is shown as a gift.",
+  caution:"No price. No benefit line."}
 ];
