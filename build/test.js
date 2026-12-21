@@ -59,6 +59,8 @@ function staticChecks(){
   check(offline.includes("/*! xlsx.js (C) 2013-present SheetJS"), "offline embeds SheetJS");
   check(!/<script\s+src=/.test(offline) && !/<link\s+rel="stylesheet"\s+href=/.test(offline), "offline has no external stylesheet or script");
   check(offline.includes("21–27 Dec 2026") && offline.includes("EXAMPLE"), "offline carries the refreshed copy and EXAMPLE label");
+  check(index.includes("social plan checked 21 Dec 2026 ICT") && offline.includes("social plan checked 21 Dec 2026 ICT"), "built pages stamp the 21 Dec social-plan check");
+  check(!index.includes("social plan checked 14 Dec 2026 ICT"), "built page no longer stamps the 14 Dec check");
   const tree = ["index.html","dashboard-offline.html","src/data.js","src/app.js","src/page.html","README.md"];
   const bad = /ngrok|localhost|127\.0\.0\.1|flask|x-access-token|BEGIN (RSA |OPENSSH )?PRIVATE|api[_-]?key\s*[:=]/i;
   for(const f of tree){
