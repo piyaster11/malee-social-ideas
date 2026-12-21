@@ -245,5 +245,53 @@ window.SI_TOP_INSIGHTS = {
     "why": "Cover: the artist and three costumed performers in a Dutch Mill set with «ดัชมิลล์ ทริปเปิล UP», «วันที่ 12 ธันวาคม 2569 เวลา 11.00–20.00 น.» and «Block I สยามสแควร์ (ข้างตึก SIAM SCAPE)». Caption invites fans to the event and hints NeNe arrives from 17:00. 15 s. 773,500 views, 1,515 likes, 16 comments, 54 shares.",
     "learning": "The Triple Up relaunch moved from online clips to an on-ground Siam Square event, with the TikTok clip used as the invitation.",
     "recommendation": "If Malee runs a sampling or pop-up event, publish a 15 s invite with the date, time and exact spot on the cover a few days before."
+  },
+  "fb-DutchieYoghurt-2026-12-15-a5593ae6": {
+    "why_short": "Big-ticket travel sweepstakes (20 Dali-Lijiang trips worth 1.28M baht) on a 99-baht Makro/Lotus's Greek yoghurt purchase — 4,100 reactions and 128 shares.",
+    "why": "The post announces Dutchie Greek Style Yoghurt's «FEEL LIKE SANTORINI» promotion offering 20 prizes (2 seats each, total value 1,280,000 baht) for a 5D4N Dali-Lijiang trip. Entry requires buying 99 baht of Dutchie Greek Style Yoghurt per receipt as a MyLotus's or Makro Member, with automatic entry via member ID. Format is a Facebook image post collected via the public page plugin on 21 Dec 2026 with 4,100 reactions, 7 comments and 128 shares — the highest Facebook reaction count in the 15–21 Dec window.",
+    "learning": "A low purchase threshold (99 baht) paired with an aspirational overseas trip and automatic retailer-member entry drives high reactions and shares without complex comment mechanics.",
+    "recommendation": "For Malee 100% juice or Malee Coco multi-packs in Makro/Lotus's, test a retailer-member auto-entry giveaway (99–149 baht threshold) with an aspirational travel or lifestyle prize rather than a manual receipt-upload form."
+  },
+  "tt-7719042982934023442": {
+    "why_short": "Recap clip of the DNA High Protein 30g x Sky TikTok live — 801 likes on 6,700 views (~12% like rate).",
+    "why": "Posted on @dutchmilldelivery on 15 Dec 2026, this TikTok recap highlights moments from the DNA High Protein 30g live stream with artist Sky («พามาย้อนความฟินจากไลฟ์ ดีน่าไฮโปรตีน 30 กรัม X สกาย»). Collected counts: 6,700 views, 801 likes, 21 comments and 20 shares — an ~11.9% like-to-view ratio, far above typical product-only brand clips in the set.",
+    "learning": "A short highlight recap after a creator live extends the fan engagement tail and converts live viewers into repeat organic engagement on the brand's TikTok feed.",
+    "recommendation": "Whenever Malee runs a presenter or creator live, cut 1–2 vertical highlight recaps within 24 hours and post them to @malee_onlinestore with the talent's fan hashtags."
+  },
+  "fb-ifofficialTH-2026-12-16-91ed087f": {
+    "why_short": "Limited winter beanie merch (Peach & Tamarind) for 499-baht cumulative receipts of if Fruit Tea — 798 reactions and 32 shares.",
+    "why": "The 16 Dec Facebook image post launches a seasonal winter gift-with-purchase: cute Peach and Tamarind beanies («หมวก อีฟ ฟรุ๊ตที น้องพีช กับ น้องมะขาม»). Consumers attach receipts totalling 499 baht (multiple receipts can be combined) in the comments, follow the page, and share publicly. Collected counts: 798 reactions, 8 comments and 32 shares.",
+    "learning": "Allowing cumulative receipts makes a higher-basket merch GWP (499 baht) feel achievable and turns a seasonal wearable item into a repeat-purchase driver.",
+    "recommendation": "Pair Malee's existing Sibbil «Have a Good Day» bag or a seasonal fruit-themed wearable with a cumulative-receipt mechanic on Facebook so repeat buyers can unlock the gift over multiple 7-Eleven or supermarket trips."
+  },
+  "fb-ForemostThailand-2026-12-18-d773e0a4": {
+    "why_short": "6-second CJ MORE price-cut video (12-pack 165/180 ml for 100 baht, 17–23 Dec) — 599 reactions.",
+    "why": "Posted on 18 Dec 2026, this 6-second Facebook video promotes Foremost UHT milk (all flavours, 165 ml and 180 ml) in a 12-pack for 100 baht at CJ MORE from 17–23 Dec 2026. Collected counts: 599 reactions, 9 comments and 4 shares.",
+    "learning": "Ultra-short (6-second) channel-specific price-cut videos with a round 100-baht bundle price and a tight 7-day window consistently earn strong reactions on Facebook.",
+    "recommendation": "Run 6-second channel-tagged price-cut videos for Malee UHT juice multi-packs at CJ MORE and supermarkets, leading with the exact pack price and 7-day promo dates in the first frame."
+  },
+  "fb-DoikhamFP-2026-12-16-b1a88601": {
+    "why_short": "Royal mourning tribute image post from Doi Kham leadership and staff — 304 reactions, 23 comments and 23 shares.",
+    "why": "Posted on 16 Dec 2026, this Facebook image post expresses royal mourning and gratitude from Doi Kham executives and staff («สถิตอยู่ในใจตราบนิรันดร์ น้อมสำนึกในพระมหากรุณาธิคุณ...»). Collected counts: 304 reactions, 23 comments and 23 shares.",
+    "learning": "Formal, respectful corporate tribute posts on nationally significant royal occasions generate steady organic engagement and shares for heritage Thai brands.",
+    "recommendation": "Not a commercial tactic — ensure Malee's corporate calendar has pre-approved, restrained tribute artwork ready for royal and national occasions, kept strictly separate from promotional posts."
+  },
+  "fb-ForemostThailand-2026-12-18-dda6bc8b": {
+    "why_short": "6-second 7-Eleven price-cut video (225 ml, 2 cartons for 19 baht, 17–23 Dec) — 360 reactions.",
+    "why": "Posted on 18 Dec 2026 alongside the CJ MORE offer, this 6-second Facebook video promotes Foremost 225 ml UHT milk (all flavours) at 2 cartons for 19 baht at 7-Eleven from 17–23 Dec 2026 (#7ElevenTH #รีวิวเซเว่น). Collected counts: 360 reactions, 3 comments and 4 shares.",
+    "learning": "Pairing a sub-20-baht two-pack convenience-store hook with #7ElevenTH and #รีวิวเซเว่น keeps trial friction low and makes the offer easy to spot in-feed.",
+    "recommendation": "Reuse this 6-second video template whenever Malee Coco or Malee 100% small cartons run a 7-Eleven 2-for-X promo, putting the per-two-pack price and end date on frame one."
+  },
+  "fb-DoikhamFP-2026-12-17-93bc9012": {
+    "why_short": "Photo carousel of Doi Kham executives joining the sandalwood-flower ceremony — 185 reactions and 10 shares.",
+    "why": "Posted on 17 Dec 2026, this Facebook photo carousel documents Doi Kham's participation in the 16 Dec royal sandalwood-flower ceremony. Collected counts: 185 reactions, 5 comments and 10 shares.",
+    "learning": "Following a formal tribute graphic with a respectful on-ground participation album sustains community goodwill for a Thai heritage brand.",
+    "recommendation": "Keep corporate/ceremonial coverage factual and dignified, and schedule commercial product posts on separate days."
+  },
+  "fb-dutchmillgroup-thailand-2026-12-15-92959856": {
+    "why_short": "New Year '7 Dangerous Days' road-safety CSR with Royal Thai Police (1.35M baht milk & Arabus coffee donation) — 128 reactions and 27 shares.",
+    "why": "Posted on 15 Dec 2026 on Dutch Mill Group's corporate Facebook page, this carousel highlights a New Year road-safety partnership with the Royal Thai Police, donating milk and Arabus coffee worth 1,350,000 baht for officers working the «7 วันอันตราย» holiday period. Collected counts: 128 reactions, 1 comment and 27 shares.",
+    "learning": "Holiday road-safety product donations give a beverage group timely year-end CSR visibility and a high share-to-reaction ratio (~21%).",
+    "recommendation": "For Songkran or New Year travel periods, consider a visible Malee Coco hydration drop for highway rest stops or volunteers, documented as a concise photo carousel."
   }
 };
