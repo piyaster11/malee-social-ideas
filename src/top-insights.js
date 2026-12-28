@@ -293,5 +293,53 @@ window.SI_TOP_INSIGHTS = {
     "why": "Posted on 15 Dec 2026 on Dutch Mill Group's corporate Facebook page, this carousel highlights a New Year road-safety partnership with the Royal Thai Police, donating milk and Arabus coffee worth 1,350,000 baht for officers working the «7 วันอันตราย» holiday period. Collected counts: 128 reactions, 1 comment and 27 shares.",
     "learning": "Holiday road-safety product donations give a beverage group timely year-end CSR visibility and a high share-to-reaction ratio (~21%).",
     "recommendation": "For Songkran or New Year travel periods, consider a visible Malee Coco hydration drop for highway rest stops or volunteers, documented as a concise photo carousel."
+  },
+  "fb-CocomaxThailand-2026-12-25-7bcff1df": {
+    "why_short": "Student-targeted Cocomax Plus Magnesium post — 13,300 reactions, 25 comments, 23 shares, the top post of 22–28 Dec.",
+    "why": "Posted on 25 Dec 2026, this Facebook post speaks to students with activities all day («สำหรับน้องๆนักศึกษา ที่มี Activity ตลอดทั้งวัน») and tells them to take a «เบรกพลัส» with Cocomax 100% coconut water Plus Magnesium, 350 ml, with 7-Eleven Delivery links. The thumbnail is a young woman in a white medical-student coat asking how many hours a medical student studies in one day. Collected counts: 13,300 reactions, 25 comments and 23 shares. It follows Cocomax's earlier high-reaction BREAK+ posts from 2 Dec.",
+    "learning": "Naming a specific audience (students) and a daily routine moment (study breaks) gives a functional coconut-water line a clear reason to be bought.",
+    "recommendation": "Test Malee Coco posts built around one named audience and moment (students during exams, office workers mid-afternoon) with a direct delivery link in the caption."
+  },
+  "tt-7720156176289336597": {
+    "why_short": "Coconut panna cotta Thai milk tea recipe with Beanwell soy milk — 463,600 views, 779 likes.",
+    "why": "Posted on 22 Dec 2026 on @dutchmilldelivery, this recipe clip («ใครชอบมะพร้าวและชาไทย มารวมตัวกันตรงนี้!») shows a Coconut Panna Cotta Thai Milk Tea made with Beanwell 0% added sugar, high-protein soy milk. Collected counts: 463,600 views, 779 likes, 1 comment and 14 shares.",
+    "learning": "A café-style recipe that pairs coconut with Thai milk tea can earn large reach for a soy-milk product, and it puts coconut into a trendy drink format.",
+    "recommendation": "Malee Coco could publish short café-style recipe clips (coconut Thai tea, coconut panna cotta) that show the carton as the hero ingredient."
+  },
+  "tt-7721616433246948629": {
+    "why_short": "Live recap of DNA High Protein with Dew — 4,109 likes from 10,100 views.",
+    "why": "Posted on 23 Dec 2026 on @dutchmilldelivery, this clip looks back at sweet moments from the DNA High Protein live with Dew («พามาย้อนดูโมเมนต์สุดละมุนจากไลฟ์ ดีน่าไฮโปรตีน X ดิว»). Collected counts: 10,100 views, 4,109 likes, 29 comments and 101 shares, a like-to-view rate of about 41%.",
+    "learning": "Celebrity live recaps can draw very high like and share rates from a fan audience even when total views are modest.",
+    "recommendation": "If Malee runs presenter or celebrity lives, cut short recap clips afterwards to extend the live's engagement."
+  },
+  "fb-DutchieYoghurt-2026-12-23-6c2ddc6b": {
+    "why_short": "Christmas Yoghurt Oat Tart recipe — 3,800 reactions and 146 shares.",
+    "why": "Posted on 23 Dec 2026, this Facebook post invites people to make a healthy Yoghurt Oat Tart for Christmas, with oat-tart cups topped with yoghurt cream, strawberries shaped as Santa hats and Christmas-tree yoghurt. Collected counts: 3,800 reactions, 3 comments and 146 shares.",
+    "learning": "A festive, make-at-home recipe gives people a reason to share the post with family and friends.",
+    "recommendation": "Malee could post a simple festive recipe using Malee juice or Malee Coco for New Year gatherings, designed to be shared."
+  },
+  "fb-ifofficialTH-2026-12-25-00ca198d": {
+    "why_short": "Office skit pointing to the if Fruit Tea beanie in the comments — 3,200 reactions.",
+    "why": "Posted on 25 Dec 2026, this Facebook post shows an office skit («POV: วันธรรมดาในออฟฟิศอีฟ») with staff wearing peach and tamarind hats, captioned that the if office is full of peach and tamarind, and says the cute if beanie details are in the comments. Collected counts: 3,200 reactions, 3 comments and 5 shares.",
+    "learning": "A light office POV skit keeps a giveaway item (the beanie) visible and sends interested viewers to the comments.",
+    "recommendation": "Malee could use short office or team skits to keep a gift-with-purchase item visible through the New Year period."
+  },
+  "tt-7717181682092215573": {
+    "why_short": "Upgraded Dutch Mill drinking yoghurt with two presenters — 299,500 views, 97 likes.",
+    "why": "Posted on 22 Dec 2026 on @dutchmill.yoghurtdrink, this clip promotes the new upgraded Dutch Mill drinking yoghurt formula («อัพความร็อค เพิ่มความเท่») with two young presenters in front of the brand logo. Collected counts: 299,500 views, 97 likes and 3 shares.",
+    "learning": "High view counts with low likes suggest paid distribution; reach here is not the same as organic engagement.",
+    "recommendation": "Compare views with likes before treating a competitor's view count as organic popularity."
+  },
+  "tt-7719075248896871732": {
+    "why_short": "Holiday clip for new upgraded Dutch Mill drinking yoghurt flavours — 282,500 views, 108 likes.",
+    "why": "Posted on 24 Dec 2026 on @dutchmill.yoghurtdrink, this holiday clip («เริ่มอะไรใหม่ ๆ ในเทศกาลแห่งปี») shows a presenter in reindeer antlers holding new Dutch Mill drinking yoghurt cartons, including a triple-up flavour, in front of a Christmas tree. Collected counts: 282,500 views, 108 likes and 6 shares.",
+    "learning": "Seasonal styling (Christmas tree, reindeer antlers) is used to introduce new flavours during the holiday period.",
+    "recommendation": "Use New Year styling for any Malee new-flavour or gift-set clip, and judge performance on likes and shares as well as views."
+  },
+  "tt-7722456591433288961": {
+    "why_short": "Tipco «Juicy Hunt» TrueMoney giveaway for Just Squeezed — 218,900 views, 28 likes.",
+    "why": "Posted on 24 Dec 2026 on @tipco.online, this clip promotes the «Juicy Hunt» campaign for Just Squeezed by Tipco: win a TrueMoney wallet worth 500 baht, 20 prizes totalling 10,000 baht, at 7-Eleven, from 24 Dec 2026 to 22 Jan 2027. Collected counts: 218,900 views, 28 likes and 2 shares.",
+    "learning": "A convenience-store prize hunt gives a new juice line a clear call to action, but the low like count relative to views suggests paid reach.",
+    "recommendation": "If Malee runs a New Year purchase promo, state the prize, the store and the dates on the first frame, as this clip does."
   }
 };
