@@ -48,6 +48,7 @@ function renderCal(){
   $("#season").innerHTML="🌧️→🍂 <b>"+esc(SI.SEASON.en)+"</b><br><span class='th'>"+esc(SI.SEASON.th)+"</span>";
   var plan=SI.PLAN||{start:"2026-11-09",weeks:3,en:"",th:""};
   if($("#calSpan"))$("#calSpan").textContent=plan.weeks+" weeks · "+plan.weeks+" สัปดาห์ · "+plan.en+" · "+plan.th;
+  if($("#planSub")&&plan.en&&plan.weekEn)$("#planSub").innerHTML="Draft content plan "+esc(plan.en)+" · this week's themes "+esc(plan.weekEn)+". Nothing here is posted for you.<br><span class=\"th\">แผนฉบับร่าง "+esc(plan.th)+" · ธีมสัปดาห์นี้ "+esc(plan.weekTh)+" หน้านี้ไม่ได้โพสต์ให้</span>";
   var h='<div></div>';for(var k=1;k<=7;k++){var x=k%7;h+='<div class="hd">'+DEN[x]+' · '+DTH[x]+'</div>'}
   /* ICT calendar date for the "today" outline: shift the UTC instant by +7h, then read the UTC Y-M-D. Do not also apply the viewer's zone. */
   var start=D(plan.start), today=iso(new Date(Date.now()+7*3600e3));

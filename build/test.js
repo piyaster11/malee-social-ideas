@@ -36,9 +36,10 @@ function staticChecks(){
   const index = fs.readFileSync(path.join(ROOT,"index.html"), "utf8");
   const offline = fs.readFileSync(path.join(ROOT,"dashboard-offline.html"), "utf8");
   const archive = fs.readFileSync(path.join(ROOT,"src/archive.js"), "utf8");
-  for(const s of ["21–27 Dec 2026","21–27 ธ.ค. 2569","2026-12-21","2026-12-24","2026-12-25","2027-01-01","2027-01-04","2027-01-09","2027-01-16","2027-02-06","checked:\"21 Dec 2026 ICT\"","code:\"W1\"","code:\"W7\"","SOURCED","EDITORIAL"]){
+  for(const s of ["28 Dec 2026 – 3 Jan 2027","28 ธ.ค. 2569 – 3 ม.ค. 2570","2026-12-28","2026-12-31","2027-01-01","2027-01-04","2027-01-09","2027-01-16","2027-01-17","2027-02-06","checked:\"28 Dec 2026 ICT\"","code:\"W1\"","code:\"W7\"","SOURCED","EDITORIAL"]){
     check(data.includes(s), "data.js contains "+s);
   }
+  check(!data.includes("21–27 Dec 2026"), "data.js is no longer the 21–27 Dec week plan");
   check(!data.includes("14–20 Dec 2026"), "data.js is no longer the 14–20 Dec week plan");
   check(!data.includes("7–13 Dec 2026"), "data.js is no longer the 7–13 Dec week plan");
   check(!data.includes("30 Nov–6 Dec 2026"), "data.js is no longer the 30 Nov week plan");
@@ -51,16 +52,17 @@ function staticChecks(){
   check(archive.includes("2026-11-09") && archive.includes("nov-1") && archive.includes("N1"), "archive keeps November cards on their original dates");
   check(archive.includes("2026-11-30") && archive.includes("code:\"D1\"") && archive.includes("2026-12-05") && archive.includes("code:\"D3\""), "archive keeps D1–D3 on 30 Nov, 2 Dec and 5 Dec");
   check(archive.includes("2026-12-08") && archive.includes("code:\"P1\"") && archive.includes("2026-12-13") && archive.includes("code:\"P4\""), "archive keeps P1–P4 on 8, 9, 12 and 13 Dec");
-  check(archive.includes("2026-12-14") && archive.includes("id\": \"dec-8\"") && archive.includes("2026-12-20") && archive.includes("id\": \"dec-10\""), "archive keeps last week's W1–W3 on 14 and 20 Dec");
+  check(archive.includes("2026-12-14") && archive.includes("id\": \"dec-8\"") && archive.includes("2026-12-20") && archive.includes("id\": \"dec-10\""), "archive keeps the 14–20 Dec cards on 14 and 20 Dec");
+  check(archive.includes("2026-12-21") && archive.includes("id\": \"dec-15\"") && archive.includes("2026-12-27") && archive.includes("id\": \"dec-21\""), "archive keeps last week's W1–W7 on 21–27 Dec");
   check(index.includes('href="src/style.css"'), "index links relative css");
   check(index.includes('src="src/data.js"') && index.includes('src="src/app.js"') && index.includes('src="vendor/xlsx.full.min.js"')===false, "index loads relative scripts and does not preload SheetJS");
   check(!/<script\s+src="\//.test(index) && !/<link[^>]+href="\//.test(index), "index has no root-absolute assets");
   check(!/https?:\/\/[^"']+\.(css|js)/.test(index), "index has no remote css or js");
   check(offline.includes("/*! xlsx.js (C) 2013-present SheetJS"), "offline embeds SheetJS");
   check(!/<script\s+src=/.test(offline) && !/<link\s+rel="stylesheet"\s+href=/.test(offline), "offline has no external stylesheet or script");
-  check(offline.includes("21–27 Dec 2026") && offline.includes("EXAMPLE"), "offline carries the refreshed copy and EXAMPLE label");
-  check(index.includes("social plan checked 21 Dec 2026 ICT") && offline.includes("social plan checked 21 Dec 2026 ICT"), "built pages stamp the 21 Dec social-plan check");
-  check(!index.includes("social plan checked 14 Dec 2026 ICT"), "built page no longer stamps the 14 Dec check");
+  check(offline.includes("28 Dec 2026 – 3 Jan 2027") && offline.includes("EXAMPLE"), "offline carries the refreshed copy and EXAMPLE label");
+  check(index.includes("social plan checked 28 Dec 2026 ICT") && offline.includes("social plan checked 28 Dec 2026 ICT"), "built pages stamp the 28 Dec social-plan check");
+  check(!index.includes("social plan checked 21 Dec 2026 ICT"), "built page no longer stamps the 21 Dec check");
   const tree = ["index.html","dashboard-offline.html","src/data.js","src/app.js","src/page.html","README.md"];
   const bad = /ngrok|localhost|127\.0\.0\.1|flask|x-access-token|BEGIN (RSA |OPENSSH )?PRIVATE|api[_-]?key\s*[:=]/i;
   for(const f of tree){
@@ -319,8 +321,10 @@ async function browserChecks(){
     const reqs = page.reqs.filter(u=>!u.startsWith("data:") && !u.includes("favicon") && !u.startsWith("chrome"));
     check(reqs.every(u=>u.startsWith(base) || u===base.replace(/\/$/,"")), "page requests stay on the project path\n  "+reqs.join("\n  "));
     check(await page.ev(`document.querySelector("#themes").nextElementSibling.id==="easy"`), "themes element is directly above easy");
-    check((await page.ev(`document.querySelector("#themeWeek").textContent`)).includes("21–27 ธ.ค. 2569"), "theme week is 21–27 Dec");
-    check((await page.ev(`document.querySelector("#latestDate").textContent`)).includes("21 Dec 2026"), "latest stamp is 21 Dec 2026");
+    check((await page.ev(`document.querySelector("#themeWeek").textContent`)).includes("28 ธ.ค. 2569"), "theme week is 28 Dec–3 Jan");
+    check((await page.ev(`document.querySelector("#latestDate").textContent`)).includes("28 Dec 2026"), "latest stamp is 28 Dec 2026");
+    check((await page.ev(`document.querySelector("#planSub").innerText`)).includes("28 Dec 2026 – 3 Jan 2027"), "header shows this week 28 Dec 2026 – 3 Jan 2027");
+    check(!(await page.ev(`document.querySelector("#planSub").innerText`)).includes("21–27 Dec"), "header no longer presents 21–27 Dec as this week");
     check((await page.ev(`document.querySelector("#notChasing").innerText`)).includes("2026recap"), "not-chasing note names the year-recap tag");
     check(/nothing here is a popularity|not a popularity score/i.test(await page.ev(`document.querySelector("#latest").innerText`)), "latest intro refuses a popularity score");
     const banned = await page.ev(`["#themes","#easy","#calendar","#ideas","#latest"].map(s=>document.querySelector(s).innerText).join("\\n")`);
@@ -328,12 +332,13 @@ async function browserChecks(){
       check(!banned.includes(word), "current sections omit "+word);
     }
     check(await page.ev(`document.querySelectorAll("#calendar .cell").length===35`), "calendar has 5 weeks of cells");
-    check((await page.ev(`document.querySelector("#calendar .cell .dn").innerText`)).trim().startsWith("21"), "calendar opens on 21 Dec");
+    check((await page.ev(`document.querySelector("#calendar .cell .dn").innerText`)).trim().startsWith("28"), "calendar opens on 28 Dec");
     const lastCell = await page.ev(`[...document.querySelectorAll("#calendar .cell")].at(-1).innerText`);
-    check(lastCell.includes("24") && lastCell.includes("Jan"), "calendar ends on 24 Jan, got "+JSON.stringify(lastCell).slice(0,80));
+    check(lastCell.includes("31") && lastCell.includes("Jan"), "calendar ends on 31 Jan, got "+JSON.stringify(lastCell).slice(0,80));
     check((await page.ev(`document.querySelector("#calendar").innerText`)).includes("วันเด็ก"), "calendar names Children's Day");
     check((await page.ev(`document.querySelector("#calendar").innerText`)).includes("วันครู"), "calendar names Teachers' Day");
-    check((await page.ev(`document.querySelector("#calendar").innerText`)).includes("คริสต์มาส"), "calendar names Christmas");
+    check((await page.ev(`document.querySelector("#calendar").innerText`)).includes("วันสิ้นปี"), "calendar names New Year's Eve");
+    check((await page.ev(`document.querySelector("#calendar").innerText`)).includes("วันโคนม"), "calendar names National Dairy Day");
     const easyIds = await page.ev(`[...document.querySelectorAll("#easyCards .ecard")].map(el=>el.dataset.id)`);
     check(JSON.stringify(easyIds)===JSON.stringify(["1","2","3"]), "easy posts are W1 W2 W3, got "+easyIds);
     const hrefs = await page.ev(`[...document.querySelectorAll("#themeGrid a")].map(a=>a.getAttribute("href"))`);
@@ -387,8 +392,8 @@ async function browserChecks(){
     if(failed===0){
       await page.ev(`document.querySelector("#qClear").click()`);
       await page.ev("new Promise(r=>setTimeout(r,250))");
-      await page.shot(path.join(ART, "malee_desktop_idea_box_21dec.png"));
-      await shotThemes(path.join(ART, "malee_desktop_themes_easy_21dec.png"));
+      await page.shot(path.join(ART, "malee_desktop_idea_box_28dec.png"));
+      await shotThemes(path.join(ART, "malee_desktop_themes_easy_28dec.png"));
     }
     await page.cdp.send("Emulation.setDeviceMetricsOverride", {width:375, height:812, deviceScaleFactor:2, mobile:true}, page.sessionId);
     await page.ev("new Promise(r=>setTimeout(r,200))");
@@ -396,8 +401,8 @@ async function browserChecks(){
     box = await overflow();
     check(box.sw<=box.cw+1, "375px has no page overflow "+box.sw+"/"+box.cw);
     if(failed===0){
-      await page.shot(path.join(ART, "malee_mobile_375_21dec.png"));
-      await shotThemes(path.join(ART, "malee_mobile_themes_easy_375_21dec.png"));
+      await page.shot(path.join(ART, "malee_mobile_375_28dec.png"));
+      await shotThemes(path.join(ART, "malee_mobile_themes_easy_375_28dec.png"));
       await page.ev(`window.scrollTo(0,0)`);
     }
     await page.cdp.send("Emulation.setDeviceMetricsOverride", {width:1280, height:900, deviceScaleFactor:1, mobile:false}, page.sessionId);
@@ -447,7 +452,7 @@ async function browserChecks(){
     await off.cdp.send("Network.emulateNetworkConditions", {offline:true, latency:0, downloadThroughput:0, uploadThroughput:0}, off.sessionId);
     const fileUrl = "file://"+path.join(ROOT, "dashboard-offline.html");
     await off.open(fileUrl);
-    check(await off.ev(`!!window.XLSX && document.body.innerText.includes("21–27 ธ.ค. 2569") && document.querySelector("#dataBadge").textContent.includes("EXAMPLE")`), "offline file works with the network disabled");
+    check(await off.ev(`!!window.XLSX && document.body.innerText.includes("28 ธ.ค. 2569") && document.querySelector("#dataBadge").textContent.includes("EXAMPLE")`), "offline file works with the network disabled");
     const offReqs = off.reqs.filter(u=>/^https?:/.test(u));
     check(offReqs.length===0, "offline file made no http requests, saw "+offReqs.length);
     check(await page.ev(`!!document.querySelector('a[href="business-trends.html"]')`), "social page links to the radar");
